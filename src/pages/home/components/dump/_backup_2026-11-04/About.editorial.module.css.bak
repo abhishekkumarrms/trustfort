@@ -1,0 +1,399 @@
+.main__section {
+  padding: 0;
+  /* sits above the pinned hero and slides over it */
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+/* this is the element GSAP pins */
+.pin__wrapper {
+  min-height: 100svh;
+  padding-top: 5vw;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+/* only on mouse / trackpad devices, so touch and keyboard users are unaffected */
+@media (hover: hover) and (pointer: fine) {
+  .titles,
+  .titles *,
+  .learn,
+  .learn *,
+  .experience__card__wrap,
+  .experience__card__wrap * {
+    cursor: none !important;
+  }
+}
+
+.about__container {
+  position: relative;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0 5vw clamp(1.5rem, 3.5vh, 2.75rem);
+}
+
+/* ---------- Top row: (01) About Us · discipline ---------- */
+.top__row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid #e3e3e3;
+  pointer-events: none;
+}
+
+.meta__mask {
+  margin: 0;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+}
+
+.about__eyebrow,
+.about__meta {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.about__eyebrow {
+  display: inline-flex;
+  gap: 0.9rem;
+  color: #0b0b0b;
+}
+
+.about__index {
+  color: var(--color-brand);
+  font-variant-numeric: tabular-nums;
+}
+
+.about__meta {
+  text-align: right;
+  color: var(--color-muted);
+}
+
+/* both titles share the same centered grid cell, so they sit on top of each other */
+.titles {
+  position: absolute;
+  inset: 0;
+  padding: 0 5vw;
+  display: grid;
+  place-items: center;
+  /* the titles are now a CursorTrigger hover area */
+  pointer-events: auto;
+}
+
+/* CursorTrigger wrapper for each stat card keeps the flex / grid sizing */
+.experience__card__wrap {
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+
+.about__title {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: clamp(1.75rem, 7vw, 10rem);
+  text-align: center;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+/* masks: characters slide in/out from behind each line */
+.line {
+  display: block;
+  overflow: hidden;
+  /* depth for the letter flips */
+  perspective: 900px;
+  /* room for descenders / tight line-height without changing layout */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.line__inner {
+  display: inline-block;
+}
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.word {
+  will-change: transform, opacity;
+  transform-origin: 50% 100%;
+}
+
+.char {
+  display: inline-block;
+  will-change: transform, opacity;
+  transform-origin: 50% 50% -0.3em;
+  backface-visibility: hidden;
+}
+
+.accent {
+  color: var(--color-brand);
+}
+
+/* ---------- Bottom row: paragraph · Learn More ---------- */
+.bottom__row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+}
+
+.about__text {
+  max-width: 34ch;
+  margin: 0;
+  font-size: clamp(0.95rem, 1.1vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: #2b2b2b;
+}
+
+/* first words set darker, like a lead-in */
+.about__text::first-line {
+  color: #0b0b0b;
+}
+
+/* "Learn More": label + a circle that fills red on hover */
+.learn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  color: #0b0b0b;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.learn__circle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid #0b0b0b;
+  border-radius: 50%;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.45s ease,
+    border-color 0.45s ease;
+}
+
+.learn__circle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--color-brand);
+  transform: scale(0);
+  transition: transform 0.55s cubic-bezier(0.65, 0.01, 0.05, 0.99);
+}
+
+.about__arrow {
+  transition: transform 0.45s cubic-bezier(0.65, 0.01, 0.05, 0.99);
+}
+
+.learn:hover .learn__circle,
+.learn:focus-visible .learn__circle {
+  color: #fff;
+  border-color: var(--color-brand);
+}
+
+.learn:hover .learn__circle::before,
+.learn:focus-visible .learn__circle::before {
+  transform: scale(1);
+}
+
+.learn:hover .about__arrow,
+.learn:focus-visible .about__arrow {
+  transform: translateX(4px);
+}
+
+/* ---------- Stats: four columns split by hairlines ---------- */
+.experience__container {
+  position: relative;
+  border-top: 1px solid #e3e3e3;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 0 5vw;
+  display: flex;
+  justify-content: center;
+}
+
+.experience__card__wrap + .experience__card__wrap .experience__card {
+  border-left: 1px solid #e3e3e3;
+}
+
+.experience__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(1.5rem, 3.5vh, 2.5rem) clamp(1rem, 2vw, 2rem) clamp(1.75rem, 4vh, 3rem);
+  color: #111;
+  transition: background-color 0.5s ease;
+}
+
+.experience__card__index {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.4s ease;
+}
+
+.experience__card__count {
+  margin: clamp(1.25rem, 4vh, 2.75rem) 0 0.6rem;
+  font-size: clamp(3rem, 6vw, 5.75rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+/* the "+" sits high and in brand red, like a superscript */
+.experience__card__plus {
+  display: inline-block;
+  margin-left: 0.04em;
+  font-size: 0.55em;
+  vertical-align: top;
+  line-height: 1;
+  color: var(--color-brand);
+}
+
+.experience__card__text {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #3a3a3a;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .experience__card:hover {
+    background: #f6f6f6;
+  }
+
+  .experience__card:hover .experience__card__index {
+    color: var(--color-brand);
+  }
+}
+
+/* ---------- Mobile / tablet ---------- */
+@media (max-width: 899px) {
+  .pin__wrapper {
+    padding-top: 6rem; /* clear fixed navbars on small screens */
+  }
+
+  .about__title {
+    font-size: clamp(2.5rem, 12.5vw, 5.5rem);
+    white-space: normal;
+  }
+
+  .about__container {
+    padding: 0 5vw;
+  }
+
+  .titles {
+    padding: 0 5vw;
+  }
+
+  .about__container {
+    padding-bottom: 1.25rem;
+  }
+
+  .about__meta {
+    display: none;
+  }
+
+  .bottom__row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .about__text {
+    max-width: none;
+    font-size: 0.9rem;
+  }
+
+  .learn__circle {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  /* 2 x 2 grid so the stats fit in one screen while pinned */
+  .experience__container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0 5vw;
+  }
+
+  .experience__card {
+    padding: 0.9rem 0.75rem 1rem;
+  }
+
+  /* hairlines for a 2 x 2 grid: left line on the right column, top line on the second row */
+  .experience__card__wrap + .experience__card__wrap .experience__card {
+    border-left: 0;
+  }
+
+  .experience__card__wrap:nth-of-type(even) .experience__card {
+    border-left: 1px solid #e3e3e3;
+  }
+
+  .experience__card__wrap:nth-of-type(n + 3) .experience__card {
+    border-top: 1px solid #e3e3e3;
+  }
+
+  .experience__card__count {
+    margin-top: 0.6rem;
+    font-size: clamp(2.25rem, 11vw, 3.25rem);
+  }
+
+  .experience__card__text {
+    font-size: 0.8rem;
+  }
+}
+
+/* red cue line along the top border, fills while the section is pinned */
+.progress {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--color-brand);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress {
+    display: none;
+  }
+}

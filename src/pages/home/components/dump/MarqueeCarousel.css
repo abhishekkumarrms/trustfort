@@ -1,0 +1,44 @@
+.marquee-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  /* Full-bleed: cancel the .page horizontal padding so the rows span the screen. */
+  margin-inline: calc(50% - 50vw);
+  box-sizing: border-box;
+  /* Scroll distance the sticky viewport stays pinned for. */
+  height: 300vh;
+}
+
+.marquee-carousel__viewport {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.marquee-carousel__canvas {
+  position: absolute;
+  inset: 0;
+  /* The carousel is scroll-driven only — never swallow wheel/touch events. */
+  pointer-events: none;
+}
+
+.marquee-carousel__title {
+  position: absolute;
+  /* Sits below the navbar, on the same 5vw gutter as the rest of the site. */
+  top: clamp(96px, 11vh, 136px);
+  left: 5vw;
+  z-index: 1;
+  margin: 0;
+  font-size: clamp(1.75rem, 3.5vw, 5rem);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.marquee-carousel__canvas > div,
+.marquee-carousel__canvas canvas {
+  pointer-events: none !important;
+  touch-action: auto !important;
+}

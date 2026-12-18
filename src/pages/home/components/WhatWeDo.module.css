@@ -1,0 +1,245 @@
+.section {
+  position: relative;
+  width: 100%;
+  background: var(--color-bg);
+  color: #0b0b0b;
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  /* top padding clears the fixed navbar while the header is held at the top */
+  padding: clamp(5.5rem, 12vh, 7rem) 5vw clamp(1.25rem, 3vh, 2rem);
+  position: relative;
+  z-index: 10;
+  background: var(--color-bg);
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(3rem, 5.4vw, 5.5rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+.tagline {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Tiles: each one exactly fills the screen ---------- */
+.stack {
+  position: relative;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  /* fills the screen below the sticky header */
+  height: calc(100vh - var(--wwd-head-h, 0px));
+  height: calc(100svh - var(--wwd-head-h, 0px));
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+/* divider at the top of each card, per the design: 2px grey, inset 113px from each side */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(113 * var(--s));
+  right: calc(113 * var(--s));
+  z-index: 1;
+  height: max(1px, calc(2 * var(--s)));
+  background: #808080;
+}
+
+.inner {
+  height: 100%;
+  display: grid;
+  /* design (1440 frame): photo 441px wide, starting at x 798 and ending 201px from the right */
+  grid-template-columns: minmax(0, 1fr) calc(441 * var(--s));
+  align-items: center;
+  gap: 5vw;
+  /* design: ~70px above and below the photo inside each card */
+  padding: calc(70 * var(--s)) calc(201 * var(--s)) calc(70 * var(--s)) calc(72 * var(--s));
+}
+
+/* Card copy, per the Desktop - 54 design (1440px frame):
+   title at the top of the column, level with the photo's top edge;
+   description at the bottom, close to the photo's bottom edge;
+   the column starts 219px from the left of the page (72px page padding + 147px). */
+.copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  align-self: center;
+  height: 100%;
+  max-height: calc(600 * var(--s));
+  padding: calc(4 * var(--s)) 0 calc(50 * var(--s)) calc(147 * var(--s));
+}
+
+
+/* design: 66px, 63px line height, tight tracking; stroke weight matches Urbanist 600 */
+.title {
+  margin: 0;
+  font-size: max(2.4rem, calc(66 * var(--s)));
+  font-weight: 600;
+  line-height: 0.955;
+  letter-spacing: -0.045em;
+  color: #000;
+}
+
+/* design: 18px / 23px, ~440px wide */
+.text {
+  max-width: calc(450 * var(--s));
+  min-width: min(20rem, 100%);
+  margin: 0;
+  font-size: max(0.95rem, calc(18 * var(--s)));
+  /* the design's body text is solid black and denser than Urbanist 400 */
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  color: #000;
+}
+
+.media {
+  justify-self: end;
+  width: 100%;
+  height: 100%;
+  /* the design's photo is ~441 x 437; keep it from turning into a tall strip on tall screens */
+  max-height: calc(600 * var(--s));
+  overflow: hidden;
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+/* landscape tablets: keep two columns, but let the photo use more of the height */
+@media (min-width: 761px) and (max-width: 1100px) and (orientation: landscape) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4vw;
+  }
+
+  .media {
+    max-height: 64svh;
+  }
+}
+
+/* portrait tablets: the tiles are tall, so stack copy over a large photo */
+@media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
+  .inner {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: clamp(2rem, 4vh, 3rem);
+    padding: 2rem 5vw clamp(2.5rem, 5vh, 4rem);
+  }
+
+  .copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-areas: 'title text';
+    align-items: end;
+    column-gap: 4vw;
+    row-gap: 1.25rem;
+    height: auto;
+    max-height: none;
+    padding: 0;
+  }
+
+  .title {
+    grid-area: title;
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+  }
+
+  .text {
+    grid-area: text;
+  }
+
+  .media {
+    justify-self: stretch;
+    max-height: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .head {
+    padding: clamp(4rem, 10vh, 6rem) 5vw 2rem;
+  }
+
+  .inner {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 1.25rem;
+    padding: 1.25rem 5vw max(1.25rem, env(safe-area-inset-bottom));
+  }
+
+  .copy {
+    justify-content: flex-start;
+    gap: 0.9rem;
+    height: auto;
+    max-height: none;
+    padding: 0;
+  }
+
+  .title {
+    font-size: clamp(2rem, 9vw, 2.8rem);
+  }
+
+  .text {
+    font-size: 0.95rem;
+  }
+
+  .media {
+    max-height: none;
+  }
+}
+
+/* phones held sideways: the tile must fit the short screen while pinned */
+@media (max-height: 560px) and (orientation: landscape) {
+  .card {
+    min-height: 0;
+  }
+
+  .inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: none;
+    align-items: center;
+    padding: 1rem 5vw;
+    gap: 4vw;
+  }
+
+  .copy {
+    justify-content: center;
+    gap: 0.75rem;
+    height: auto;
+    padding: 0;
+  }
+
+  .title {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+  }
+
+  .text {
+    font-size: 0.9rem;
+  }
+
+  .media {
+    max-height: calc(100svh - 6rem);
+  }
+}

@@ -1,0 +1,73 @@
+.label {
+  display: flex;
+  flex-direction: column;
+  border-radius: 6px;
+  overflow: hidden;
+  /* kraft paper with a faint fibre texture */
+  background:
+    repeating-linear-gradient(115deg, rgba(0, 0, 0, 0.025) 0 2px, transparent 2px 7px),
+    #d9b98c;
+  color: #2a1f12;
+}
+
+/* hazard-style stripe in the brand colour */
+.stripe {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 0.8rem;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--accent) 0 10px,
+    #1b1b1b 10px 20px
+  );
+  color: #fff;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0 0.8rem;
+  min-height: 0;
+}
+
+.route {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+}
+
+.key {
+  font-size: 0.52rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.arrow {
+  opacity: 0.6;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 0.8rem 0.5rem;
+  border-top: 1px dashed rgba(42, 31, 18, 0.35);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

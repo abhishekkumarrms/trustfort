@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "description": "Run functions/_middleware.js (link-preview domain swap) on pages only, never on videos, images or built files.",
+  "include": ["/*"],
+  "exclude": ["/assets/*", "/video/*", "/*.png", "/*.jpg", "/*.svg", "/*.webp", "/*.ico", "/*.json"]
+}

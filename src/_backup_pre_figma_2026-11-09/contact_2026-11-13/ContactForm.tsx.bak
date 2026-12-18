@@ -1,0 +1,126 @@
+import { useState, type FormEvent, type MouseEvent } from 'react'
+import { CONTACT, serviceOptions } from '../contact.data'
+import Style from './ContactForm.module.css'
+
+type Channel = 'email' | 'whatsapp'
+
+/**
+ * Project enquiry. There is no form backend yet, so sending opens the visitor's email app
+ * (or WhatsApp) with the enquiry written out. Swap `send()` for an API call when one exists.
+ */
+export function ContactForm() {
+  const [services, setServices] = useState<string[]>([])
+  const [sent, setSent] = useState<Channel | null>(null)
+
+  const toggle = (name: string) =>
+    setServices((current) => (current.includes(name) ? current.filter((s) => s !== name) : [...current, name]))
+
+  const send = (form: HTMLFormElement, channel: Channel) => {
+    const data = new FormData(form)
+    const field = (key: string) => String(data.get(key) ?? '').trim()
+    const lines = [
+      `Name: ${field('name')}`,
+      field('company') && `Company: ${field('company')}`,
+      `Email: ${field('email')}`,
+      field('phone') && `Phone: ${field('phone')}`,
+      services.length > 0 && `Services: ${services.join(', ')}`,
+      field('city') && `City / venue: ${field('city')}`,
+      field('date') && `Dates: ${field('date')}`,
+      '',
+      field('message'),
+    ].filter((line) => line !== false && line !== '') as string[]
+    const body = lines.join('\n')
+    const subject = `Project enquiry — ${field('company') || field('name')}`
+
+    const url =
+      channel === 'email'
+        ? `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+        : `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(`${subject}\n\n${body}`)}`
+    if (channel === 'email') window.location.href = url
+    else window.open(url, '_blank', 'noopener,noreferrer')
+    setSent(channel)
+  }
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    send(event.currentTarget, 'email')
+  }
+
+  const sendWhatsApp = (event: MouseEvent<HTMLButtonElement>) => {
+    const form = event.currentTarget.form
+    if (form && form.reportValidity()) send(form, 'whatsapp')
+  }
+
+  return (
+    <form className={Style.form} onSubmit={handleSubmit}>
+      <div className={Style.grid}>
+        <label className={Style.field}>
+          <span className={Style.label}>Name*</span>
+          <input name="name" type="text" autoComplete="name" required />
+        </label>
+        <label className={Style.field}>
+          <span className={Style.label}>Company / institution</span>
+          <input name="company" type="text" autoComplete="organization" />
+        </label>
+        <label className={Style.field}>
+          <span className={Style.label}>Email*</span>
+          <input name="email" type="email" autoComplete="email" required />
+        </label>
+        <label className={Style.field}>
+          <span className={Style.label}>Phone</span>
+          <input name="phone" type="tel" autoComplete="tel" />
+        </label>
+      </div>
+
+      <fieldset className={Style.services}>
+        <legend className={Style.label}>What do you need?</legend>
+        <div className={Style.pills}>
+          {serviceOptions.map((name) => {
+            const active = services.includes(name)
+            return (
+              <button
+                key={name}
+                type="button"
+                className={active ? `${Style.pill} ${Style.pill_active}` : Style.pill}
+                aria-pressed={active}
+                onClick={() => toggle(name)}
+              >
+                {name}
+              </button>
+            )
+          })}
+        </div>
+      </fieldset>
+
+      <div className={Style.grid}>
+        <label className={Style.field}>
+          <span className={Style.label}>City / venue</span>
+          <input name="city" type="text" />
+        </label>
+        <label className={Style.field}>
+          <span className={Style.label}>Dates</span>
+          <input name="date" type="text" placeholder="e.g. March 2027" />
+        </label>
+      </div>
+
+      <label className={`${Style.field} ${Style.field_wide}`}>
+        <span className={Style.label}>About the project*</span>
+        <textarea name="message" rows={4} required placeholder="Audience size, format, anything we should know" />
+      </label>
+
+      <div className={Style.actions}>
+        <button type="submit" className={`${Style.button} ${Style.button_primary}`}>
+          Send enquiry <span aria-hidden="true">→</span>
+        </button>
+        <button type="button" className={Style.button} onClick={sendWhatsApp}>
+          Send on WhatsApp
+        </button>
+      </div>
+
+      <p className={Style.status} role="status">
+        {sent === 'email' && 'Your email app should open with the enquiry ready to send.'}
+        {sent === 'whatsapp' && 'WhatsApp should open with the enquiry ready to send.'}
+      </p>
+    </form>
+  )
+}

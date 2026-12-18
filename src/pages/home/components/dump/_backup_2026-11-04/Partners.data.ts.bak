@@ -1,0 +1,26 @@
+import type { Partner } from './Partners'
+
+/**
+ * Add a business: one line below. Add a logo: drop `<id>.svg` into src/assets/partners/.
+ * `cursor`: hover design (pass · ticket · wristband · stamp · tag · sticker · cue · led · label),
+ *   see src/components/brand_cursor/README.md. Omit it to cycle designs automatically.
+ * `accent` / `ink`: brand colour and the text colour on top of it (ink defaults to white).
+ */
+export const partners: Partner[] = [
+  { id: 'up-government', name: 'Uttar Pradesh Government', details: ['State government', 'Public administration', 'Infrastructure'], cursor: 'stamp', accent: '#d9661f' },
+  { id: 'ncte', name: 'NCTE', details: ['National regulatory body', 'Teacher education', 'Policy'], cursor: 'cue', accent: '#3d6ad6' },
+  { id: 'namami-gange', name: 'Namami Gange', details: ['National mission', 'Water conservation', 'Public initiative'], cursor: 'wristband', accent: '#0e7c86' },
+  { id: 'vivo', name: 'Vivo', details: ['Smartphones', 'Consumer electronics', 'Global brand'], cursor: 'led', accent: '#4f7cff' },
+  { id: 'acc', name: 'ACC', details: ['Cement', 'Building materials', 'Industrial manufacturing'], cursor: 'ticket', accent: '#c8102e' },
+  { id: 'panasonic', name: 'Panasonic', details: ['Electronics', 'Appliances', 'Global technology brand'], cursor: 'pass', accent: '#0041c0' },
+  { id: 'zepto', name: 'Zepto', details: ['Quick commerce', 'Grocery delivery', 'E-commerce'], cursor: 'sticker', accent: '#5a1e96' },
+  { id: 'godrej-properties', name: 'Godrej Properties', details: ['Real estate', 'Development', 'Residential and commercial'], cursor: 'tag', accent: '#2b2d84' },
+  { id: 'lic', name: 'LIC', details: ['Insurance', 'Financial services', 'Public sector'], cursor: 'stamp', accent: '#0b4ea2' },
+  { id: 'makemytrip', name: 'MakeMyTrip', details: ['Travel booking', 'Online travel agency', 'Tourism'], cursor: 'ticket', accent: '#e7362a' },
+  { id: 'valvoline', name: 'Valvoline', details: ['Lubricants', 'Automotive services', 'Industrial fluids'], cursor: 'wristband', accent: '#0f4fa8' },
+  { id: 'myntra', name: 'Myntra', details: ['Fashion e-commerce', 'Lifestyle retail', 'Online shopping'], cursor: 'sticker', accent: '#ff3f6c' },
+  { id: 'flipkart', name: 'Flipkart', details: ['E-commerce marketplace', 'Retail', 'Digital commerce'], cursor: 'pass', accent: '#2874f0' },
+  { id: 'ekart', name: 'Ekart', details: ['Logistics', 'Delivery network', 'E-commerce support'], cursor: 'label', accent: '#ffb400' },
+  { id: 'oyo', name: 'OYO', details: ['Hospitality', 'Travel booking', 'Accommodation platform'], cursor: 'tag', accent: '#ee2a24' },
+  { id: 'blinkit', name: 'Blinkit', details: ['Quick commerce', 'Grocery delivery', 'Instant shopping'], cursor: 'led', accent: '#f8cb46' },
+]

@@ -1,0 +1,10 @@
+import { WorkGrid } from './components/WorkGrid'
+
+export function WorksPage() {
+  return (
+    <main className="page">
+      <h1 className="section-title">Works</h1>
+      <WorkGrid />
+    </main>
+  )
+}

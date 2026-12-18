@@ -1,0 +1,10 @@
+.section_container{
+    width: 100%;
+    /* no 1920px cap: a capped section hugs the left edge on wide screens,
+       out of line with the full-width sections around it */
+    max-width: 100%;
+    padding: 0 clamp(1rem, 5vw, 5vw);
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+}

@@ -1,0 +1,46 @@
+.page {
+  background: #f8f8f8;
+}
+
+.sentinel {
+  height: 1px;
+}
+
+.sr_only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* "← All work": a small, quiet way back to the grid, pinned just under the navbar */
+.back {
+  position: fixed;
+  top: 92px;
+  left: 5vw;
+  z-index: 20;
+  padding: 7px 14px 8px;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.85);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background-color 0.3s ease;
+}
+
+.back:hover,
+.back:focus-visible {
+  background: var(--color-brand, #e01e37);
+}
+
+@media (max-width: 1023.98px) {
+  .back {
+    top: 84px;
+    left: 20px;
+  }
+}

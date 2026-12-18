@@ -1,0 +1,36 @@
+.ticket {
+  display: flex;
+  border-radius: 10px;
+  background: var(--accent);
+  /* half-circle notches on both sides */
+  -webkit-mask:
+    radial-gradient(circle at 0 50%, transparent 10px, #000 10.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 10px, #000 10.5px) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle at 0 50%, transparent 10px, #000 10.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 10px, #000 10.5px) right / 51% 100% no-repeat;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0 1rem 0 1.4rem;
+  min-width: 0;
+}
+
+.stub {
+  width: 4.25rem;
+  display: grid;
+  place-items: center;
+  border-left: 2px dashed color-mix(in srgb, var(--ink) 45%, transparent);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.stub span {
+  transform: rotate(-90deg);
+}

@@ -1,0 +1,41 @@
+/* a quiet line of text; the only movement is the drift (and the scroll speed-up) */
+.band {
+  position: relative;
+  overflow: hidden;
+  background: #0b0b0b;
+  color: rgba(255, 255, 255, 0.6);
+  padding: calc(26 * var(--s)) 0;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.group {
+  display: flex;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  padding-right: calc(72 * var(--s));
+  font-size: calc(15 * var(--s));
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (max-width: 1023.98px) {
+  .band {
+    padding: 18px 0;
+  }
+  .item {
+    padding-right: 40px;
+    font-size: 12px;
+  }
+}

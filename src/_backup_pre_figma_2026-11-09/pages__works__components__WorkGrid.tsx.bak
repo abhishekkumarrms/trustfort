@@ -1,0 +1,12 @@
+import { works } from '@/data/works'
+import { WorkCard } from '@/components/work/WorkCard'
+
+export function WorkGrid() {
+  return (
+    <div className="work-grid">
+      {works.map((work) => (
+        <WorkCard key={work.slug} work={work} />
+      ))}
+    </div>
+  )
+}

@@ -1,0 +1,365 @@
+import { useState, useRef } from "react";
+import { gsap, useGSAP, scrubOnce } from "@/lib/gsap";
+import Style from "./About.module.css";
+import CursorTrigger from "@/components/expressive_cursor/CursorTrigger";
+import { SectionContainer } from "@/components/section_container/SectionContainer";
+
+// Cursor presets (keeps the JSX readable)
+const lensCursor = {
+  width: "120px",
+  height: "120px",
+  borderRadius: "50%",
+  fontSize: "0.8rem",
+  fontWeight: 600,
+  letterSpacing: "0.08em",
+  textTransform: "uppercase",
+};
+
+// "Learn More": indigo -> coral gradient orb with a glow
+const goCursor = {
+  width: "96px",
+  height: "96px",
+  borderRadius: "50%",
+  backgroundColor: "#6c5ce7", // fallback / the part that animates smoothly
+  backgroundImage: "linear-gradient(135deg, #6c5ce7 0%, #ff4757 100%)",
+  color: "#fff",
+  fontSize: "0.85rem",
+  fontWeight: 700,
+  boxShadow: "0 12px 36px rgba(108, 92, 231, 0.55)",
+};
+
+// One cursor per stat card: each has its own colour, shape and glow
+const statCursors = [
+  {
+    // Events Delivered: coral circle
+    content: "✦",
+    inverse: false,
+    styles: {
+      width: "96px",
+      height: "96px",
+      borderRadius: "50%",
+      backgroundColor: "#ff4757",
+      color: "#fff",
+      fontSize: "2rem",
+      boxShadow: "0 12px 32px rgba(255, 71, 87, 0.5)",
+    },
+  },
+  {
+    // Brands & Institutions: violet pill with a word
+    content: "Brands",
+    inverse: false,
+    styles: {
+      width: "132px",
+      height: "52px",
+      borderRadius: "999px",
+      backgroundColor: "#6c5ce7",
+      color: "#fff",
+      fontSize: "0.85rem",
+      fontWeight: 700,
+      letterSpacing: "0.08em",
+      textTransform: "uppercase",
+      boxShadow: "0 12px 32px rgba(108, 92, 231, 0.5)",
+    },
+  },
+  {
+    // Clients Reached: mint squircle
+    content: "♥",
+    inverse: false,
+    styles: {
+      width: "88px",
+      height: "88px",
+      borderRadius: "28px",
+      backgroundColor: "#55efc4",
+      color: "#0b3d33",
+      fontSize: "2rem",
+      boxShadow: "0 12px 32px rgba(85, 239, 196, 0.5)",
+    },
+  },
+  {
+    // Years Experience: X-ray lens (inverts whatever is underneath)
+    content: "∞",
+    inverse: true,
+    styles: {
+      width: "110px",
+      height: "110px",
+      borderRadius: "50%",
+      fontSize: "2.25rem",
+      fontWeight: 300,
+    },
+  },
+];
+
+// Splits "Line one\nLine two" into masked lines > words > chars.
+// `accent` colours one word (punctuation ignored) in the brand red.
+function SplitChars({ text, accent }: { text: string; accent?: string }) {
+  return text.split("\n").map((line, i) => (
+    <span className={Style.line} key={i}>
+      <span className={Style.line__inner}>
+        {line.split(" ").map((word, j, arr) => {
+          const isAccent = accent !== undefined && word.replace(/[^\p{L}\p{N}]/gu, "") === accent;
+          return (
+            <span key={j}>
+              <span
+                className={isAccent ? `${Style.word} ${Style.accent}` : Style.word}
+                data-word
+                aria-hidden="true"
+              >
+                {[...word].map((char, k) => (
+                  <span className={Style.char} data-char key={k}>
+                    {char}
+                  </span>
+                ))}
+              </span>
+              {j < arr.length - 1 && " "}
+            </span>
+          );
+        })}
+      </span>
+    </span>
+  ));
+}
+
+export function About() {
+  const [experienceData] = useState([
+    { count: 50, text: "Events Delivered" },
+    { count: 78, text: "Brands & Institutions" },
+    { count: 36, text: "Clients Reached" },
+    { count: 10, text: "Years Experience" },
+  ]);
+
+  const sectionRef = useRef<HTMLElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
+  const title1Ref = useRef<HTMLHeadingElement>(null);
+  const title2Ref = useRef<HTMLHeadingElement>(null);
+  const linkRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLSpanElement>(null);
+
+  useGSAP(() => {
+    const sectionEl = sectionRef.current;
+    const pinEl = pinRef.current;
+    const title1 = title1Ref.current;
+    const title2 = title2Ref.current;
+    if (!sectionEl || !pinEl || !title1 || !title2) return;
+
+    const words1 = title1.querySelectorAll("[data-word]");
+    const chars1 = title1.querySelectorAll("[data-char]");
+    const chars2 = title2.querySelectorAll("[data-char]");
+    const cards = sectionEl.querySelectorAll("[data-card]");
+    const counters = gsap.utils.toArray<HTMLElement>("[data-count]", sectionEl);
+    const mm = gsap.matchMedia();
+
+    // ---------- Full motion ----------
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // Each element is animated by only ONE of the two timelines below, so they never fight:
+      // arrival -> title-1 words, cards, counters
+      // pinned  -> title-1 chars, title-2 chars, link, progress line
+      gsap.set(chars2, { yPercent: 110, rotateX: -85, opacity: 0 });
+      // autoAlpha also sets visibility:hidden, so the hidden link can't trigger the cursor
+      gsap.set(linkRef.current, { autoAlpha: 0, y: 20 });
+
+      // 1. Arrival: the headline words and stats rise in as the section scrolls up.
+      const arrive = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: scrubOnce({
+          trigger: sectionEl,
+          start: "top bottom",
+          end: "top top",
+          scrub: true,
+        }),
+      });
+
+      arrive
+        .from(
+          words1,
+          {
+            yPercent: 110,
+            rotateX: -70,
+            opacity: 0,
+            stagger: 0.08,
+            duration: 0.45,
+            ease: "power3.out",
+          },
+          0.3,
+        )
+        .from(cards, { y: 90, opacity: 0, stagger: 0.07, duration: 0.4, ease: "power3.out" }, 0.45);
+
+      // numbers count up as the cards arrive
+      counters.forEach((el) => {
+        const target = Number(el.dataset.count) || 0;
+        const counter = { value: 0 };
+        el.textContent = "0";
+        arrive.to(
+          counter,
+          {
+            value: target,
+            duration: 0.5,
+            ease: "power2.out",
+            onUpdate: () => {
+              el.textContent = String(Math.round(counter.value));
+            },
+          },
+          0.5,
+        );
+      });
+
+      // 2. Pinned: headline flips letter by letter like event signage
+      const tl = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: scrubOnce({
+          trigger: pinEl,
+          start: "top top",
+          // Shorter scroll distance on phones, recalculated on refresh
+          end: () => (window.innerWidth >= 900 ? "+=200%" : "+=150%"),
+          pin: true,
+          scrub: 0.8, // a little lag for a fluid, weighted feel
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        }),
+      });
+
+      // Title 1 flips up and away
+      tl.to(
+        chars1,
+        {
+          yPercent: -110,
+          rotateX: 85,
+          opacity: 0,
+          stagger: { each: 0.025, from: "start" },
+          ease: "power2.in",
+          duration: 0.4,
+        },
+        0.05,
+      )
+        // Title 2 flips up into place, overlapping slightly
+        .to(
+          chars2,
+          {
+            yPercent: 0,
+            rotateX: 0,
+            opacity: 1,
+            stagger: { each: 0.025, from: "start" },
+            ease: "power3.out",
+            duration: 0.5,
+          },
+          0.45,
+        )
+        // "Learn More" arrives once title 2 has landed
+        .to(linkRef.current, { autoAlpha: 1, y: 0, duration: 0.15, ease: "power2.out" }, ">-0.15");
+
+      // red line fills across the pin, like a show cue progressing
+      tl.fromTo(
+        progressRef.current,
+        { scaleX: 0 },
+        { scaleX: 1, duration: tl.duration(), ease: "none" },
+        0,
+      );
+
+      // Small hold at the end so the final title can be read before unpinning
+      tl.to({}, { duration: 0.15 });
+
+      return () => {
+        counters.forEach((el) => {
+          el.textContent = el.dataset.count ?? "";
+        });
+      };
+    });
+
+    // ---------- Reduced motion: no pin, just show title 2 ----------
+    mm.add("(prefers-reduced-motion: reduce)", () => {
+      gsap.set(title1, { display: "none" });
+      gsap.set(title2, { opacity: 1 });
+
+      return () => {
+        gsap.set(title1, { clearProps: "display" });
+        gsap.set(title2, { clearProps: "opacity" });
+      };
+    });
+
+    // useGSAP reverts the surrounding context on unmount; matchMedia needs its own cleanup
+    return () => mm.revert();
+  }, { scope: sectionRef });
+
+  return (
+    <SectionContainer ref={sectionRef} className={Style.main__section}>
+      {/* everything inside is pinned while the titles swap */}
+      <div className={Style.pin__wrapper} ref={pinRef}>
+        <div className={Style.about__container}>
+          <p className={Style.about__eyebrow}>About us</p>
+
+          {/* X-ray lens over the titles; hints that scrolling changes the headline */}
+          <CursorTrigger
+            className={Style.titles}
+            cursorContent={<span>Scroll</span>}
+            cursorStyles={lensCursor}
+            inverse={true}
+            position="center-center"
+          >
+            <h2
+              className={Style.about__title}
+              ref={title1Ref}
+              aria-label="We Create Experiences"
+            >
+              <SplitChars text={"We Create\nExperiences"} />
+            </h2>
+            <h2
+              className={Style.about__title}
+              ref={title2Ref}
+              aria-label="That People Remember."
+            >
+              <SplitChars text={"That People\nRemember."} accent="Remember" />
+            </h2>
+          </CursorTrigger>
+
+          <CursorTrigger
+            cursorContent={<span>Go →</span>}
+            cursorStyles={goCursor}
+            position="center-center"
+          >
+            <div className={Style.bottom__container} ref={linkRef}>
+              Learn More
+              <svg
+                className={Style.about__arrow}
+                width="28"
+                height="12"
+                viewBox="0 0 28 12"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M0 6H26M21 1L26 6L21 11"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
+          </CursorTrigger>
+        </div>
+
+        {/* experience */}
+        <div className={Style.experience__container}>
+          <span className={Style.progress} ref={progressRef} aria-hidden="true" />
+          {experienceData.map((elem, ind) => (
+            <CursorTrigger
+              key={ind}
+              className={Style.experience__card__wrap}
+              cursorContent={<span>{statCursors[ind].content}</span>}
+              cursorStyles={statCursors[ind].styles}
+              inverse={statCursors[ind].inverse}
+              position="bottom-right"
+            >
+              <div className={Style.experience__card} data-card>
+                <p className={Style.experience__card__count}>
+                  <span data-count={elem.count}>{elem.count}</span>
+                  <span className={Style.experience__card__plus}>+</span>
+                </p>
+                <div className={Style.experience__card__text}>{elem.text}</div>
+              </div>
+            </CursorTrigger>
+          ))}
+        </div>
+      </div>
+    </SectionContainer>
+  );
+}

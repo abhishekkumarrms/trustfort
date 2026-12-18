@@ -1,0 +1,20 @@
+.page-transition {
+  position: relative;
+}
+
+.page-transition.is-entering {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+/* Full-screen panel between the old and new page; its colour and shape are set per preset. */
+.page-transition__veil {
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+  pointer-events: none;
+  visibility: hidden;
+}

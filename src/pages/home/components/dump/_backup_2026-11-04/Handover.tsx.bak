@@ -1,0 +1,182 @@
+import { useRef } from 'react'
+import { gsap, ScrollTrigger, useGSAP, scrubOnce } from '@/lib/gsap'
+import { SectionContainer } from '@/components/section_container/SectionContainer'
+import Style from './Handover.module.css'
+
+/* ---------- Photo ----------
+   Drop the photo into src/assets/handover/ (any file name). The first image found is used. */
+const photos = import.meta.glob<string>('@/assets/handover/*.{png,jpg,jpeg,webp,avif}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
+const photo = Object.values(photos)[0]
+
+export function Handover() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const frameRef = useRef<HTMLDivElement>(null)
+  const imgRef = useRef<HTMLImageElement>(null)
+  const slotRef = useRef<HTMLDivElement>(null)
+  const line1Ref = useRef<HTMLSpanElement>(null)
+  const line2Ref = useRef<HTMLSpanElement>(null)
+  const textRef = useRef<HTMLParagraphElement>(null)
+
+  useGSAP(
+    () => {
+      const section = sectionRef.current
+      const frame = frameRef.current
+      const img = imgRef.current
+      const slot = slotRef.current
+      if (!section || !frame || !img || !slot) return
+
+      /* Geometry: the photo layer always covers the whole section. To "place" it in the
+         slot we clip it to the slot's rectangle and move/scale the image so it covers the
+         slot exactly (no stretching, whatever the screen shape). */
+      // The image element is sized to the photo's own proportions, just big enough to cover
+      // the section and centred in it. (If it were the section's size, object-fit would crop
+      // the overflow away and a scaled-down photo couldn't fill a differently shaped slot.)
+      const cover = () => {
+        const s = section.getBoundingClientRect()
+        const nw = img.naturalWidth || 1600
+        const nh = img.naturalHeight || 1067
+        const c = Math.max(s.width / nw, s.height / nh)
+        const width = nw * c
+        const height = nh * c
+        return { width, height, left: (s.width - width) / 2, top: (s.height - height) / 2 }
+      }
+
+      const geom = () => {
+        const s = section.getBoundingClientRect()
+        const r = slot.getBoundingClientRect()
+        const top = r.top - s.top
+        const left = r.left - s.left
+        const right = s.right - r.right
+        const bottom = s.bottom - r.bottom
+        const nw = img.naturalWidth || 1600
+        const nh = img.naturalHeight || 1067
+        const coverSection = Math.max(s.width / nw, s.height / nh)
+        const coverSlot = Math.max(r.width / nw, r.height / nh)
+        return {
+          clip: `inset(${top}px ${right}px ${bottom}px ${left}px round 16px)`,
+          x: left + r.width / 2 - s.width / 2,
+          y: top + r.height / 2 - s.height / 2,
+          scale: coverSlot / coverSection,
+        }
+      }
+
+      const mm = gsap.matchMedia()
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap
+          .timeline({
+            scrollTrigger: scrubOnce({
+              trigger: section,
+              start: 'top top',
+              end: '+=150%',
+              pin: true,
+              // must be explicit: <main class="page"> is a flex container, where
+              // ScrollTrigger would otherwise skip the scroll space for the pin
+              pinSpacing: true,
+              scrub: 1,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+            }),
+          })
+          // 1. the photo closes from full-screen into its slot
+          .fromTo(
+            frame,
+            { clipPath: 'inset(0px 0px 0px 0px round 0px)' },
+            { clipPath: () => geom().clip, ease: 'power3.inOut', duration: 1 },
+            0,
+          )
+          .fromTo(
+            img,
+            {
+              x: 0,
+              y: 0,
+              scale: 1.08,
+              width: () => cover().width,
+              height: () => cover().height,
+              left: () => cover().left,
+              top: () => cover().top,
+            },
+            {
+              x: () => geom().x,
+              y: () => geom().y,
+              scale: () => geom().scale,
+              width: () => cover().width,
+              height: () => cover().height,
+              left: () => cover().left,
+              top: () => cover().top,
+              ease: 'power3.inOut',
+              duration: 1,
+            },
+            0,
+          )
+          // 2. the two heading lines slide in from opposite sides to meet around it
+          .from(line1Ref.current, { x: () => -window.innerWidth * 0.55, duration: 0.75, ease: 'power3.out' }, 0.25)
+          .from(line2Ref.current, { x: () => window.innerWidth * 0.55, duration: 0.75, ease: 'power3.out' }, 0.25)
+          // 3. the paragraph rises in last
+          .from(textRef.current, { y: 30, opacity: 0, duration: 0.4, ease: 'power2.out' }, 0.65)
+          // short hold on the finished layout before unpinning
+          .to({}, { duration: 0.15 })
+      })
+
+      // Reduced motion: no animation, the photo simply sits in its slot
+      mm.add('(prefers-reduced-motion: reduce)', () => {
+        const place = () => {
+          const g = geom()
+          frame.style.clipPath = g.clip
+          gsap.set(img, { ...cover(), x: g.x, y: g.y, scale: g.scale })
+        }
+        place()
+        window.addEventListener('resize', place)
+        return () => {
+          window.removeEventListener('resize', place)
+          frame.style.clipPath = ''
+        }
+      })
+
+      return () => mm.revert()
+    },
+    { scope: sectionRef },
+  )
+
+  return (
+    <SectionContainer ref={sectionRef} className={Style.handover} aria-labelledby="handover-title">
+      <div className={Style.layout}>
+        {/* display: contents, so each line is its own grid item */}
+        <h2 className={Style.title} id="handover-title">
+          <span className={`${Style.line} ${Style.line1}`} ref={line1Ref}>
+            From the first brief
+          </span>{' '}
+          <span className={`${Style.line} ${Style.line2}`} ref={line2Ref}>
+            to the final <span className={Style.accent}>handover.</span>
+          </span>
+        </h2>
+
+        <p className={Style.text} ref={textRef}>
+          Ideas become memorable experiences only when design, production, technology and operations
+          move together. TrustFort combines all four, giving clients clear ownership and fewer
+          hand-offs.
+        </p>
+
+        {/* where the photo ends up (the photo layer itself is positioned over the section) */}
+        <div className={Style.slot} ref={slotRef} aria-hidden="true" />
+      </div>
+
+      <div className={Style.frame} ref={frameRef}>
+        {photo && (
+          <img
+            ref={imgRef}
+            className={Style.photo}
+            src={photo}
+            alt="Dignitaries on stage at a government event produced by TrustFort"
+            draggable={false}
+            onLoad={() => ScrollTrigger.refresh()}
+          />
+        )}
+      </div>
+    </SectionContainer>
+  )
+}

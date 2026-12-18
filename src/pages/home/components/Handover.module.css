@@ -1,0 +1,174 @@
+/* Layout follows the x2ycreative.com hero: 10vw above a full-width uppercase heading,
+   then a 16:9 photo ~30% wide sitting 5vw below it, which grows (pinned) to 80% wide. */
+
+.handover {
+  position: relative;
+  z-index: 1;
+  background: var(--color-bg);
+  color: #0b0b0b;
+  text-align: center;
+
+  /* final photo size: 80% of the screen width, but never taller than the screen */
+  --photo-w: min(80vw, calc((100svh - 4rem) * 16 / 9));
+  /* starting photo size: 30% of the screen width */
+  --photo-start: 30vw;
+}
+
+/* ---------- Heading ---------- */
+.header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10vw 5vw 0;
+}
+
+/* sized so "TO THE FINAL HANDOVER." fills the 90vw content width on one line, like the x2y heading */
+.title {
+  margin: 0;
+  width: 100%;
+  font-size: 7.5vw;
+  font-weight: 600;
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.line {
+  display: block;
+}
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* one mask per letter: the letter rises out of it */
+.mask {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* ---------- Photo stage ----------
+   A full-screen box with the photo centred in it. It is pulled up (negative margin) so the
+   small photo starts 5vw under the heading; when the stage's top meets the top of the
+   screen the photo is centred on screen, and that is where the pin begins. */
+.stage {
+  position: relative;
+  height: 100svh;
+  margin-top: calc(5vw + var(--photo-start) * 9 / 32 - 50svh);
+  pointer-events: none;
+}
+
+.media {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--photo-w);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  /* centred; the script sets the starting scale on load */
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 50%;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.text {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 2.5vw 5vw 10vw;
+  box-sizing: content-box;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #1a1a1a;
+}
+
+.pword {
+  display: inline-block;
+  white-space: pre;
+}
+
+/* ---------- Accessibility ---------- */
+.sr_only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* No grow (reduced motion, phones): the photo simply sits under the heading at full size */
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    height: auto;
+    margin-top: 5vw;
+    display: flex;
+    justify-content: center;
+  }
+
+  .media {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+  }
+
+  .text {
+    padding-top: 7.5vw;
+  }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 700px) {
+  .header {
+    padding: 5rem 1.25rem 0;
+  }
+
+  .title {
+    font-size: 9vw;
+  }
+
+  .stage {
+    height: auto;
+    margin-top: 2rem;
+    padding: 0 1.25rem;
+  }
+
+  .media {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    transform: none;
+  }
+
+  .text {
+    padding: 2rem 1.25rem 3rem;
+    font-size: 0.9rem;
+  }
+}

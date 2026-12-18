@@ -1,0 +1,312 @@
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 990;
+  overflow-y: auto;
+  padding: 120px 5vw 48px;
+  visibility: hidden;
+  clip-path: inset(0% 0% 100% 0%);
+}
+
+/* Desktop: image on the left, menu on the right, footer below */
+.menu-overlay__body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    'media nav'
+    'footer footer';
+  gap: 48px;
+  min-height: calc(100svh - 168px);
+}
+
+.menu-overlay__nav {
+  grid-area: nav;
+  display: flex;
+  align-items: center;
+}
+
+.menu-overlay__media {
+  position: relative;
+  grid-area: media;
+  min-height: 320px;
+  border-radius: 16px;
+  overflow: hidden;
+  /* blueprint grid; replaced by a photo when menu.image is set */
+  background-color: #1a1a1f;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center;
+}
+
+.menu-overlay__media--photo {
+  background-size: cover;
+  background-position: center;
+}
+
+/* the stage footage, re-framed per page */
+.menu-preview {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: #fff;
+  background: #0b0b0e;
+  pointer-events: none;
+}
+
+/* the footage fades up once it is playing; until then its poster frame sits underneath */
+.menu-preview {
+  background-image: url('/video/hero-poster.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+video.menu-preview__video {
+  transition: opacity 0.35s ease;
+}
+
+video.menu-preview__video:not([data-ready]) {
+  opacity: 0 !important;
+}
+
+.menu-preview__image {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.menu-preview__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+  filter: saturate(1.2) contrast(1.08) brightness(0.9);
+}
+
+/* darkens the bottom for the caption and pulls the edges in */
+.menu-preview__grade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(8, 8, 10, 0.88) 0%, rgba(8, 8, 10, 0) 48%),
+    radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+.menu-preview__scan {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply;
+}
+
+/* a soft band of light that keeps sliding across the footage */
+.menu-preview__sweep {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  mix-blend-mode: screen;
+  animation: menu-preview-sweep 5.5s ease-in-out infinite;
+}
+
+@keyframes menu-preview-sweep {
+  0% {
+    transform: translateX(0);
+  }
+  60%,
+  100% {
+    transform: translateX(380%);
+  }
+}
+
+.menu-preview__flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+}
+
+.menu-preview__caption {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.menu-preview__clip {
+  display: block;
+  overflow: hidden;
+}
+
+.menu-preview__clip > span {
+  display: block;
+}
+
+.menu-preview__name {
+  font-size: clamp(1.6rem, 2.4vw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.menu-preview__note {
+  font-size: 0.95rem;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-preview__sweep {
+    animation: none;
+    display: none;
+  }
+}
+
+/* the graphic panel is square so the red edge meets cleanly at the corners */
+.menu-overlay__media:not(.menu-overlay__media--photo) {
+  border-radius: 0;
+}
+
+.menu-overlay__footer {
+  grid-area: footer;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.menu-overlay__extra {
+  display: grid;
+  gap: 12px;
+  max-width: 480px;
+}
+
+.menu-overlay__title {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.menu-overlay__text {
+  margin: 0;
+  opacity: 0.7;
+}
+
+.menu-overlay__socials {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-overlay__socials a {
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.7;
+  transition: opacity 0.3s;
+}
+
+.menu-overlay__socials a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.menu-overlay__list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-overlay__mask {
+  /* clips the rise-in reveal top and bottom only; the sideways hover shift and arrow are never cut off */
+  clip-path: inset(0 -100vw 0 -100vw);
+  padding: 0 0.5em 0.1em 0;
+}
+
+.menu-overlay__item {
+  display: flex;
+  align-items: center;
+  /* sized so the longest label (Infrastructure) still fits its column with the arrow open */
+  font-size: clamp(2rem, 4.4vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 0.7;
+  transition: opacity 0.3s;
+}
+
+.menu-overlay__item:hover,
+.menu-overlay__item.active {
+  opacity: 1;
+}
+
+.menu-overlay__arrow {
+  display: inline-flex;
+  width: 0;
+  opacity: 0;
+  transform: translateX(-0.75em);
+  transition:
+    width 0.5s cubic-bezier(0.65, 0.01, 0.05, 0.99),
+    opacity 0.3s ease,
+    transform 0.5s cubic-bezier(0.65, 0.01, 0.05, 0.99);
+}
+
+.menu-overlay__arrow svg {
+  width: 0.8em;
+  height: 0.8em;
+  flex-shrink: 0;
+}
+
+.menu-overlay__label {
+  display: inline-block;
+  transition: transform 0.5s cubic-bezier(0.65, 0.01, 0.05, 0.99);
+}
+
+.menu-overlay__item:hover .menu-overlay__arrow,
+.menu-overlay__item.active .menu-overlay__arrow {
+  width: 0.8em;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.menu-overlay__item:hover .menu-overlay__label,
+.menu-overlay__item.active .menu-overlay__label {
+  transform: translateX(0.35em);
+}
+
+/* Mobile and tablet: menu on top, then the extra section (image, footer) below */
+@media (max-width: 1023px) {
+  .menu-overlay__body {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'nav'
+      'media'
+      'footer';
+    gap: 32px;
+    min-height: 0;
+  }
+
+  .menu-overlay__media {
+    min-height: 220px;
+  }
+
+  .menu-overlay__footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

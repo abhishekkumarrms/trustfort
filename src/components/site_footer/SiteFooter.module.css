@@ -1,0 +1,220 @@
+.footer {
+  container-type: inline-size;
+  padding: calc(37 * var(--s)) 0 calc(73 * var(--s));
+  /* a page can tint the bottom of the site to run on from its own last section (Contact does) */
+  background: var(--footer-bg, #fff);
+  color: #000;
+}
+
+/* Home ends with its own CTA, so only the footer columns show there. */
+.no_cta .bottom {
+  margin-top: calc(120 * var(--s));
+}
+
+/* ---------- Let's start a conversation ---------- */
+.cta {
+  position: relative;
+  width: calc(1214 * var(--s));
+  height: calc(156 * var(--s));
+  margin-inline: auto;
+}
+
+.cta_title {
+  margin: 0;
+  width: calc(528 * var(--s));
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(78 * var(--s));
+  line-height: 1;
+  letter-spacing: calc(-2.34 * var(--s));
+}
+
+.button {
+  position: absolute;
+  left: calc(467 * var(--s));
+  top: calc(100 * var(--s));
+  width: calc(154 * var(--s));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(12 * var(--s));
+  border: 1px solid #000;
+  border-radius: calc(4 * var(--s));
+  background: #fff;
+  color: #000;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: calc(14 * var(--s));
+  line-height: 1.3;
+  letter-spacing: calc(-0.42 * var(--s));
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  background: #000;
+  color: #fff;
+}
+
+.cta .photo {
+  position: absolute;
+  right: 0;
+  top: calc(14 * var(--s));
+}
+
+/* ---------- Footer columns ---------- */
+.bottom {
+  position: relative;
+  width: calc(1214 * var(--s));
+  height: calc(140 * var(--s));
+  margin: calc(254 * var(--s)) auto 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: calc(14 * var(--s));
+  letter-spacing: calc(-0.42 * var(--s));
+}
+
+.about {
+  position: absolute;
+  left: 0;
+  top: calc(-4 * var(--s));
+}
+
+.logo {
+  width: calc(190.238 * var(--s));
+  height: calc(35.068 * var(--s));
+}
+
+.about_text {
+  width: calc(320 * var(--s));
+  margin: calc(35 * var(--s)) 0 0;
+  line-height: 1.3;
+}
+
+.list {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pages {
+  left: calc(665 * var(--s));
+}
+
+.socials {
+  left: calc(865 * var(--s));
+}
+
+.link {
+  display: block;
+  height: calc(25.4 * var(--s));
+  line-height: 1;
+  color: #000;
+  text-decoration: none;
+}
+
+.link:hover,
+.link:focus-visible {
+  color: var(--color-brand);
+}
+
+.address {
+  position: absolute;
+  top: 0;
+  left: calc(1074 * var(--s));
+  width: calc(182 * var(--s));
+  display: flex;
+  flex-direction: column;
+  gap: calc(12.6 * var(--s));
+  font-style: normal;
+  line-height: 1.3;
+}
+
+/* Desktop: the columns span exactly the width of the "Let's Start a Conversation" row above
+   (the page minus that section's 8vw padding on each side). In design px the columns run from the
+   logo's left edge to the address's right edge, 1256px, so the unit is sized to fit that. */
+@media (min-width: 1024px) {
+  .bottom {
+    --s: calc((100cqw - 16vw) / 1256);
+    width: calc(1256 * var(--s));
+  }
+
+  /* the address column ends on the right edge (its longest line does, text stays left-aligned) */
+  .address {
+    left: auto;
+    right: 0;
+    width: max-content;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .footer {
+    padding: 32px 20px 48px;
+  }
+  .cta {
+    width: auto;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .cta_title {
+    width: auto;
+    font-size: clamp(44px, 10vw, 72px);
+    letter-spacing: -0.03em;
+  }
+  .button {
+    position: static;
+    width: auto;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  .cta .photo {
+    position: relative;
+    top: 0;
+    /* scale the masked photo to the column width */
+    --s: calc((100vw - 40px) / 278);
+  }
+  .bottom,
+  .no_cta .bottom {
+    width: auto;
+    height: auto;
+    margin-top: 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 24px;
+    font-size: 14px;
+    letter-spacing: -0.02em;
+  }
+  .about,
+  .list,
+  .address {
+    position: static;
+  }
+  .about {
+    grid-column: 1 / -1;
+  }
+  .logo {
+    width: 190px;
+    height: auto;
+  }
+  .about_text {
+    width: auto;
+    max-width: 360px;
+    margin-top: 20px;
+  }
+  .link {
+    height: auto;
+    padding-block: 5px;
+  }
+  .address {
+    grid-column: 1 / -1;
+    width: auto;
+    gap: 12px;
+  }
+}

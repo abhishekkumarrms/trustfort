@@ -1,0 +1,29 @@
+.tag {
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  background: var(--accent);
+  /* angled left end */
+  clip-path: polygon(16% 0, 100% 0, 100% 100%, 16% 100%, 0 72%, 0 28%);
+}
+
+.hole {
+  position: absolute;
+  left: 8%;
+  top: 50%;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background: #0b0b0b;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 60%, transparent);
+  transform: translateY(-50%);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-left: 26%;
+  padding-right: 0.9rem;
+  min-width: 0;
+}

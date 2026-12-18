@@ -1,0 +1,206 @@
+/* One service block = 983 design px, divided by a full-bleed rule. */
+.service {
+  padding: calc(118 * var(--s)) 0 calc(128 * var(--s));
+  color: #000;
+  text-align: center;
+}
+
+.name {
+  margin: 0 auto;
+  width: calc(482 * var(--s));
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(26 * var(--s));
+  line-height: 1;
+  letter-spacing: calc(-0.78 * var(--s));
+}
+
+.headline {
+  margin: calc(19 * var(--s)) auto 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(48 * var(--s));
+  line-height: 1;
+  letter-spacing: calc(-1.44 * var(--s));
+}
+
+.body {
+  display: grid;
+  grid-template-columns: calc(326.451 * var(--s)) calc(343 * var(--s));
+  column-gap: calc(60.549 * var(--s));
+  align-items: start;
+  margin-top: calc(97 * var(--s));
+  padding-left: calc(50% - 366 * var(--s));
+  text-align: left;
+}
+
+.description {
+  min-height: calc(124 * var(--s));
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: calc(18 * var(--s));
+  line-height: 1.3;
+  letter-spacing: calc(-0.54 * var(--s));
+}
+
+.capabilities {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: calc(14 * var(--s));
+  line-height: 1.3;
+  letter-spacing: calc(-0.42 * var(--s));
+}
+
+.capability span {
+  display: block;
+}
+
+.capability + .capability {
+  margin-top: calc(10.9 * var(--s));
+}
+
+.capability_rule {
+  display: block;
+  width: calc(340 * var(--s));
+  height: auto;
+  margin-top: calc(8.3 * var(--s));
+}
+
+.related_label {
+  margin: calc(70 * var(--s)) auto 0;
+  width: calc(343 * var(--s));
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: calc(14 * var(--s));
+  line-height: 1.3;
+  letter-spacing: calc(-0.42 * var(--s));
+}
+
+.related {
+  display: flex;
+  justify-content: center;
+  gap: calc(6 * var(--s));
+  margin: calc(28.8 * var(--s)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(39 * var(--s));
+  padding: calc(12 * var(--s));
+  border: 1px solid #e9e9e9;
+  border-radius: calc(47 * var(--s));
+  background: #fff;
+  color: #000;
+  font-family: var(--font-ui);
+  font-size: calc(12 * var(--s));
+  line-height: normal;
+  letter-spacing: calc(-0.36 * var(--s));
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pill_dark {
+  background: #000;
+  color: #fff;
+}
+
+.pill {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.pill:hover {
+  border-color: #000;
+  background: #000;
+  color: #fff;
+}
+
+.pill_dark:hover {
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+}
+
+.divider {
+  position: relative;
+  height: 1px;
+  margin-bottom: -1px;
+}
+
+.divider img {
+  position: absolute;
+  top: 50%;
+  left: calc(50% - 1 * var(--s));
+  max-width: none;
+  transform: translate(-50%, -50%);
+}
+
+@media (max-width: 1023.98px) {
+  .service {
+    padding: 64px 20px 56px;
+  }
+  .name {
+    width: auto;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+  }
+  .headline {
+    width: auto !important;
+    max-width: 640px;
+    margin-top: 12px;
+    font-size: clamp(30px, 7vw, 44px);
+    letter-spacing: -0.03em;
+  }
+  .body {
+    grid-template-columns: minmax(0, 420px);
+    justify-content: center;
+    row-gap: 32px;
+    margin-top: 40px;
+    padding-left: 0;
+  }
+  .body > :first-child {
+    --s: calc(min(100vw - 40px, 420px) / 326.451);
+  }
+  .description {
+    width: auto !important;
+    min-height: 0;
+    margin-bottom: 24px;
+    font-size: 17px;
+    letter-spacing: -0.02em;
+  }
+  .capabilities {
+    font-size: 15px;
+    letter-spacing: -0.02em;
+  }
+  .capability + .capability {
+    margin-top: 12px;
+  }
+  .capability_rule {
+    width: 100%;
+    margin-top: 10px;
+  }
+  .related_label {
+    width: auto;
+    margin-top: 48px;
+    font-size: 14px;
+  }
+  .related {
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+  }
+  .pill {
+    width: auto !important;
+    height: auto;
+    padding: 12px 18px;
+    border-radius: 47px;
+    font-size: 12px;
+    letter-spacing: -0.02em;
+  }
+}

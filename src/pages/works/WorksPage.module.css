@@ -1,0 +1,27 @@
+.feature {
+  margin: 0 auto;
+}
+
+.closing {
+  margin-top: calc(160 * var(--s));
+}
+
+.rule {
+  display: block;
+  width: calc(1214 * var(--s));
+  height: auto;
+  margin: calc(109 * var(--s)) auto 0;
+}
+
+@media (max-width: 1023.98px) {
+  .feature {
+    --s: calc((100vw - 40px) / 1214);
+  }
+  .closing {
+    margin-top: 96px;
+  }
+  .rule {
+    width: calc(100% - 40px);
+    margin-top: 56px;
+  }
+}

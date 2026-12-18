@@ -1,0 +1,10 @@
+import { ServiceList } from './components/ServiceList'
+
+export function ServicesPage() {
+  return (
+    <main className="page">
+      <h1 className="section-title">Services</h1>
+      <ServiceList />
+    </main>
+  )
+}

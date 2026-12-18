@@ -1,0 +1,156 @@
+import { Fragment, useRef } from 'react'
+import { gsap, ScrollTrigger, useGSAP, scrubOnce } from '@/lib/gsap'
+import Style from './Handover.module.css'
+
+/* ---------- Photo ----------
+   Drop the photo into src/assets/handover/ (any file name). The first image found is used. */
+const photos = import.meta.glob<string>('@/assets/handover/*.{png,jpg,jpeg,webp,avif}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
+const photo = Object.values(photos)[0]
+
+const lines = ['From the first brief', 'to the final handover.']
+const copy =
+  'Ideas become memorable experiences only when design, production, technology and operations move together. TrustFort combines all four, giving clients clear ownership and fewer hand-offs.'
+
+/** Share of the photo's final height the opening letterbox strip shows. */
+const STRIP = 0.3
+
+export function Handover() {
+  const sectionRef = useRef<HTMLElement>(null)
+
+  useGSAP(
+    () => {
+      const section = sectionRef.current
+      if (!section) return
+      const slot = section.querySelector<HTMLElement>('[data-h="slot"]')!
+      const frame = section.querySelector<HTMLElement>('[data-h="frame"]')!
+      const img = section.querySelector<HTMLElement>('[data-h="photo"]')
+      const mm = gsap.matchMedia()
+
+      // Geometry: the frame is full-bleed (viewport wide) and as tall as the photo's slot.
+      // Opening: a thin full-width letterbox strip. End: clipped to exactly the slot.
+      const side = () => Math.max(0, (frame.offsetWidth - slot.offsetWidth) / 2)
+      const fill = () => frame.offsetWidth / Math.max(1, slot.offsetWidth) // photo scale that spans the strip
+      const strip = `inset(${((1 - STRIP) / 2) * 100}% 0px ${((1 - STRIP) / 2) * 100}% 0px)`
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        // Heading: characters rise out of their words before the section locks in place
+        gsap.from(section.querySelectorAll('[data-h="char"]'), {
+          yPercent: 120,
+          rotate: 8,
+          duration: 1.1,
+          ease: 'loader',
+          stagger: 0.016,
+          scrollTrigger: { trigger: section, start: 'top 72%', once: true },
+        })
+
+        gsap
+          .timeline({
+            defaults: { ease: 'none' },
+            scrollTrigger: scrubOnce({
+              trigger: section,
+              start: 'top top',
+              end: '+=140%',
+              pin: true,
+              // must be explicit: <main class="page"> is a flex container, where
+              // ScrollTrigger would otherwise skip the scroll space for the pin
+              pinSpacing: true,
+              scrub: 1,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+            }),
+          })
+          // 1. letterbox: full-width strip, a slow pan across the footage
+          .fromTo(frame, { clipPath: strip }, { clipPath: strip, duration: 0.18 }, 0)
+          .fromTo(
+            img,
+            { scale: () => fill() * 1.08, yPercent: 8 },
+            { scale: () => fill(), yPercent: 4, duration: 0.18 },
+            0,
+          )
+          // 2. the strip opens up and draws in from the sides until it sits in its frame
+          .to(
+            frame,
+            { clipPath: () => `inset(0% ${side()}px 0% ${side()}px)`, duration: 0.62, ease: 'power3.inOut' },
+            0.18,
+          )
+          .to(img, { scale: 1, yPercent: 0, duration: 0.62, ease: 'power3.inOut' }, 0.18)
+          // 3. the paragraph lights up word by word once the photo has landed
+          .fromTo(
+            section.querySelectorAll('[data-h="pword"]'),
+            { opacity: 0.12, y: 6 },
+            { opacity: 1, y: 0, duration: 0.2, stagger: 0.008 },
+            0.66,
+          )
+          // short hold on the finished layout before unpinning
+          .to({}, { duration: 0.12 })
+      })
+
+      // Reduced motion: no pin, the photo simply sits in its frame
+      mm.add('(prefers-reduced-motion: reduce)', () => {
+        const place = () => {
+          frame.style.clipPath = `inset(0% ${side()}px 0% ${side()}px)`
+        }
+        place()
+        window.addEventListener('resize', place)
+        return () => window.removeEventListener('resize', place)
+      })
+
+      return () => mm.revert()
+    },
+    { scope: sectionRef },
+  )
+
+  return (
+    <section ref={sectionRef} className={Style.handover} aria-labelledby="handover-title">
+      <h2 className={Style.title} id="handover-title">
+        {lines.map((line) => (
+          <span key={line} className={Style.line}>
+            <span className={Style.sr_only}>{line} </span>
+            <span aria-hidden="true">
+              {line.split(' ').map((word, i, words) => (
+                <Fragment key={i}>
+                  <span className={Style.word}>
+                    {[...word].map((char, j) => (
+                      <span key={j} className={Style.char} data-h="char">
+                        {char}
+                      </span>
+                    ))}
+                  </span>
+                  {i < words.length - 1 && ' '}
+                </Fragment>
+              ))}
+            </span>
+          </span>
+        ))}
+      </h2>
+
+      {/* the slot holds the photo's final size; the frame inside it is full-bleed and clipped */}
+      <div className={Style.slot} data-h="slot">
+        <div className={Style.frame} data-h="frame">
+          {photo && (
+            <img
+              data-h="photo"
+              className={Style.photo}
+              src={photo}
+              alt="Dignitaries on stage at a government event produced by TrustFort"
+              draggable={false}
+              onLoad={() => ScrollTrigger.refresh()}
+            />
+          )}
+        </div>
+      </div>
+
+      <p className={Style.text}>
+        {copy.split(' ').map((word, i) => (
+          <span key={i} className={Style.pword} data-h="pword">
+            {word}{' '}
+          </span>
+        ))}
+      </p>
+    </section>
+  )
+}

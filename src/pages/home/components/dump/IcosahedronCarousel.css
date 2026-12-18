@@ -1,0 +1,130 @@
+.icosahedron-container {
+  position: relative;
+  width: 100%;
+  height: 80vh; /* Adjust height based on your layout needs */
+  min-height: 500px;
+  background-color: #000000;
+  overflow: hidden;
+  /* Re-enable pointer events so OrbitControls can register mouse drag/zoom */
+  pointer-events: auto;
+  
+}
+
+.icosahedron-container canvas {
+  touch-action: auto !important;
+}
+
+.icosahedron-title {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  z-index: 1;
+  color: #ffffff;
+  margin: 0;
+  font-size: clamp(1.75rem, 3.5vw, 3rem);
+  font-family: system-ui, sans-serif;
+  pointer-events: none;
+}
+
+/* ========================================================
+   CSS FOR THE 3D CARDS
+   ======================================================== */
+
+.client-icosahedron-card {
+  width: 120px;
+  height: 80px;
+  background: rgba(10, 10, 10, 0.85);
+  border: 2px solid #4080ff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  box-shadow: 0 0 15px rgba(64, 128, 255, 0.3);
+  user-select: none;
+  /* Hides the mirrored text/image when viewing the shape from behind */
+  backface-visibility: hidden;
+}
+
+.client-icosahedron-logo {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  /* Optional: Make black logos white for dark mode */
+  filter: brightness(0) invert(1);
+}
+
+.client-icosahedron-name {
+  color: #ffffff;
+  font-weight: 700;
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.icosahedron-container {
+  position: relative;
+  width: 100%;
+  height: 80vh; 
+  min-height: 500px;
+  /* Changed background to white */
+  background-color: #ffffff; 
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.icosahedron-container canvas {
+  touch-action: auto !important;
+}
+
+.icosahedron-title {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  z-index: 1;
+  /* Changed text to black */
+  color: #000000; 
+  margin: 0;
+  font-size: clamp(1.75rem, 3.5vw, 3rem);
+  font-family: system-ui, sans-serif;
+  pointer-events: none;
+}
+
+/* ========================================================
+   CSS FOR THE 3D CARDS
+   ======================================================== */
+
+.client-icosahedron-card {
+  width: 120px;
+  height: 80px;
+  /* Changed card to a light, frosted white */
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #4080ff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  /* Updated shadow for a light background */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); 
+  user-select: none;
+  backface-visibility: hidden;
+}
+
+.client-icosahedron-logo {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  /* Removed the invert(1) filter so logos show in their normal colors */
+}
+
+.client-icosahedron-name {
+  /* Changed text to black */
+  color: #000000; 
+  font-weight: 700;
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  text-align: center;
+  line-height: 1.1;
+}

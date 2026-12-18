@@ -1,0 +1,13 @@
+const services = ['Branding', 'Production', 'Events', 'Digital']
+
+export function ServiceList() {
+  return (
+    <ul className="service-list">
+      {services.map((service) => (
+        <li key={service} className="service-list__item">
+          {service}
+        </li>
+      ))}
+    </ul>
+  )
+}

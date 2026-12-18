@@ -1,0 +1,8 @@
+/* Sits above the previous (pinned) section and carries its own background.
+   Override the colour per use with --rise-panel-bg. */
+.panel {
+  position: relative;
+  z-index: 1;
+  background: var(--rise-panel-bg, var(--color-bg));
+  will-change: clip-path;
+}

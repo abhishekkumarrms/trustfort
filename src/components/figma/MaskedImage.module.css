@@ -1,0 +1,11 @@
+.mask {
+  position: relative;
+  flex: none;
+}
+
+.image {
+  position: absolute;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+}

@@ -1,0 +1,278 @@
+/* Contact — the client's "Desktop - 65" frame. Everything sits in the navbar's content width
+   (the page minus the navbar's 5vw padding each side). Sizes are design px × var(--s) on the
+   1440 canvas; small text keeps a readable floor. */
+
+.page {
+  --panel: #f8f8f8;
+  --wrap: calc(100% - 10vw);
+}
+
+/* ================= Intro ================= */
+.hero {
+  width: var(--wrap);
+  margin-inline: auto;
+  padding-top: calc(177 * var(--s));
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(78 * var(--s));
+  line-height: 0.89;
+  letter-spacing: -0.03em;
+  color: #000;
+}
+
+.lead {
+  max-width: calc(738 * var(--s));
+  margin: calc(34 * var(--s)) 0 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: max(15px, calc(18 * var(--s)));
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  color: #000;
+}
+
+/* ================= Path switch =================
+   A squared, ruled bar: three equal cells split by hairlines, the open one filled black by a marker
+   that slides across. */
+.tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: var(--wrap);
+  margin: 0 auto calc(110 * var(--s));
+  border: 1px solid #000;
+  background: #fff;
+}
+
+.marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(100% / 3);
+  background: #000;
+  transform: translateX(calc(var(--i, 0) * 100%));
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: max(52px, calc(64 * var(--s)));
+  padding: 0 calc(24 * var(--s));
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #000;
+  cursor: pointer;
+  transition: color 0.4s ease, background-color 0.3s ease;
+}
+
+.tab + .tab {
+  border-left: 1px solid #000;
+}
+
+.tab:not(.tab_active):hover {
+  background: #f1f1f1;
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: -4px;
+}
+
+.tab_active {
+  color: #fff;
+  cursor: default;
+}
+
+.tab_title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: max(12px, calc(14 * var(--s)));
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ================= Panel ================= */
+.panel {
+  margin-top: calc(130 * var(--s));
+  padding: calc(72 * var(--s)) 0 calc(200 * var(--s));
+  background: var(--panel);
+}
+
+.panel_grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  width: var(--wrap);
+  margin-inline: auto;
+  animation: panel-in 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.panel_grid[hidden] {
+  display: none;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(12 * var(--s)));
+  }
+}
+
+.aside {
+  padding-left: calc(33 * var(--s));
+  padding-right: calc(60 * var(--s));
+}
+
+.heading {
+  max-width: calc(308 * var(--s));
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(52 * var(--s));
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #000;
+}
+
+.intro {
+  max-width: calc(316 * var(--s));
+  margin: calc(26 * var(--s)) 0 0 calc(4 * var(--s));
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: max(14px, calc(18 * var(--s)));
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  color: #000;
+}
+
+/* the ways to reach the team directly, quietly under the note */
+.details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: calc(28 * var(--s));
+  row-gap: calc(14 * var(--s));
+  max-width: calc(360 * var(--s));
+  margin: calc(56 * var(--s)) 0 0 calc(4 * var(--s));
+  padding-top: calc(24 * var(--s));
+  border-top: 1px solid #e2e2e2;
+}
+
+.detail {
+  display: contents;
+}
+
+.detail dt,
+.detail dd {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: max(13px, calc(14 * var(--s)));
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.detail dt {
+  font-weight: 500;
+  color: #8a8a8a;
+}
+
+.detail dd {
+  font-weight: 500;
+  color: #000;
+}
+
+.detail address {
+  display: flex;
+  flex-direction: column;
+  font-style: normal;
+}
+
+.detail a {
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.detail a:hover,
+.detail a:focus-visible {
+  background-size: 100% 1px;
+}
+
+.closing {
+  margin-top: calc(220 * var(--s));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel_grid {
+    animation: none;
+  }
+}
+
+/* ================= Tablet & mobile ================= */
+@media (max-width: 1023.98px) {
+  .page {
+    --wrap: calc(100% - 40px);
+  }
+  .hero {
+    padding-top: 128px;
+  }
+  .title {
+    font-size: clamp(40px, 9vw, 64px);
+  }
+  .lead {
+    margin-top: 20px;
+    font-size: 16px;
+  }
+  .tabs {
+    margin-bottom: 56px;
+  }
+  .tab {
+    justify-content: center;
+    padding: 0 8px;
+    text-align: center;
+  }
+  .tab_title {
+    font-size: clamp(11px, 2.9vw, 13px);
+    letter-spacing: 0.03em;
+  }
+  .panel {
+    margin-top: 56px;
+    padding: 24px 0 96px;
+  }
+  .panel_grid {
+    grid-template-columns: 1fr;
+  }
+  .aside {
+    padding: 0;
+  }
+  .heading {
+    max-width: none;
+    margin-top: 0;
+    font-size: clamp(32px, 7vw, 44px);
+  }
+  .intro {
+    max-width: 520px;
+    margin: 16px 0 0;
+    font-size: 15px;
+  }
+  .details {
+    column-gap: 20px;
+    row-gap: 10px;
+    max-width: none;
+    margin: 32px 0 16px;
+    padding-top: 20px;
+  }
+  .closing {
+    margin-top: 96px;
+  }
+}

@@ -1,0 +1,873 @@
+/* About — Figma "Desktop - 56". All sizes are design px × var(--s) (see src/lib/units.ts). */
+
+/* ================= Hero ================= */
+.hero {
+  position: relative;
+  height: calc(813 * var(--s));
+  overflow: hidden;
+  background: #000;
+}
+
+.hero_photo {
+  position: absolute;
+  top: 0;
+  left: calc(-51 * var(--s));
+  width: max(calc(1808 * var(--s)), calc(100% + 51 * var(--s)));
+  height: 100%;
+  overflow: hidden;
+}
+
+.hero_photo img {
+  position: absolute;
+  left: -0.05%;
+  top: -36.59%;
+  width: 100.1%;
+  height: 148.33%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.hero_shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #000, rgba(0, 0, 0, 0));
+}
+
+/* ================= Intro + collage ================= */
+.intro {
+  position: relative;
+  z-index: 2;
+  /* the intro copy now sits in the hero; this has no height or background of its own, the photo
+     cards just hang from the hero's bottom edge over the dark story section below */
+  height: 0;
+  background: transparent;
+  color: #fff;
+  text-align: center;
+}
+
+.intro_mark {
+  margin: calc(147 * var(--s)) auto 0;
+  width: calc(219 * var(--s));
+  height: calc(49 * var(--s));
+}
+
+.intro_title {
+  /* the TrustFort wordmark that used to sit above was removed (the hero's lettering rides
+     the top edge of this section instead), so the title takes its top spacing */
+  margin: calc(147 * var(--s)) auto 0;
+  width: calc(827 * var(--s));
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(78 * var(--s));
+  line-height: 1;
+  letter-spacing: calc(-2.34 * var(--s));
+}
+
+.intro_text {
+  margin: calc(39 * var(--s)) auto 0;
+  width: calc(510 * var(--s));
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: calc(14 * var(--s));
+  line-height: 1.3;
+  letter-spacing: calc(-0.154 * var(--s));
+}
+
+/* Overlaps the top of the black story section below. */
+.collage {
+  position: absolute;
+  /* the cards' top part overlaps the bottom of the hero, its footage showing between them
+     (= CARD_OVERLAP in AboutTimeline.tsx) */
+  top: calc(-260 * var(--s));
+  left: 0;
+  width: 100%; /* edge to edge (100vw would run under the scrollbar) */
+  height: calc(582.753 * var(--s));
+  /* a row of portrait cards, edge to edge, each dropped by its own amount (inline margin-top) */
+  display: flex;
+  align-items: flex-start;
+}
+
+.card_tile {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  aspect-ratio: 356 / 600; /* the reference's card shape */
+  margin: 0;
+  overflow: hidden;
+}
+
+.card_tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* the photo darkens a little at the bottom so the caption reads */
+.card_tile::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.45) 100%);
+  pointer-events: none;
+}
+
+.card_caption {
+  position: absolute;
+  left: calc(24 * var(--s));
+  right: calc(24 * var(--s));
+  bottom: calc(24 * var(--s));
+  z-index: 1;
+  color: #fff;
+  font-size: max(12px, calc(22 * var(--s)));
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-align: left;
+}
+
+/* ================= Since 2016 ================= */
+.story {
+  position: relative;
+  z-index: 1;
+  /* room for the part of the photo cards below the hero (583 tall, 260 of it over the hero) */
+  padding: calc(460 * var(--s)) 0 calc(167 * var(--s));
+  background: #0b0b0b;
+  color: #fff;
+  text-align: center;
+}
+
+.story_year {
+  position: relative;
+  height: calc(108 * var(--s));
+}
+
+.story_number {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(108 * var(--s));
+  line-height: 1;
+  letter-spacing: calc(-3.24 * var(--s));
+}
+
+.story_since {
+  position: absolute;
+  top: calc(78 * var(--s));
+  left: calc(50% - 125 * var(--s));
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(16 * var(--s));
+  line-height: 1;
+  letter-spacing: calc(-0.48 * var(--s));
+}
+
+.story_title {
+  margin: calc(50 * var(--s)) auto 0;
+  width: calc(1073 * var(--s));
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(78 * var(--s));
+  line-height: 1;
+  letter-spacing: calc(-2.34 * var(--s));
+}
+
+.story_body {
+  margin: calc(60 * var(--s)) auto 0;
+  width: calc(628 * var(--s));
+  min-height: calc(214 * var(--s));
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: calc(16 * var(--s));
+  line-height: 1.3;
+  letter-spacing: calc(-0.176 * var(--s));
+}
+
+.story_body p {
+  margin: 0;
+}
+
+.story_body p + p {
+  margin-top: 1.3em;
+}
+
+.story_cards {
+  position: relative;
+  width: calc(742 * var(--s));
+  height: calc(436 * var(--s));
+  margin: calc(219 * var(--s)) auto 0;
+  color: #000;
+  text-align: left;
+}
+
+.story_card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(371 * var(--s));
+  height: calc(218 * var(--s));
+  background: #fff;
+}
+
+.story_card_vision {
+  top: calc(218 * var(--s));
+  left: calc(371 * var(--s));
+}
+
+.story_card_title {
+  position: absolute;
+  top: calc(9 * var(--s));
+  left: calc(16 * var(--s));
+  width: calc(275 * var(--s));
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(28 * var(--s));
+  line-height: 1.3;
+  letter-spacing: calc(-0.84 * var(--s));
+}
+
+.story_card_text {
+  position: absolute;
+  top: calc(58 * var(--s));
+  left: calc(19 * var(--s));
+  width: calc(275 * var(--s));
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: calc(16 * var(--s));
+  line-height: 1.3;
+  letter-spacing: calc(-0.176 * var(--s));
+}
+
+/* ================= Bento ================= */
+.bento {
+  /* The whole section is laid out in design px; its grid is 828 of them wide. The unit is set so
+     the grid is exactly as wide as the navbar's content (the page minus the navbar's 5vw padding
+     on each side), with everything inside in proportion. cqw measures this section's own width,
+     which leaves out the scrollbar the way the navbar does.
+     (Phones set their own unit per card further down, so they are unaffected.) */
+  container-type: inline-size;
+  --s: calc((100cqw - 10vw) / 828);
+  padding: calc(161 * var(--s)) 0 calc(184 * var(--s));
+  background: #fafaf9;
+  color: #000;
+  text-align: center;
+}
+
+.bento_title {
+  margin: 0 auto;
+  width: calc(491 * var(--s));
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(36 * var(--s));
+  line-height: 1;
+  letter-spacing: calc(-1.08 * var(--s));
+}
+
+.bento_sub {
+  margin: calc(15 * var(--s)) auto 0;
+  width: calc(510 * var(--s));
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: calc(12 * var(--s));
+  line-height: 1.3;
+  letter-spacing: calc(-0.132 * var(--s));
+}
+
+.bento_grid {
+  position: relative;
+  width: calc(828 * var(--s));
+  height: calc(850 * var(--s));
+  margin: calc(74.4 * var(--s)) auto 0;
+  text-align: left;
+}
+
+.cell {
+  position: absolute;
+  margin: 0;
+}
+
+.cell_tilted {
+  top: 0;
+  left: 0;
+  width: calc(273 * var(--s));
+  height: calc(295 * var(--s));
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+}
+
+.cell_tilted img {
+  position: absolute;
+  left: calc(-148.97 * var(--s));
+  top: calc(-19.406 * var(--s));
+  width: calc(572.459 * var(--s));
+  height: calc(319.512 * var(--s));
+  max-width: none;
+  object-fit: cover;
+  transform: rotate(-2deg);
+}
+
+.cell_statement {
+  top: 0;
+  left: calc(277 * var(--s));
+  width: calc(272 * var(--s));
+  height: calc(295 * var(--s));
+  border-radius: calc(4 * var(--s));
+  background: #fff;
+}
+
+.statement_title {
+  position: absolute;
+  top: calc(21 * var(--s));
+  left: calc(18 * var(--s));
+  width: calc(278 * var(--s));
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(22 * var(--s));
+  line-height: 1.15;
+  letter-spacing: calc(-0.44 * var(--s));
+}
+
+.statement_text {
+  position: absolute;
+  top: calc(205 * var(--s));
+  left: calc(18 * var(--s));
+  width: calc(229 * var(--s));
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: calc(12 * var(--s));
+  line-height: 1.3;
+  letter-spacing: calc(-0.132 * var(--s));
+}
+
+.cell_case {
+  top: 0;
+  left: calc(555 * var(--s));
+  width: calc(273 * var(--s));
+  height: calc(295 * var(--s));
+  border-radius: calc(4 * var(--s));
+  background: #fff;
+}
+
+.case_meta,
+.case_title {
+  position: absolute;
+  left: calc(12 * var(--s));
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.case_meta {
+  top: calc(238 * var(--s));
+  font-size: calc(8 * var(--s));
+  letter-spacing: calc(-0.24 * var(--s));
+  color: var(--color-brand);
+}
+
+.case_title {
+  top: calc(253.2 * var(--s));
+  font-size: calc(12 * var(--s));
+  letter-spacing: calc(-0.36 * var(--s));
+}
+
+.cell_map {
+  top: calc(301 * var(--s));
+  left: 0;
+  width: calc(549 * var(--s));
+  height: calc(399 * var(--s));
+  border-radius: calc(4 * var(--s));
+  background: #fff;
+}
+
+.map {
+  position: absolute;
+  top: calc(66 * var(--s));
+  left: calc(57 * var(--s));
+  width: calc(238 * var(--s));
+  height: calc(267 * var(--s));
+  max-width: none;
+  object-fit: cover;
+  opacity: 0.17;
+}
+
+.pin {
+  position: absolute;
+  width: calc(19 * var(--s));
+  height: calc(19 * var(--s));
+  object-fit: cover;
+}
+
+.rating {
+  position: absolute;
+  top: calc(51 * var(--s));
+  left: calc(266 * var(--s));
+  width: calc(230 * var(--s));
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: calc(12 * var(--s));
+  line-height: 1.3;
+  letter-spacing: calc(-0.132 * var(--s));
+}
+
+.rating span {
+  font-size: calc(10 * var(--s));
+  color: #c4c4c4;
+}
+
+.stars {
+  position: absolute;
+  top: calc(56 * var(--s));
+  left: calc(398 * var(--s));
+  display: flex;
+  gap: calc(2 * var(--s));
+}
+
+.star {
+  position: relative;
+  width: calc(8 * var(--s));
+  height: calc(8 * var(--s));
+}
+
+.star img {
+  position: absolute;
+  top: 0;
+  left: 2.45%;
+  width: 95.1%;
+  height: 90.45%;
+}
+
+.customers_value,
+.customers_label,
+.map_text {
+  position: absolute;
+  margin: 0;
+  text-align: center;
+}
+
+.customers_value {
+  top: calc(77 * var(--s));
+  left: calc(298 * var(--s));
+  width: calc(220 * var(--s));
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(46 * var(--s));
+  line-height: 1.04;
+  letter-spacing: calc(-0.506 * var(--s));
+}
+
+.customers_label {
+  top: calc(129 * var(--s));
+  left: calc(349 * var(--s));
+  width: calc(108 * var(--s));
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(18 * var(--s));
+  line-height: 1.04;
+  letter-spacing: calc(-0.198 * var(--s));
+}
+
+.map_text {
+  top: calc(289 * var(--s));
+  left: calc(307 * var(--s));
+  width: calc(199 * var(--s));
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: calc(10 * var(--s));
+  line-height: 1.3;
+  letter-spacing: calc(-0.11 * var(--s));
+}
+
+.cell_quote {
+  top: calc(301 * var(--s));
+  left: calc(555 * var(--s));
+  width: calc(273 * var(--s));
+  height: calc(399 * var(--s));
+  color: #fff;
+}
+
+.quote_mark,
+.quote_wordmark,
+.quote_avatar,
+.quote_text,
+.quote_name,
+.quote_role {
+  position: absolute;
+  margin: 0;
+}
+
+.quote_mark {
+  top: calc(14 * var(--s));
+  left: calc(22 * var(--s));
+  width: calc(28.583 * var(--s));
+  height: calc(20.008 * var(--s));
+}
+
+.quote_wordmark {
+  top: calc(23.72 * var(--s));
+  left: calc(56.3 * var(--s));
+  width: calc(74.237 * var(--s));
+  height: calc(16.576 * var(--s));
+}
+
+.quote_text {
+  top: calc(281 * var(--s));
+  left: calc(25 * var(--s));
+  width: calc(199 * var(--s));
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: calc(10 * var(--s));
+  line-height: 1.3;
+  letter-spacing: calc(-0.11 * var(--s));
+}
+
+.quote_author {
+  display: contents;
+}
+
+.quote_avatar {
+  top: calc(317 * var(--s));
+  left: calc(25 * var(--s));
+  width: calc(38 * var(--s));
+  height: calc(38 * var(--s));
+}
+
+.quote_name,
+.quote_role {
+  left: calc(71 * var(--s));
+  font-family: var(--font-body);
+  font-size: calc(10 * var(--s));
+  line-height: 1.3;
+  letter-spacing: calc(-0.11 * var(--s));
+}
+
+.quote_name {
+  top: calc(323 * var(--s));
+  font-weight: 500;
+}
+
+.quote_role {
+  top: calc(336 * var(--s));
+  font-weight: 400;
+}
+
+.stats {
+  position: absolute;
+  top: calc(706 * var(--s));
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(4, calc(202.428 * var(--s)));
+  column-gap: calc(6.092 * var(--s));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stat {
+  position: relative;
+  height: calc(144 * var(--s));
+  background: #fff;
+  text-align: center;
+}
+
+.stat_value,
+.stat_label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.stat_value {
+  top: calc(24.5 * var(--s));
+  font-size: calc(46 * var(--s));
+  letter-spacing: calc(-1.38 * var(--s));
+}
+
+.stat_label {
+  top: calc(86.84 * var(--s));
+  font-size: calc(14 * var(--s));
+  letter-spacing: calc(-0.42 * var(--s));
+}
+
+/* ================= One partner ================= */
+.partner {
+  display: grid;
+  grid-template-columns: calc(534 * var(--s)) calc(534 * var(--s));
+  column-gap: calc(46 * var(--s));
+  padding-top: calc(114 * var(--s));
+  padding-left: calc(50% - 501 * var(--s));
+  color: #000;
+}
+
+.partner_block {
+  position: relative;
+  height: calc(485 * var(--s));
+  background: var(--color-brand);
+}
+
+.partner_mark {
+  position: absolute;
+  top: calc(159 * var(--s));
+  left: calc(159 * var(--s));
+  width: calc(216 * var(--s));
+  height: calc(151 * var(--s));
+}
+
+.partner_copy {
+  position: relative;
+  height: calc(485 * var(--s));
+}
+
+.partner_title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(78 * var(--s));
+  line-height: 1;
+  letter-spacing: calc(-2.34 * var(--s));
+}
+
+.partner_tagline {
+  position: absolute;
+  top: calc(189 * var(--s));
+  left: calc(169 * var(--s));
+  width: calc(172 * var(--s));
+  margin: 0;
+  font-family: var(--font-roboto);
+  font-weight: 600;
+  font-size: calc(18 * var(--s));
+  line-height: 1;
+  letter-spacing: calc(-0.54 * var(--s));
+}
+
+.partner_text {
+  position: absolute;
+  top: calc(393 * var(--s));
+  left: 0;
+  width: calc(400 * var(--s));
+  margin: 0;
+  font-family: var(--font-roboto);
+  font-weight: 400;
+  font-size: calc(18 * var(--s));
+  line-height: 1.3;
+  letter-spacing: calc(-0.54 * var(--s));
+}
+
+.rule {
+  display: block;
+  width: calc(1214 * var(--s));
+  height: auto;
+  margin: calc(159 * var(--s)) auto 0;
+}
+
+/* ================= Below desktop ================= */
+@media (max-width: 1023.98px) {
+  .hero {
+    height: 72svh;
+  }
+  .hero_photo {
+    left: 0;
+    width: 100%;
+  }
+  .hero_photo img {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-position: 40% 75%;
+  }
+
+  .intro {
+    height: auto;
+    padding: 0 20px 40px;
+  }
+  .intro_mark {
+    margin-top: 72px;
+    width: 160px;
+    height: auto;
+  }
+  .intro_title {
+    width: auto;
+    margin-top: 72px;
+    font-size: clamp(36px, 9vw, 60px);
+    letter-spacing: -0.03em;
+  }
+  .intro_text {
+    width: auto;
+    max-width: 510px;
+    margin-top: 20px;
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+  .collage {
+    --s: calc(100vw / 1440);
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100vw;
+    margin: 32px -20px 0;
+    transform: none;
+  }
+
+  .story {
+    padding: 72px 20px;
+  }
+  .story_year {
+    height: auto;
+  }
+  .story_number {
+    font-size: 88px;
+    letter-spacing: -0.03em;
+  }
+  .story_since {
+    position: static;
+    display: block;
+    margin-bottom: 8px;
+    transform: none;
+    font-size: 16px;
+  }
+  .story_title {
+    width: auto;
+    margin-top: 24px;
+    font-size: clamp(36px, 8vw, 60px);
+    letter-spacing: -0.03em;
+  }
+  .story_body {
+    width: auto;
+    max-width: 628px;
+    min-height: 0;
+    margin-top: 32px;
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+  .story_cards {
+    width: auto;
+    max-width: 520px;
+    height: auto;
+    display: grid;
+    gap: 12px;
+    margin-top: 48px;
+  }
+  .story_card,
+  .story_card_vision {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: auto;
+    height: auto;
+    min-height: 180px;
+    padding: 12px 20px 24px;
+  }
+  .story_card_title,
+  .story_card_text {
+    position: static;
+    width: auto;
+    letter-spacing: -0.02em;
+  }
+  .story_card_title {
+    font-size: 28px;
+  }
+  .story_card_text {
+    margin-top: 12px;
+    font-size: 16px;
+  }
+
+  .bento {
+    padding: 72px 20px;
+  }
+  .bento_title {
+    width: auto;
+    max-width: 491px;
+    font-size: 28px;
+    letter-spacing: -0.03em;
+  }
+  .bento_sub {
+    width: auto;
+    font-size: 13px;
+  }
+  .bento_grid {
+    width: auto;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  /* each card keeps its designed proportions, scaled to the column width */
+  .cell {
+    position: relative;
+    top: auto !important;
+    left: auto !important;
+    --s: calc(min(100vw - 40px, 480px) / 273);
+  }
+  .cell_statement {
+    --s: calc(min(100vw - 40px, 480px) / 272);
+  }
+  .cell_map {
+    --s: calc(min(100vw - 40px, 480px) / 460);
+    width: calc(460 * var(--s));
+    overflow: hidden;
+  }
+  .cell_map > * {
+    translate: calc(-50 * var(--s)) 0;
+  }
+  .stats {
+    position: relative;
+    top: auto;
+    --s: calc((min(100vw - 40px, 480px) - 6px) / 404.856);
+    grid-template-columns: repeat(2, calc(202.428 * var(--s)));
+    gap: 6px;
+  }
+
+  .partner {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+    padding: 72px 20px 0;
+  }
+  .partner_block {
+    --s: calc((100vw - 40px) / 534);
+  }
+  .partner_copy {
+    height: auto;
+  }
+  .partner_title {
+    font-size: clamp(40px, 10vw, 64px);
+    letter-spacing: -0.03em;
+  }
+  .partner_tagline,
+  .partner_text {
+    position: static;
+    width: auto;
+    letter-spacing: -0.02em;
+  }
+  .partner_tagline {
+    margin-top: 16px;
+    font-size: 16px;
+  }
+  .partner_text {
+    max-width: 400px;
+    margin-top: 24px;
+    font-size: 16px;
+  }
+  .rule {
+    width: calc(100% - 40px);
+    margin-top: 72px;
+  }
+}

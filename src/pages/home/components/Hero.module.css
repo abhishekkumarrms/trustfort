@@ -1,0 +1,412 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding:
+    clamp(5rem, 10vw, 8rem)
+    clamp(1.25rem, 5vw, 5vw)
+    max(clamp(2rem, 5vw, 4rem), env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  z-index: 0;
+  color: #fff;
+  /* behind the footage while it loads */
+  background-color: #0b0b0b;
+}
+
+/* ---------- Media ---------- */
+/* scales down with rounded corners as the About section covers it */
+/* the "window": clipped and tilted on scroll / mouse */
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+/* scroll zoom wrapper (inside the window) */
+.hero__media_zoom {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+/* poster image lives here so it scales with the video */
+.hero__media_inner {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+}
+
+.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.hero__video.is_ready {
+  opacity: 1;
+}
+
+/* darker at the bottom (where text sits) + soft left vignette for legibility */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 65%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.1) 35%, rgba(0, 0, 0, 0.78) 100%);
+}
+
+/* ---------- Text layers ---------- */
+/* each copy fills the hero and lays out exactly like the hero itself */
+.hero__layer {
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* ---------- Content ---------- */
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  /* headline -> paragraph */
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  max-width: min(90rem, 100%);
+  width: 100%;
+  will-change: transform, opacity;
+}
+
+.hero__eyebrow {
+  margin: 0;
+  font-size: clamp(0.7rem, 1.4vw, 0.875rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.hero__title {
+  margin: 0;
+  transform-origin: 0% 100%;
+  /* The title's right edge must stop at the middle of the screen.
+     The hero has 5vw left padding, so the title gets 45vw.
+     "Make an impact." is ~7em wide in Urbanist 600: 6.4vw x 7 = 44.8vw. */
+  font-size: clamp(2.5rem, 6.4vw, 9rem);
+  max-width: 45vw;
+  line-height: 0.95;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+/* the mask for each line; padding/margin keep descenders (p, y) from being clipped */
+.hero__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.hero__line_inner {
+  display: block;
+  will-change: transform;
+}
+
+.hero__line_accent {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.hero__text {
+  max-width: min(58ch, 100%);
+  margin: 0;
+  font-size: clamp(1rem, 1.2vw, 1.25rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* paragraph -> buttons */
+.hero__rest {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+/* ---------- Buttons ---------- */
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem clamp(1.25rem, 2vw, 1.75rem);
+}
+
+/* "Start a project": thin white outline; on hover white fills up from the bottom
+   and the label rolls up to a dark copy */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem; /* comfortable touch target */
+  padding: 0 1.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 2px;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.5s cubic-bezier(0.65, 0.01, 0.05, 0.99),
+    border-color 0.5s ease;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #fff;
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 0.55s cubic-bezier(0.65, 0.01, 0.05, 0.99);
+}
+
+.btn__roll {
+  position: relative;
+  display: block;
+  height: 1.2em;
+  line-height: 1.2;
+  overflow: hidden;
+}
+
+.btn__label {
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.65, 0.01, 0.05, 0.99);
+}
+
+/* "Explore our projects": plain text link; the underline wipes out and draws back in */
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.7rem;
+  height: 1px;
+  background: currentColor;
+  transform-origin: 100% 50%;
+  transition: transform 0.5s cubic-bezier(0.65, 0.01, 0.05, 0.99);
+}
+
+@media (hover: hover) {
+  .btn:hover {
+    color: #0b0b0b;
+    border-color: #fff;
+  }
+
+  .btn:hover::before {
+    transform: scaleY(1);
+  }
+
+  .btn:hover .btn__label {
+    transform: translateY(-100%);
+  }
+
+  .link:hover::after {
+    animation: underline 0.8s cubic-bezier(0.65, 0.01, 0.05, 0.99);
+  }
+}
+
+/* wipe out to the right, then draw back in from the left */
+@keyframes underline {
+  0% {
+    transform: scaleX(1);
+    transform-origin: 100% 50%;
+  }
+  45% {
+    transform: scaleX(0);
+    transform-origin: 100% 50%;
+  }
+  46% {
+    transform: scaleX(0);
+    transform-origin: 0% 50%;
+  }
+  100% {
+    transform: scaleX(1);
+    transform-origin: 0% 50%;
+  }
+}
+
+.btn:focus-visible,
+.link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn::before,
+  .btn__label {
+    transition: none;
+  }
+
+  .link:hover::after {
+    animation: none;
+  }
+}
+
+/* ---------- Scroll cue (desktop only) ---------- */
+.hero__cue {
+  position: absolute;
+  right: clamp(1.25rem, 5vw, 5vw);
+  bottom: clamp(2rem, 5vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  writing-mode: vertical-rl;
+}
+
+.hero__cue_inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hero__cue_line {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 3.5rem;
+  background: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+
+.hero__cue_line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform: translateY(-100%);
+  animation: cue 2s cubic-bezier(0.65, 0.01, 0.05, 0.99) infinite;
+}
+
+/* no looping animation while the hero is out of view */
+.hero[data-offscreen] .hero__cue_line::after {
+  animation-play-state: paused;
+}
+
+@keyframes cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__cue_line::after {
+    animation: none;
+    transform: none;
+    opacity: 0.6;
+  }
+}
+
+/* ---------- Tablet / mobile ---------- */
+@media screen and (max-width: 768px) {
+  .hero {
+    padding-left: 5vw;
+    padding-right: 5vw;
+  }
+
+  .hero__content {
+    gap: 1.25rem;
+  }
+
+  /* half the width is too small to read on phones/tablets: let the title use the full width */
+  .hero__title {
+    font-size: clamp(2.5rem, 10vw, 9rem);
+    max-width: 100%;
+  }
+
+  .hero__rest {
+    gap: 1.25rem;
+    width: 100%;
+  }
+
+  .hero__text {
+    max-width: 100%;
+  }
+
+  .hero__cue {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .hero__title {
+    font-size: clamp(2.25rem, 12vw, 3.25rem);
+    line-height: 1;
+  }
+
+  .hero__text {
+    font-size: 0.95rem;
+  }
+
+}
+
+/* short landscape phones: don't force the content to overflow */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    padding-top: 4rem;
+  }
+
+  .hero__title {
+    font-size: clamp(2rem, 7vw, 3.5rem);
+  }
+
+  .hero__text {
+    display: none;
+  }
+}

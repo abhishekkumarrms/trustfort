@@ -1,0 +1,123 @@
+.hero {
+  position: relative;
+  background: #0b0b0b;
+  color: #fff;
+  overflow: hidden;
+}
+
+.rig {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+/* a soft dark pool behind the centred text so it reads cleanly on the stage, and a fade into the page below */
+.veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 40% at 50% 47%, rgba(11, 11, 11, 0.82) 0%, rgba(11, 11, 11, 0.5) 55%, rgba(11, 11, 11, 0) 100%),
+    linear-gradient(0deg, #0b0b0b 0%, rgba(11, 11, 11, 0) 22%);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  width: calc(1214 * var(--s));
+  min-height: max(100svh, calc(760 * var(--s)));
+  margin-inline: auto;
+  padding: calc(120 * var(--s)) 0 calc(80 * var(--s));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 calc(28 * var(--s));
+  font-size: calc(14 * var(--s));
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a0a0a0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: calc(96 * var(--s));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.line {
+  display: block;
+}
+
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-right: 0.22em;
+}
+
+.mask:last-child {
+  margin-right: 0;
+}
+
+.word {
+  display: inline-block;
+}
+
+.lead {
+  max-width: calc(560 * var(--s));
+  margin: calc(32 * var(--s)) 0 0;
+  font-size: calc(18 * var(--s));
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.proof {
+  margin: calc(24 * var(--s)) 0 0;
+  font-size: calc(18 * var(--s));
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 1023.98px) {
+  .veil {
+    background:
+      radial-gradient(ellipse 80% 45% at 50% 50%, rgba(11, 11, 11, 0.8) 0%, rgba(11, 11, 11, 0.45) 60%, rgba(11, 11, 11, 0) 100%),
+      linear-gradient(0deg, #0b0b0b 0%, rgba(11, 11, 11, 0) 20%);
+  }
+  .inner {
+    width: auto;
+    min-height: 100svh;
+    padding: 120px 20px 72px;
+  }
+  .eyebrow {
+    margin-bottom: 20px;
+    font-size: 12px;
+  }
+  .title {
+    font-size: clamp(48px, 13vw, 88px);
+  }
+  .lead {
+    max-width: 520px;
+    margin-top: 24px;
+    font-size: 16px;
+  }
+  .proof {
+    margin-top: 20px;
+    font-size: 16px;
+  }
+}

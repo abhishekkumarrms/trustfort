@@ -1,0 +1,52 @@
+.stamp {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--accent);
+  border: 3px double var(--accent);
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--accent);
+  font-size: 9.5px;
+  font-weight: 700;
+  animation: spin 9s linear infinite;
+}
+
+.core {
+  display: grid;
+  place-items: center;
+  width: 64%;
+  height: 64%;
+  padding: 0.4rem;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  text-align: center;
+}
+
+.mark {
+  font-size: 0.72rem;
+  line-height: 1.12;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: 4;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring {
+    animation: none;
+  }
+}

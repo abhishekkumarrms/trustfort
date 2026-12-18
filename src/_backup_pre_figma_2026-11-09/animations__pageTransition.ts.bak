@@ -1,0 +1,34 @@
+import { appConfig } from '@/config/app.config'
+import { gsap } from '@/lib/gsap'
+
+const { leave, enter } = appConfig.transitions
+
+export function animatePageLeave(el: HTMLElement, onComplete: () => void) {
+  return gsap.to(el, {
+    autoAlpha: 0,
+    scale: leave.scale,
+    rotate: leave.rotate,
+    y: leave.y,
+    duration: leave.duration,
+    ease: leave.ease,
+    onComplete,
+  })
+}
+
+export function animatePageEnter(el: HTMLElement, onComplete: () => void) {
+  return gsap.fromTo(
+    el,
+    { y: '100vh', autoAlpha: 1, scale: 1, rotate: 0 },
+    {
+      y: 0,
+      duration: enter.duration,
+      ease: enter.ease,
+      onStart: () => el.classList.add('is-entering'),
+      onComplete: () => {
+        el.classList.remove('is-entering')
+        gsap.set(el, { clearProps: 'transform,opacity,visibility' })
+        onComplete()
+      },
+    },
+  )
+}

@@ -1,0 +1,269 @@
+.section {
+  position: relative;
+  width: 100%;
+  padding: clamp(5rem, 14vh, 9rem) 8vw clamp(4rem, 10vh, 7rem);
+  background: var(--footer-bg, var(--color-bg));
+  color: #0b0b0b;
+  overflow: hidden;
+}
+
+/* ---------- One partner ---------- */
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3.2vw, 3rem);
+  align-items: stretch;
+}
+
+.block {
+  position: relative;
+  aspect-ratio: 534 / 485;
+  display: grid;
+  place-items: center;
+  background: var(--color-brand);
+  overflow: hidden;
+}
+
+.mark_wrap {
+  display: block;
+  width: 41%;
+}
+
+.mark {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+}
+
+.title {
+  margin: 0;
+  max-width: 9.2em;
+  font-size: clamp(2.8rem, 5.4vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-right: 0.24em;
+}
+
+.word {
+  display: inline-block;
+}
+
+.tagline {
+  font-family: var(--font-roboto);
+  display: inline-block;
+  vertical-align: bottom;
+  margin-bottom: 0.45em;
+  font-size: clamp(0.85rem, 1.1vw, 1.05rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.text {
+  font-family: var(--font-roboto);
+  max-width: 25rem;
+  margin: 0;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- CTA row ---------- */
+.bottom {
+  margin-top: clamp(5rem, 15vh, 10rem);
+}
+
+/* conversation row only (site footer on the other pages): no block above, so no gap above */
+.cta_only {
+  padding-top: clamp(4rem, 10vh, 6rem);
+}
+
+.cta_only .bottom {
+  margin-top: 0;
+}
+
+.rule {
+  display: block;
+  height: 1px;
+  background: #0b0b0b;
+  transform-origin: 0 50%;
+}
+
+.cta {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: end;
+  gap: 2.5vw;
+  padding-top: clamp(1.75rem, 4vh, 2.5rem);
+}
+
+.cta_title {
+  margin: 0;
+  max-width: 7em;
+  font-size: clamp(2.8rem, 5.4vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.button {
+  justify-self: start;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+  padding: 0.8rem 1.4rem;
+  border: 1px solid #0b0b0b;
+  border-radius: 4px;
+  background: #fff;
+  color: #0b0b0b;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.45s ease,
+    border-color 0.45s ease;
+}
+
+/* red fill sweeps up from the bottom on hover */
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-brand);
+  transform: translateY(101%);
+  transition: transform 0.55s cubic-bezier(0.65, 0.01, 0.05, 0.99);
+}
+
+.button:hover,
+.button:focus-visible {
+  color: #fff;
+  border-color: var(--color-brand);
+}
+
+.button:hover::before,
+.button:focus-visible::before {
+  transform: translateY(0);
+}
+
+.button_arrow {
+  display: inline-block;
+  transition: transform 0.45s cubic-bezier(0.65, 0.01, 0.05, 0.99);
+}
+
+.button:hover .button_arrow {
+  transform: translateX(4px);
+}
+
+.photo {
+  width: clamp(14rem, 19.3vw, 20rem);
+  aspect-ratio: 278 / 147;
+  overflow: hidden;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+  will-change: transform;
+}
+
+/* tablets: 5vw gutter; CTA becomes title + button on the left, photo on the right */
+@media (max-width: 1100px) {
+  .section {
+    padding-left: 5vw;
+    padding-right: 5vw;
+  }
+
+  .cta {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'title photo'
+      'button photo';
+    row-gap: 1.5rem;
+  }
+
+  .cta_title {
+    grid-area: title;
+  }
+
+  .button {
+    grid-area: button;
+    margin-bottom: 0;
+  }
+
+  .photo {
+    grid-area: photo;
+    align-self: end;
+    width: clamp(12rem, 30vw, 18rem);
+  }
+}
+
+/* phones: everything stacks */
+@media (max-width: 700px) {
+  .section {
+    padding-top: clamp(4rem, 10vh, 6rem);
+  }
+
+  .top {
+    grid-template-columns: 1fr;
+  }
+
+  .block {
+    aspect-ratio: 4 / 3;
+  }
+
+  .title {
+    font-size: clamp(2.5rem, 11.5vw, 3.5rem);
+  }
+
+  .bottom {
+    margin-top: 4.5rem;
+  }
+
+  .cta {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'title'
+      'button'
+      'photo';
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .cta_title {
+    font-size: clamp(2.5rem, 11.5vw, 3.5rem);
+  }
+
+  .button {
+    justify-content: center;
+    width: 100%;
+    min-height: 3rem;
+  }
+
+  .photo {
+    width: 100%;
+  }
+}

@@ -1,0 +1,9 @@
+import { AboutIntro } from './components/AboutIntro'
+
+export function AboutPage() {
+  return (
+    <main className="page">
+      <AboutIntro />
+    </main>
+  )
+}
