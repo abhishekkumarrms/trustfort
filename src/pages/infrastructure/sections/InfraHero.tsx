@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
+import type { InfrastructureSections } from '@/cms/types'
+import { lines } from '@/cms/ui'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { onPreloaderDone } from '@/lib/preloader'
 import { StageRig } from '@/components/stage_rig/StageRig'
 import Style from './InfraHero.module.css'
 
-const lines = [['Ideas', 'built.'], ['In-house.']]
-
-export function InfraHero() {
+export function InfraHero({ content }: { content: InfrastructureSections['hero'] }) {
   const ref = useRef<HTMLElement>(null)
   // the rig starts building once the preloader has lifted, so it is never built behind the curtain
   const [live, setLive] = useState(false)
@@ -49,11 +49,11 @@ export function InfraHero() {
       <span className={Style.veil} aria-hidden="true" />
 
       <div className={Style.inner}>
-        <p data-ih="fade" className={Style.eyebrow}>Infrastructure · In-house since 2016</p>
+        {content.eyebrow && <p data-ih="fade" className={Style.eyebrow}>{content.eyebrow}</p>}
         <h1 id="infra-title" className={Style.title}>
-          {lines.map((words) => (
-            <span key={words.join(' ')} className={Style.line}>
-              {words.map((word) => (
+          {lines(content.heading).map((line) => (
+            <span key={line} className={Style.line}>
+              {line.split(/\s+/).map((word) => (
                 <span key={word} className={Style.mask}>
                   <span data-ih="word" className={Style.word}>
                     {word}
@@ -64,10 +64,9 @@ export function InfraHero() {
           ))}
         </h1>
         <p data-ih="fade" className={Style.lead}>
-          Pre-press, large-format printing, CNC and laser cutting, fabrication, finishing, installation, kitting and
-          multi-location dispatch, run by one accountable team.
+          {content.text}
         </p>
-        <p data-ih="fade" className={Style.proof}>Built to execute, not just conceptualise.</p>
+        {content.proof && <p data-ih="fade" className={Style.proof}>{content.proof}</p>}
       </div>
     </section>
   )

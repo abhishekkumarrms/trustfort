@@ -1,27 +1,18 @@
 import { useRef } from 'react'
-import { Link } from 'react-router'
+import { useContent } from '@/cms/store'
+import type { PartnerContent } from '@/cms/types'
+import { CmsLink, Lines, Photo } from '@/cms/ui'
 import { gsap, useGSAP, scrubOnce } from '@/lib/gsap'
 import { LogoMark } from '@/components/icon'
-import fallbackPhoto from '@/assets/featured/03.png'
 import Style from './StartConversation.module.css'
-
-/* Photo for the CTA row: drop it into src/assets/conversation/ (see README there). */
-const photos = import.meta.glob<string>('@/assets/conversation/*.{png,jpg,jpeg,webp,avif}', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-})
-const photo = Object.values(photos)[0] ?? fallbackPhoto
-
-const heading = ['One', 'partner.', 'Every', 'moving', 'part.']
-const cta = ['Let’s', 'Start', 'a', 'Conversation']
 
 /**
  * Home page's "One partner" block + "Let's Start a Conversation" row.
- * `ctaOnly` renders just the conversation row; the site footer uses it on every other page so
+ * Without `partner` only the conversation row is shown; the site footer uses that on every other page so
  * they all end the same way as the home page.
  */
-export function StartConversation({ ctaOnly = false }: { ctaOnly?: boolean } = {}) {
+export function StartConversation({ partner }: { partner?: PartnerContent | null }) {
+  const { cta } = useContent('site')
   const sectionRef = useRef<HTMLElement>(null)
   const topRef = useRef<HTMLDivElement>(null)
   const bottomRef = useRef<HTMLDivElement>(null)
@@ -99,11 +90,11 @@ export function StartConversation({ ctaOnly = false }: { ctaOnly?: boolean } = {
     <section
       data-section="start-conversation"
       ref={sectionRef}
-      className={ctaOnly ? `${Style.section} ${Style.cta_only}` : Style.section}
+      className={partner ? Style.section : `${Style.section} ${Style.cta_only}`}
       aria-labelledby="start-conversation-title"
     >
       {/* ---------- One partner ---------- */}
-      {!ctaOnly && (
+      {partner && (
       <div ref={topRef} className={Style.top}>
         <div data-sc="block" className={Style.block}>
           <span data-sc="mark" className={Style.mark_wrap}>
@@ -113,7 +104,7 @@ export function StartConversation({ ctaOnly = false }: { ctaOnly?: boolean } = {
 
         <div className={Style.intro}>
           <h2 className={Style.title}>
-            {heading.map((word, i) => (
+            {partner.heading.split(/\s+/).map((word, i) => (
               <span key={`${word}-${i}`} className={Style.mask}>
                 <span data-sc="word" className={Style.word}>
                   {word}
@@ -121,15 +112,12 @@ export function StartConversation({ ctaOnly = false }: { ctaOnly?: boolean } = {
               </span>
             ))}
             <span data-sc="fade" className={Style.tagline}>
-              From the first brief
-              <br />
-              to the final handover.
+              <Lines text={partner.tagline} />
             </span>
           </h2>
 
           <p data-sc="fade" className={Style.text}>
-            Ideas become memorable experiences only when design, production, technology and operations move
-            together. TrustFort combines all four, giving clients clear ownership and fewer hand-offs.
+            {partner.text}
           </p>
         </div>
       </div>
@@ -141,8 +129,8 @@ export function StartConversation({ ctaOnly = false }: { ctaOnly?: boolean } = {
 
         <div className={Style.cta}>
           <h2 id="start-conversation-title" className={Style.cta_title}>
-            {cta.map((word) => (
-              <span key={word} className={Style.mask}>
+            {cta.heading.split(/\s+/).map((word, i) => (
+              <span key={`${word}-${i}`} className={Style.mask}>
                 <span data-sc="cword" className={Style.word}>
                   {word}
                 </span>
@@ -150,15 +138,15 @@ export function StartConversation({ ctaOnly = false }: { ctaOnly?: boolean } = {
             ))}
           </h2>
 
-          <Link data-sc="button" to="/contact" className={Style.button}>
-            <span className={Style.button_label}>Start a Project</span>
+          <CmsLink data-sc="button" to={cta.button_link} className={Style.button}>
+            <span className={Style.button_label}>{cta.button_label}</span>
             <span className={Style.button_arrow} aria-hidden="true">
               →
             </span>
-          </Link>
+          </CmsLink>
 
           <div data-sc="photo" className={Style.photo}>
-            <img data-sc="photo-img" src={photo} alt="Performer on stage at an event produced by TrustFort" />
+            <Photo media={cta.photo} data-sc="photo-img" sizes="(max-width: 760px) 100vw, 40vw" loading="lazy" />
           </div>
         </div>
       </div>

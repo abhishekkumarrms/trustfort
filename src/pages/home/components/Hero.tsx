@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router'
+import { lookFilter, lookTint, overlayOpacity } from '@/cms/hero-look'
+import type { HeroContent } from '@/cms/types'
+import { CmsLink, lines, srcSet } from '@/cms/ui'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { onPreloaderDone } from '@/lib/preloader'
-import banner from '@/assets/hero/banner.jpg'
 import { SectionContainer } from '@/components/section_container/SectionContainer'
 import Style from './Hero.module.css'
 
@@ -12,14 +13,26 @@ const saveData =
   typeof navigator !== 'undefined' &&
   Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData)
 
-export function Hero() {
+export function Hero({ content }: { content: HeroContent }) {
   const ref = useRef<HTMLElement>(null)
   const mediaInnerRef = useRef<HTMLDivElement>(null)
   const zoomRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
-  const [videoReady, setVideoReady] = useState(false)
+  const [videoReady, setVideoReady] = useState('')
   const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
   const isMobile = useMediaQuery('(max-width: 768px)')
+
+  const poster = (isMobile && content.mobile_poster) || content.poster
+  const film = (isMobile && content.mobile_video) || content.video
+  // phones get the lighter files
+  const files = film?.sources ?? []
+  const own = files.filter((s) => s.profile === (isMobile ? 'mobile' : 'desktop'))
+  const sources = own.length ? own : files
+  const source = sources.map((s) => s.url).join(' ')
+  const playVideo = !saveData && !reduceMotion && sources.length > 0
+
+  const position = `${content.position_x}% ${content.position_y}%`
+  const tint = lookTint(content)
 
   /* ---------- Intro + scroll animation ---------- */
   useGSAP(
@@ -67,7 +80,8 @@ export function Hero() {
   /* ---------- Video playback ---------- */
   useEffect(() => {
     const video = videoRef.current
-    if (!video || reduceMotion) return
+    if (!video) return
+    video.playbackRate = content.playback_rate
 
     const tryPlay = () => {
       video.play()?.catch(() => {
@@ -91,7 +105,7 @@ export function Hero() {
       observer.disconnect()
       document.removeEventListener('visibilitychange', handleVisibility)
     }
-  }, [reduceMotion])
+  }, [playVideo, source, content.playback_rate])
 
   /* ---------- Pause the looping scroll cue while the hero is off screen ---------- */
   useEffect(() => {
@@ -113,81 +127,95 @@ export function Hero() {
           <div
             className={Style.hero__media_inner}
             ref={mediaInnerRef}
-            style={{ backgroundImage: `url(${banner})` }}
           >
-            {!saveData && (
+            {/* the look is applied here by the browser; the uploaded files are never changed */}
+            <div className={Style.hero__look} style={{ filter: lookFilter(content) || undefined }}>
+            {poster && (
+              <img
+                className={Style.hero__poster}
+                src={poster.url}
+                srcSet={srcSet(poster)}
+                sizes="100vw"
+                alt=""
+                fetchPriority="high"
+                style={{ objectPosition: position }}
+              />
+            )}
+            {playVideo && (
               <video
+                // a different file (phone or desktop) needs a fresh player
+                key={source}
                 ref={videoRef}
-                className={videoReady ? `${Style.hero__video} ${Style.is_ready}` : Style.hero__video}
-                autoPlay={!reduceMotion}
+                className={videoReady === source ? `${Style.hero__video} ${Style.is_ready}` : Style.hero__video}
+                autoPlay
                 muted
                 loop
                 playsInline
                 disablePictureInPicture
-                poster="/video/hero-poster.jpg"
+                tabIndex={-1}
+                style={{ objectPosition: position }}
                 // lighter on phones: only fetch metadata up front
                 preload={isMobile ? 'metadata' : 'auto'}
                 // fade in only once frames are actually moving, never on a frozen first frame
-                onPlaying={() => setVideoReady(true)}
+                onPlaying={() => setVideoReady(source)}
+                // loading a file puts the speed back to normal
+                onLoadedMetadata={(e) => (e.currentTarget.playbackRate = content.playback_rate)}
               >
-                {/* Run `npm run encode:hero` to create these. Phones get the 720p files. */}
-                <source media="(max-width: 768px)" src="/video/hero-720.webm" type="video/webm" />
-                <source media="(max-width: 768px)" src="/video/hero-720.mp4" type="video/mp4" />
-                <source src="/video/hero-1080.webm" type="video/webm" />
-                <source src="/video/hero-1080.mp4" type="video/mp4" />
+                {sources.map((s) => (
+                  <source key={s.url} src={s.url} type={s.mime} />
+                ))}
               </video>
             )}
-            <div className={Style.hero__overlay} />
+            </div>
+            {tint && <div className={Style.hero__tint} style={{ background: tint }} />}
+            <div className={Style.hero__overlay} style={{ opacity: overlayOpacity(content) }} />
           </div>
         </div>
       </div>
 
       <div className={Style.hero__layer}>
-        <HeroCopy />
+        <HeroCopy content={content} />
       </div>
     </SectionContainer>
   )
 }
 
-/** The hero's text. `decorative` = the dark duplicate (hidden from screen readers and tabbing). */
-function HeroCopy({ decorative = false }: { decorative?: boolean }) {
-  const Title = decorative ? 'p' : 'h1'
-  const tab = decorative ? -1 : undefined
+function HeroCopy({ content }: { content: HeroContent }) {
   return (
     <>
       <div className={Style.hero__content} data-px="content">
-        <Title className={Style.hero__title} data-px="title">
-          <span className={Style.hero__line} data-px="line1">
-            <span className={Style.hero__line_inner} data-hero="line">
-              Make an impact.
+        <h1 className={Style.hero__title} data-px="title">
+          {lines(content.heading).map((line) => (
+            <span key={line} className={Style.hero__line}>
+              <span className={Style.hero__line_inner} data-hero="line">
+                {line}
+              </span>
             </span>
-          </span>
-          <span className={Style.hero__line} data-px="line2">
-            <span className={Style.hero__line_inner} data-hero="line">
-              Make it count.
-            </span>
-          </span>
-        </Title>
+          ))}
+        </h1>
 
         <div className={Style.hero__rest}>
-          <p className={Style.hero__text} data-hero="fade">
-            TrustFort plans, produces and delivers high-impact events, exhibitions and physical brand
-            solutions—bringing every moving part under one accountable team.
-          </p>
+          {content.subheading && (
+            <p className={Style.hero__text} data-hero="fade">
+              {content.subheading}
+            </p>
+          )}
 
           <div className={Style.hero__actions} data-hero="fade">
-            <Link to="/contact" className={Style.btn} tabIndex={tab}>
+            <CmsLink to={content.cta_link} className={Style.btn}>
               {/* the label rolls up on hover: a second copy slides in from below */}
               <span className={Style.btn__roll}>
-                <span className={Style.btn__label}>Start a project</span>
+                <span className={Style.btn__label}>{content.cta_label}</span>
                 <span className={Style.btn__label} aria-hidden="true">
-                  Start a project
+                  {content.cta_label}
                 </span>
               </span>
-            </Link>
-            <Link to="/works" className={Style.link} tabIndex={tab}>
-              Explore our projects
-            </Link>
+            </CmsLink>
+            {content.link_label && content.link_url && (
+              <CmsLink to={content.link_url} className={Style.link}>
+                {content.link_label}
+              </CmsLink>
+            )}
           </div>
         </div>
       </div>

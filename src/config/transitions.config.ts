@@ -119,6 +119,10 @@ export const transitionsConfig = {
         cta: { out: 'fade' },
       },
     },
+    '/articles': {
+      preset: 'rise',
+      sections: { intro: { in: 'rise', out: 'rise' } },
+    },
     '/contact': {
       preset: 'curtain',
       // no section animations: the contact page content stays still

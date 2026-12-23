@@ -1,3 +1,5 @@
+import { ensure } from '@/cms/store'
+import type { ContentKey } from '@/cms/types'
 import { onPreloaderDone } from '@/lib/preloader'
 
 /**
@@ -14,10 +16,27 @@ export const pages = {
   infrastructure: () => import('@/pages/infrastructure'),
   contact: () => import('@/pages/contact'),
   contactGuided: () => import('@/pages/contact/guided'),
+  articles: () => import('@/pages/articles'),
+  article: () => import('@/pages/articles/article'),
+  policy: () => import('@/pages/policy'),
   notFound: () => import('@/pages/not-found'),
 }
 
-type PageKey = keyof typeof pages
+export type PageKey = keyof typeof pages
+
+/** The content each page needs before it can be shown. */
+export const content: Partial<Record<PageKey, ContentKey[]>> = {
+  home: ['homepage'],
+  about: ['pages/about'],
+  works: ['pages/works', 'projects'],
+  workFeed: ['projects'],
+  services: ['pages/services'],
+  clients: ['pages/clients'],
+  infrastructure: ['pages/infrastructure'],
+  contact: ['pages/contact', 'forms'],
+  contactGuided: ['pages/contact', 'forms'],
+  articles: ['pages/articles'],
+}
 
 const started = new Set<PageKey>()
 
@@ -40,13 +59,18 @@ function keyFor(pathname: string): PageKey | null {
   if (path === '/infrastructure') return 'infrastructure'
   if (path === '/contact') return 'contact'
   if (path === '/contact/guided') return 'contactGuided'
+  if (path === '/articles') return 'articles'
+  if (path.startsWith('/articles/')) return 'article'
+  if (path === '/privacy' || path === '/terms') return 'policy'
   return null
 }
 
-/** Starts fetching a page's code, e.g. when its link is hovered or focused. */
+/** Starts fetching a page's code and content, e.g. when its link is hovered or focused. */
 export function prefetchPath(pathname: string) {
   const key = keyFor(pathname)
-  if (key) load(key)
+  if (!key) return
+  load(key)
+  content[key]?.forEach(ensure)
 }
 
 // main pages first, in the order people tend to visit them

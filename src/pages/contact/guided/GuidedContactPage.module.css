@@ -458,6 +458,8 @@
 }
 
 .file_hint {
+  display: block;
+  grid-column: 1 / -1;
   margin-top: calc(10 * var(--s));
   font-family: var(--font-body);
   font-size: max(12px, calc(13 * var(--s)));

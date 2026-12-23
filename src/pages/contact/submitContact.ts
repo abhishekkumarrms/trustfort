@@ -1,51 +1,20 @@
-import { CONTACT, type ContactPath } from './contact.data'
+import { send } from '@/cms/api'
+import type { FormConfig } from '@/shared/forms/logic'
 
-/**
- * Where the forms are sent.
- *
- * Set VITE_CONTACT_ENDPOINT (e.g. in .env.local or the hosting dashboard) to any endpoint that accepts a
- * multipart/form-data POST — your own API, or a form service such as Formspree, Web3Forms or Basin.
- * Every submission includes a `form` field ("project" | "vendor" | "career") and any uploaded files.
- *
- * Until it is set, sending opens the visitor's email app with the details written out
- * (email links cannot carry attachments, so the visitor is told which files to attach).
- */
-const ENDPOINT = (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined)?.trim()
-
-export type SubmitResult = 'sent' | 'email'
-
-export async function submitContact(path: ContactPath, form: HTMLFormElement): Promise<SubmitResult> {
-  return submitContactData(path, new FormData(form))
+export interface SendError {
+  /** Shown to the visitor. Empty when the API could not be reached. */
+  message: string
+  fields: Record<string, string>
 }
 
-/** Same as `submitContact`, from data already gathered (the guided contact page builds its own). */
-export async function submitContactData(path: ContactPath, data: FormData): Promise<SubmitResult> {
-  data.set('form', path.id)
-  data.set('subject', `${path.form.subject} — TrustFort website`)
-
-  if (ENDPOINT) {
-    const response = await fetch(ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-    if (!response.ok) throw new Error(`Form service answered ${response.status}`)
-    return 'sent'
-  }
-
-  const value = (name: string) => String(data.get(name) ?? '').trim()
-  const lines: string[] = []
-  const files: string[] = []
-  for (const field of path.form.fields) {
-    if (field.type === 'file') {
-      data
-        .getAll(field.name)
-        .forEach((entry) => entry instanceof File && entry.size > 0 && files.push(entry.name))
-      continue
-    }
-    const v = value(field.name)
-    if (v) lines.push(field.type === 'textarea' ? `\n${field.label}:\n${v}\n` : `${field.label}: ${v}`)
-  }
-  if (files.length) lines.push(`\nPlease attach: ${files.join(', ')}`)
-
-  const who = value('company') || value('name') || value('contact')
-  const subject = `${path.form.subject}${who ? ` — ${who}` : ''}`
-  window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`
-  return 'email'
+/** Sends a form to the API. Returns only once it has been stored, and throws a `SendError` otherwise. */
+export async function submitContact(form: FormConfig, element: HTMLFormElement, opened: number, source?: 'guided') {
+  const data = new FormData(element)
+  data.set('elapsed_ms', String(Math.round(performance.now() - opened)))
+  // the API checks the answers against the version that was filled in
+  if (form.version) data.set('form_version', String(form.version))
+  if (source) data.set('source', source)
+  // an empty file picker still sends an empty file
+  for (const [name, value] of [...data]) if (value instanceof File && !value.size) data.delete(name)
+  return send(form.slug, data)
 }

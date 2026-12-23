@@ -145,7 +145,10 @@
   will-change: transform;
 }
 
-.photo img {
+.photo img,
+.photo video,
+.strip img,
+.strip video {
   display: block;
   width: 100%;
   height: 100%;
@@ -178,6 +181,22 @@
   top: 61.03%;
   width: 57.94%;
   height: 38.97%;
+}
+
+/* fewer than four photographs: side by side */
+.strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: calc(24 * var(--s));
+  width: var(--wrap);
+  margin: calc(190 * var(--s)) auto 0;
+}
+
+.strip > div {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #e9e9e9;
 }
 
 /* ---------- Client · location ---------- */
@@ -224,8 +243,13 @@
   .story {
     max-width: none;
   }
-  .collage {
+  .collage,
+  .strip {
     margin-top: 56px;
+  }
+  .strip {
+    grid-auto-flow: row;
+    gap: 12px;
   }
   .foot {
     margin-top: 32px;

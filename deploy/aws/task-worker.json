@@ -1,0 +1,92 @@
+{
+  "family": "trustfort-worker",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
+  "cpu": "2048",
+  "memory": "4096",
+  "runtimePlatform": {
+    "cpuArchitecture": "X86_64",
+    "operatingSystemFamily": "LINUX"
+  },
+  "executionRoleArn": "arn:aws:iam::ACCOUNT_ID:role/trustfort-execution",
+  "taskRoleArn": "arn:aws:iam::ACCOUNT_ID:role/trustfort-task",
+  "containerDefinitions": [
+    {
+      "name": "worker",
+      "image": "ACCOUNT_ID.dkr.ecr.REGION.amazonaws.com/trustfort-api:VERSION",
+      "essential": true,
+      "command": [
+        "python",
+        "-m",
+        "app.worker"
+      ],
+      "stopTimeout": 120,
+      "environment": [
+        {
+          "name": "TF_ENVIRONMENT",
+          "value": "production"
+        },
+        {
+          "name": "TF_SITE_URL",
+          "value": "https://www.example.com"
+        },
+        {
+          "name": "TF_ADMIN_URL",
+          "value": "https://admin.example.com"
+        },
+        {
+          "name": "TF_API_URL",
+          "value": "https://api.example.com"
+        },
+        {
+          "name": "TF_TRUSTED_PROXIES",
+          "value": "1"
+        },
+        {
+          "name": "TF_STORAGE",
+          "value": "s3"
+        },
+        {
+          "name": "TF_S3_REGION",
+          "value": "REGION"
+        },
+        {
+          "name": "TF_S3_PRIVATE_BUCKET",
+          "value": "PRIVATE_BUCKET"
+        },
+        {
+          "name": "TF_S3_PUBLIC_BUCKET",
+          "value": "PUBLIC_BUCKET"
+        },
+        {
+          "name": "TF_PUBLIC_MEDIA_URL",
+          "value": "https://media.example.com"
+        },
+        {
+          "name": "TF_FFMPEG_THREADS",
+          "value": "2"
+        }
+      ],
+      "secrets": [
+        {
+          "name": "TF_DATABASE_URL",
+          "valueFrom": "arn:aws:secretsmanager:REGION:ACCOUNT_ID:secret:trustfort/database-url-SUFFIX"
+        },
+        {
+          "name": "TF_SECRET_KEY",
+          "valueFrom": "arn:aws:secretsmanager:REGION:ACCOUNT_ID:secret:trustfort/secret-key-SUFFIX"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/trustfort/worker",
+          "awslogs-region": "REGION",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ]
+}

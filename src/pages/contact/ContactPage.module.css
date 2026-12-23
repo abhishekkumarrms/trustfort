@@ -36,12 +36,12 @@
 }
 
 /* ================= Path switch =================
-   A squared, ruled bar: three equal cells split by hairlines, the open one filled black by a marker
+   A squared, ruled bar: equal cells split by hairlines, the open one filled black by a marker
    that slides across. */
 .tabs {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
   width: var(--wrap);
   margin: 0 auto calc(110 * var(--s));
   border: 1px solid #000;
@@ -53,7 +53,7 @@
   top: 0;
   bottom: 0;
   left: 0;
-  width: calc(100% / 3);
+  width: calc(100% / var(--n, 3));
   background: #000;
   transform: translateX(calc(var(--i, 0) * 100%));
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
@@ -191,8 +191,6 @@
 }
 
 .detail address {
-  display: flex;
-  flex-direction: column;
   font-style: normal;
 }
 
@@ -244,6 +242,22 @@
   .tab_title {
     font-size: clamp(11px, 2.9vw, 13px);
     letter-spacing: 0.03em;
+  }
+  /* four or more: two to a row, and the open one is filled in place */
+  .tabs_many {
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: #000;
+  }
+  .tabs_many .marker {
+    display: none;
+  }
+  .tabs_many .tab {
+    border: 0;
+    background: #fff;
+  }
+  .tabs_many .tab_active {
+    background: #000;
   }
   .panel {
     margin-top: 56px;

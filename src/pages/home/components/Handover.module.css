@@ -76,20 +76,13 @@
   width: var(--photo-w);
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  /* the stage lets clicks through to the page; the photographs take them back */
+  pointer-events: auto;
   /* centred; the script sets the starting scale on load */
   transform: translate(-50%, -50%);
   transform-origin: 50% 50%;
   will-change: transform;
   backface-visibility: hidden;
-}
-
-.photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
 }
 
 .text {

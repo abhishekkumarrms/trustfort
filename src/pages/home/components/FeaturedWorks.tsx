@@ -1,50 +1,14 @@
 import { useRef } from 'react'
+import { Link } from 'react-router'
+import type { HomeSections } from '@/cms/types'
+import { Lines, oneLine, Photo } from '@/cms/ui'
 import { gsap, useGSAP, scrubOnce } from '@/lib/gsap'
 import Style from './FeaturedWorks.module.css'
 
-/* ---------- Photos ----------
-   Drop the five photos into src/assets/featured/ named 01.jpg … 05.jpg (see README there). */
-const photos = import.meta.glob<string>('@/assets/featured/*.{png,jpg,jpeg,webp,avif}', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-})
-const images = Object.keys(photos).sort().map((key) => photos[key])
+/* Grid rhythm from the Figma frame: pairs, with the odd tile across the full width. */
+const isFull = (i: number, count: number) => count % 2 === 1 && i === (count === 1 ? 0 : 2)
 
-/* Grid rhythm from the Figma frame: two tiles, one full-width tile, two tiles.
-   `info` is the text that slides in on hover. These are descriptive placeholders written from the
-   photos: replace them with the real project names and details. */
-const tiles = [
-  {
-    variant: 'half',
-    alt: 'Stage with fireworks and a crowd at an outdoor festival',
-    info: { meta: 'Live Events · Festival', title: 'Open-air festival main stage', detail: 'Stage build, lighting, pyro and crowd flow' },
-  },
-  {
-    variant: 'half',
-    alt: 'Dignitaries seated at an international government summit',
-    info: { meta: 'MICE · Government', title: 'International government summit', detail: 'Protocol, seating, AV and delegate management' },
-  },
-  {
-    variant: 'full',
-    alt: 'Band performing on a large concert stage',
-    info: { meta: 'Concerts · Live Production', title: 'Large-format concert stage', detail: 'Staging, sound, LED screens and show calling' },
-  },
-  {
-    variant: 'half',
-    alt: 'Branded exhibition stage with large screens',
-    info: { meta: 'Exhibitions · Brand Stage', title: 'Branded exhibition stage', detail: 'Design, fabrication and on-site management' },
-  },
-  {
-    variant: 'half',
-    alt: 'Group of guests smiling at a corporate event',
-    info: { meta: 'Corporate · Hospitality', title: 'Corporate celebration evening', detail: 'Guest experience, décor and hospitality' },
-  },
-] as const
-
-const heading = ['Featured', 'Works']
-
-export function FeaturedWorks() {
+export function FeaturedWorks({ content }: { content: HomeSections['featured-works'] }) {
   const sectionRef = useRef<HTMLElement>(null)
 
   useGSAP(
@@ -99,7 +63,7 @@ export function FeaturedWorks() {
     <section data-section="featured-works" ref={sectionRef} className={Style.section} aria-labelledby="featured-works-title">
       <header className={Style.head}>
         <h2 id="featured-works-title" className={Style.title}>
-          {heading.map((word) => (
+          {content.heading.split(/\s+/).map((word) => (
             <span key={word} className={Style.mask}>
               <span data-fw="word" className={Style.word}>
                 {word}
@@ -108,39 +72,46 @@ export function FeaturedWorks() {
           ))}
         </h2>
         <p className={Style.tagline}>
-          Work that moves
-          <br />
-          people and brands.
+          <Lines text={content.tagline} />
         </p>
       </header>
 
       <div className={Style.grid}>
-        {tiles.map((tile, i) =>
-          images[i] ? (
-            <figure
-              key={tile.alt}
-              data-fw="tile"
-              className={`${Style.tile} ${tile.variant === 'full' ? Style.tileFull : Style.tileHalf}`}
-            >
-              <img data-fw="img" className={Style.img} src={images[i]} alt={tile.alt} loading="lazy" />
-              {/* hover details: each line slides up out of its own mask, one after another */}
-              <figcaption className={Style.info}>
-                <span className={Style.info_line}>
-                  <span className={`${Style.info_inner} ${Style.info_meta}`}>{tile.info.meta}</span>
-                </span>
-                <span className={Style.info_line}>
-                  <span className={`${Style.info_inner} ${Style.info_title}`}>{tile.info.title}</span>
-                </span>
-                <span className={Style.info_line}>
-                  <span className={`${Style.info_inner} ${Style.info_detail}`}>{tile.info.detail}</span>
-                </span>
-              </figcaption>
-            </figure>
-          ) : null,
-        )}
+        {content.projects.map((project, i, all) => (
+          <figure key={project.id} data-fw="tile" className={`${Style.tile} ${isFull(i, all.length) ? Style.tileFull : Style.tileHalf}`}>
+            <Photo
+              media={project.hero}
+              crop={project.hero_crop}
+              data-fw="img"
+              className={Style.img}
+              sizes={isFull(i, all.length) ? '100vw' : '(max-width: 760px) 100vw, 50vw'}
+              loading="lazy"
+            />
+            {/* hover details: each line slides up out of its own mask, one after another */}
+            <figcaption className={Style.info}>
+              {[
+                [Style.info_meta, project.category],
+                [Style.info_title, oneLine(project.title)],
+                [Style.info_detail, project.card_text],
+              ].map(
+                ([style, text]) =>
+                  text && (
+                    <span key={style} className={Style.info_line}>
+                      <span className={`${Style.info_inner} ${style}`}>{text}</span>
+                    </span>
+                  ),
+              )}
+            </figcaption>
+            <Link to={`/works/${project.slug}`} className={Style.tile_link} aria-label={oneLine(project.title)} />
+          </figure>
+        ))}
       </div>
 
-      <p className={Style.more}>Explore our Project →</p>
+      {content.link_label && (
+        <p className={Style.more}>
+          <Link to="/works">{content.link_label} →</Link>
+        </p>
+      )}
     </section>
   )
 }

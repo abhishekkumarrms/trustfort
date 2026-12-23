@@ -1,0 +1,1485 @@
+{
+  "pages": {
+    "home": {
+      "hero": {
+        "heading": "Make an impact.\nMake it count.",
+        "subheading": "TrustFort plans, produces and delivers high-impact events, exhibitions and physical brand solutions—bringing every moving part under one accountable team.",
+        "cta_label": "Start a project",
+        "cta_link": "/contact",
+        "link_label": "Explore our projects",
+        "link_url": "/works",
+        "video": "asset:hero-video",
+        "poster": "asset:hero/banner.jpg",
+        "mobile_video": null,
+        "mobile_poster": null
+      },
+      "about": {
+        "eyebrow": "About Us",
+        "heading": "We Create Experiences\nThat People Remember.",
+        "text": "TrustFort is an experiential marketing and event management company delivering memorable brand experiences across events, MICE, BTL activations, institutional engagements, branding and production.",
+        "link_label": "Learn More",
+        "link_url": "/about",
+        "show_figures": true
+      },
+      "client-logos": {
+        "heading": "Our Clients",
+        "logos": [
+          {
+            "client": "client:Uttar Pradesh Government",
+            "enabled": true
+          },
+          {
+            "client": "client:Ministry of Education",
+            "enabled": true
+          },
+          {
+            "client": "client:Namami Gange",
+            "enabled": true
+          },
+          {
+            "client": "client:Vivo",
+            "enabled": true
+          },
+          {
+            "client": "client:ACC",
+            "enabled": true
+          },
+          {
+            "client": "client:Parryware",
+            "enabled": true
+          },
+          {
+            "client": "client:Zepto",
+            "enabled": true
+          },
+          {
+            "client": "client:Godrej Properties",
+            "enabled": true
+          },
+          {
+            "client": "client:Valvoline",
+            "enabled": true
+          },
+          {
+            "client": "client:Indian Industries Association",
+            "enabled": true
+          },
+          {
+            "client": "client:MakeMyTrip",
+            "enabled": true
+          },
+          {
+            "client": "client:LIC",
+            "enabled": true
+          },
+          {
+            "client": "client:NCTE",
+            "enabled": true
+          },
+          {
+            "client": "client:Ekart",
+            "enabled": true
+          },
+          {
+            "client": "client:Myntra",
+            "enabled": true
+          },
+          {
+            "client": "client:Flipkart",
+            "enabled": true
+          },
+          {
+            "client": "client:OYO",
+            "enabled": true
+          },
+          {
+            "client": "client:Tally",
+            "enabled": true
+          },
+          {
+            "client": "client:PharmEasy",
+            "enabled": true
+          }
+        ]
+      },
+      "photo-carousel": {
+        "heading": "From the first brief\nto the final handover.",
+        "text": "Ideas become memorable experiences only when design, production, technology and operations move together. TrustFort combines all four, giving clients clear ownership and fewer hand-offs.",
+        "images": [
+          {
+            "image": "asset:handover/handover-photo.jpeg",
+            "alt": "Dignitaries on stage at a government event produced by TrustFort"
+          }
+        ]
+      },
+      "featured-works": {
+        "heading": "Featured Works",
+        "tagline": "Work that moves\npeople and brands.",
+        "link_label": "Explore our projects"
+      },
+      "services": {
+        "heading": "What we do",
+        "tagline": "Five focused services.\nOne integrated team."
+      },
+      "infrastructure": {
+        "heading": "Infrastructure & capabilities",
+        "tagline": "Built to execute,\nnot just conceptualise.",
+        "text": "Integrated design, printing, fabrication, technical production, packaging, kitting and logistics help turn approved concepts into accurate real-world delivery.",
+        "image": "asset:infrastructure/banner.jpg",
+        "highlights": [
+          "Creative, pre-press and production detailing",
+          "Large-format printing, CNC and laser cutting",
+          "Fabrication, finishing and installation",
+          "Packaging, kitting and multi-location dispatch"
+        ],
+        "cta_label": "Explore capabilities",
+        "cta_link": "/infrastructure",
+        "delivery_title": "Integrated delivery",
+        "delivery_text": "Planning, physical production, technical systems and operations work as one—so decisions are faster and quality stays under control."
+      },
+      "partner": {
+        "heading": "One partner. Every moving part.",
+        "tagline": "From the first brief\nto the final handover.",
+        "text": "Ideas become memorable experiences only when design, production, technology and operations move together. TrustFort combines all four, giving clients clear ownership and fewer hand-offs."
+      },
+      "seo": {
+        "title": "TrustFort | Ideas built. In-house.",
+        "description": "TrustFort runs pre-press, large-format printing, CNC and laser cutting, fabrication, finishing, installation and dispatch in-house, as one accountable team.",
+        "og_image": null,
+        "noindex": false
+      }
+    },
+    "about": {
+      "opening": {
+        "heading": "Built to turn ideas\ninto real-world impact.",
+        "text": "Founded in 2016, TrustFort is an integrated event production and brand solutions company based in Lucknow, serving corporates, institutions, government bodies and consumer brands across India."
+      },
+      "photos": {
+        "cards": [
+          {
+            "image": "asset:figma/bd5e2.png",
+            "caption": "Conference stage"
+          },
+          {
+            "image": "asset:figma/82c8e.png",
+            "caption": "Exhibition pavilion"
+          },
+          {
+            "image": "asset:figma/256da.png",
+            "caption": "Brand activation"
+          },
+          {
+            "image": "asset:figma/0821a.png",
+            "caption": "Branded packaging"
+          },
+          {
+            "image": "asset:figma/8f153.png",
+            "caption": "Merchandise & kits"
+          }
+        ]
+      },
+      "story": {
+        "since_label": "Since",
+        "year": "2016",
+        "heading": "One team. One plan.\nClear ownership.",
+        "text": "Our work spans conferences, exhibitions, public programmes, live entertainment, fashion, product launches, BTL activations and multi-location rollouts, as well as packaging, merchandise, promotional products, signage, printing, fabrication and content production.\n\nOur approach is practical and end to end. We understand the objective, shape the experience or physical brand requirement, develop the creative and production plan, fabricate or source each element, coordinate technology and people, and manage delivery on the ground.\n\nFrom senior government forums and large corporate conferences to cultural festivals, pavilions, promotional kits and rapid brand activations, TrustFort is built for projects where detail matters and execution cannot be left to chance.",
+        "mission": "Turn business objectives into well-designed, well-run experiences people remember.",
+        "vision": "Be the execution partner clients choose for complex and high-stakes experiences across India."
+      },
+      "highlights": {
+        "heading": "No hiring fuss, no onboarding wait just creativity on demand.",
+        "text": "No gimmicks. No empty promises. Just great design and strategy that work.",
+        "photo": "asset:figma/eff85.png",
+        "statement_title": "Ideas Built.\nImpact Delivered.",
+        "statement_text": "TrustFort plans, produces and delivers high-impact events, exhibitions and physical brand solutions—bringing every moving part under one accountable team.",
+        "project": "project:central-zonal-council",
+        "project_image": "asset:figma/be112.png",
+        "rating": "4.9",
+        "customers": "70+",
+        "customers_label": "Happy customers",
+        "reach_text": "Based in Lucknow and supported by execution partners across India, TrustFort can support flagship single-city events as well as rapid multi-location programmes.",
+        "quote_photo": "asset:figma/8823f.png"
+      },
+      "seo": {
+        "title": "About TrustFort",
+        "description": "Founded in 2016, TrustFort is an integrated event production and brand solutions company based in Lucknow, serving clients across India.",
+        "og_image": null,
+        "noindex": false
+      }
+    },
+    "services": {
+      "intro": {
+        "heading": "Five focused services.\nOne integrated team.",
+        "text": "TrustFort supports brands and institutions from concept development and production to on-ground implementation, fulfilment and documentation."
+      },
+      "seo": {
+        "title": "Services | TrustFort",
+        "description": "Event production and MICE, exhibitions and pavilions, BTL and brand activations, packaging, merchandise and promotional products.",
+        "og_image": null,
+        "noindex": false
+      }
+    },
+    "works": {
+      "intro": {
+        "heading": "Work that people experienced,\nremembered and shared.",
+        "text": "Every project has a different audience and operating environment. TrustFort brings the same disciplined approach to each: understand the objective, control production and deliver confidently on the ground."
+      },
+      "feature": {
+        "image": "asset:figma/1e898.png"
+      },
+      "seo": {
+        "title": "Work | TrustFort",
+        "description": "Events, exhibitions, government programmes and brand activations produced by TrustFort.",
+        "og_image": null,
+        "noindex": false
+      }
+    },
+    "infrastructure": {
+      "hero": {
+        "eyebrow": "Infrastructure · In-house since 2016",
+        "heading": "Ideas built.\nIn-house.",
+        "text": "Pre-press, large-format printing, CNC and laser cutting, fabrication, finishing, installation, kitting and multi-location dispatch, run by one accountable team.",
+        "proof": "Built to execute, not just conceptualise."
+      },
+      "stages": {
+        "items": [
+          "Pre-press",
+          "Large-format printing",
+          "CNC & laser cutting",
+          "Fabrication",
+          "Finishing",
+          "Kitting",
+          "Dispatch",
+          "Installation"
+        ]
+      },
+      "stations": {
+        "title": "From file to floor.",
+        "title_muted": "Eight stations, no outside hand-offs.",
+        "items": [
+          {
+            "name": "Pre-press",
+            "text": "Artwork checked, sized and prepared for output."
+          },
+          {
+            "name": "Large-format printing",
+            "text": "Graphics, backdrops and signage printed in-house."
+          },
+          {
+            "name": "CNC & laser cutting",
+            "text": "Panels, letters and profiles cut to the drawing."
+          },
+          {
+            "name": "Fabrication",
+            "text": "Structures, sets, stages and custom builds."
+          },
+          {
+            "name": "Finishing",
+            "text": "Surfaces and edges brought to show standard."
+          },
+          {
+            "name": "Kitting",
+            "text": "Every element packed, labelled and counted against the plan."
+          },
+          {
+            "name": "Multi-location dispatch",
+            "text": "One venue or many, across India."
+          },
+          {
+            "name": "Installation",
+            "text": "Built on site by our own team, then handed over."
+          }
+        ]
+      },
+      "capabilities": {
+        "title": "Six capabilities.",
+        "title_muted": "One accountable team.",
+        "text": "Design, production, technology and operations owned in-house, so the people who plan it are the people who build it.",
+        "items": [
+          {
+            "name": "Creative & Design",
+            "text": "Concepts, artwork, spatial design and production specifications.",
+            "note": ""
+          },
+          {
+            "name": "Printing & Fabrication",
+            "text": "Graphics, signage, structures, sets and custom builds.",
+            "note": ""
+          },
+          {
+            "name": "Technical Production",
+            "text": "LED, sound, lighting, AV systems and live show control.",
+            "note": "P2 LED at F26 Sales Conference, Lucknow"
+          },
+          {
+            "name": "Event Operations",
+            "text": "Registration, protocol, hospitality and on-ground management.",
+            "note": ""
+          },
+          {
+            "name": "Logistics & Distribution",
+            "text": "Procurement, kitting, transport, warehousing and dispatch.",
+            "note": ""
+          },
+          {
+            "name": "Content & Documentation",
+            "text": "Photography, films, social content and execution reporting.",
+            "note": ""
+          }
+        ]
+      },
+      "handoffs": {
+        "title": "Fewer hand-offs.",
+        "title_muted": "Fewer gaps.",
+        "text": "When design, print, fabrication, technical production, operations and logistics sit with separate vendors, every hand-off is a place for detail to slip. At TrustFort they sit with one team, so decisions are faster and quality stays under control.",
+        "labels": [
+          "Design",
+          "Print",
+          "Fabrication",
+          "Technical",
+          "Operations",
+          "Logistics"
+        ],
+        "result": "One team"
+      },
+      "run-sheet": {
+        "title": "Run of show.",
+        "title_muted": "Every project follows the same six cues.",
+        "items": [
+          {
+            "name": "Understand",
+            "text": "Brief, audience, venue and constraints."
+          },
+          {
+            "name": "Conceptualise",
+            "text": "Concepts, artwork and spatial design."
+          },
+          {
+            "name": "Plan",
+            "text": "Production specs, schedules and logistics."
+          },
+          {
+            "name": "Produce",
+            "text": "Printed, cut, fabricated and finished in-house."
+          },
+          {
+            "name": "Deliver",
+            "text": "Kitted, dispatched, installed and run on ground."
+          },
+          {
+            "name": "Document",
+            "text": "Photography, films and execution reporting."
+          }
+        ]
+      },
+      "proof": {
+        "title": "Built to execute,",
+        "title_muted": "not just conceptualise.",
+        "image": "asset:work/zonal-council/01.jpg",
+        "caption": "Central Zonal Council meeting, Varanasi, 2025",
+        "items": [
+          {
+            "title": "F26 Sales Conference",
+            "meta": "Lucknow · 2025",
+            "count": "650+",
+            "detail": "participants · custom stage · P2 LED"
+          },
+          {
+            "title": "Invest UP Pavilion",
+            "meta": "UPITS, Greater Noida",
+            "count": "",
+            "detail": "Exhibition design and fabrication"
+          },
+          {
+            "title": "Central Zonal Council meeting",
+            "meta": "Varanasi · 2025",
+            "count": "",
+            "detail": "Protocol and conference systems"
+          }
+        ],
+        "also": "Also: The Luxo Show · Bithoor Mahotsav 2024 · IIA AGM Goa 2024",
+        "link_label": "See the work"
+      },
+      "cta": {
+        "title": "Let’s build it.",
+        "whatsapp_label": "Message us on WhatsApp"
+      },
+      "seo": {
+        "title": "Infrastructure | TrustFort",
+        "description": "TrustFort runs pre-press, large-format printing, CNC and laser cutting, fabrication, finishing, installation and dispatch in-house, as one accountable team.",
+        "og_image": null,
+        "noindex": false
+      }
+    },
+    "clients": {
+      "intro": {
+        "heading": "Experience across brands, institutions and industries.",
+        "text": "TrustFort’s experience spans e-commerce, q-commerce, technology, healthcare, real estate, building materials, finance, industry bodies and public programmes."
+      },
+      "industries": {
+        "items": [
+          "E-commerce & q-commerce",
+          "Corporate & consumer",
+          "Institutions & industry",
+          "Public programmes"
+        ]
+      },
+      "seo": {
+        "title": "Clients | TrustFort",
+        "description": "Brands, institutions and public programmes TrustFort has worked with.",
+        "og_image": null,
+        "noindex": false
+      }
+    },
+    "contact": {
+      "intro": {
+        "heading": "Three ways to\nconnect with us.",
+        "text": "Start a project, register your company as a vendor partner, or explore career, internship and freelance opportunities with TrustFort."
+      },
+      "guided": {
+        "question": "What brings you to TrustFort?",
+        "hint": "Pick one. We ask one question at a time."
+      },
+      "seo": {
+        "title": "Contact TrustFort",
+        "description": "Start a project, register as a vendor or apply to work with TrustFort.",
+        "og_image": null,
+        "noindex": false
+      }
+    },
+    "articles": {
+      "intro": {
+        "heading": "Articles",
+        "text": "Notes on events, exhibitions and production from the TrustFort team."
+      },
+      "seo": {
+        "title": "Articles | TrustFort",
+        "description": "Notes on events, exhibitions and production from the TrustFort team.",
+        "og_image": null,
+        "noindex": false
+      }
+    }
+  },
+  "settings": {
+    "general": {
+      "site_name": "TrustFort",
+      "email": "enquiry@trustfort.in",
+      "phone": "+91 96169 15555",
+      "whatsapp": "+91 96169 15555",
+      "hours": "11:00 AM–6:00 PM (IST)",
+      "addresses": [
+        {
+          "label": "Lucknow",
+          "lines": "B-5/434, Viraj Khand,\nGomati Nagar, Lucknow",
+          "in_footer": false
+        },
+        {
+          "label": "Gurugram",
+          "lines": "Spring House, MG Road\nDLF Phase - 1, Sector 28\nGurugram - 122001",
+          "in_footer": true
+        },
+        {
+          "label": "Kanpur",
+          "lines": "Office No. 7,\nShree Ji Enclave, 1/1G,\nNawabganj, Kanpur,\nUttar Pradesh – 208002",
+          "in_footer": true
+        }
+      ],
+      "figures": [
+        {
+          "value": 50,
+          "label": "Events Delivered"
+        },
+        {
+          "value": 78,
+          "label": "Brands & Institutions"
+        },
+        {
+          "value": 36,
+          "label": "Cities Reached"
+        },
+        {
+          "value": 10,
+          "label": "Years of Experience"
+        }
+      ]
+    },
+    "branding": {
+      "logo": null,
+      "footer_logo": null,
+      "favicon": null
+    },
+    "footer": {
+      "text": "We create meaningful experiences through events, brand activations, exhibitions, MICE, and creative execution that help brands connect, engage, and make a lasting impact.",
+      "copyright": ""
+    },
+    "social": {
+      "links": []
+    },
+    "cta": {
+      "heading": "Let’s Start a Conversation",
+      "button_label": "Start a Project",
+      "button_link": "/contact",
+      "photo": "asset:featured/03.png",
+      "closing_title": "From visual proof\nto useful detail.",
+      "closing_text": "TrustFort is an experiential marketing and event management company delivering memorable brand experiences across events, MICE, BTL activations, institutional engagements, branding and production.",
+      "menu_title": "Let’s work together",
+      "menu_text": "Share the objective, location and expected timeline. We will take it from there."
+    },
+    "seo": {
+      "title": "TrustFort | Ideas built. In-house.",
+      "description": "TrustFort runs pre-press, large-format printing, CNC and laser cutting, fabrication, finishing, installation and dispatch in-house, as one accountable team.",
+      "og_image": null,
+      "canonical_url": "https://trustfort.in",
+      "allow_indexing": true
+    },
+    "legal": {
+      "privacy": "",
+      "terms": ""
+    }
+  },
+  "navigation": {
+    "main": {
+      "name": "Main menu",
+      "items": [
+        {
+          "label": "About",
+          "url": "/about"
+        },
+        {
+          "label": "Services",
+          "url": "/services"
+        },
+        {
+          "label": "Work",
+          "url": "/works"
+        },
+        {
+          "label": "Infrastructure",
+          "url": "/infrastructure"
+        },
+        {
+          "label": "Clients",
+          "url": "/clients"
+        },
+        {
+          "label": "Contact",
+          "url": "/contact"
+        }
+      ]
+    },
+    "footer": {
+      "name": "Footer menu",
+      "items": [
+        {
+          "label": "Home",
+          "url": "/"
+        },
+        {
+          "label": "About",
+          "url": "/about"
+        },
+        {
+          "label": "Services",
+          "url": "/services"
+        },
+        {
+          "label": "Work",
+          "url": "/works"
+        },
+        {
+          "label": "Infrastructure",
+          "url": "/infrastructure"
+        },
+        {
+          "label": "Clients",
+          "url": "/clients"
+        },
+        {
+          "label": "Contact",
+          "url": "/contact"
+        }
+      ]
+    }
+  },
+  "services": [
+    {
+      "name": "Event Production & MICE",
+      "slug": "event-production-and-mice",
+      "headline": "Complex events, delivered as one connected experience.",
+      "description": "End-to-end production for conferences, AGMs, corporate events, dealer meets, destination programmes and formal institutional gatherings.",
+      "features": [
+        "Venue sourcing and coordination",
+        "Registration and arrival management",
+        "Stage, LED, sound, lighting and AV",
+        "Travel, hospitality and protocol",
+        "Activities, gala dinners and entertainment",
+        "Show management and documentation"
+      ],
+      "related": [
+        {
+          "title": "IIA AGM Goa",
+          "image": null,
+          "project": null
+        },
+        {
+          "title": "F26 Sales Conference",
+          "image": null,
+          "project": null
+        },
+        {
+          "title": "Central Zonal Council",
+          "image": "asset:figma/c6ad7.png",
+          "project": "project:central-zonal-council"
+        }
+      ],
+      "image": "asset:figma/bd5e2.png",
+      "image_crop": {
+        "zoom": 1.16,
+        "x": 39.58,
+        "y": 93.59
+      },
+      "home_image": "asset:services/01.png"
+    },
+    {
+      "name": "Exhibitions & Pavilions",
+      "slug": "exhibitions-and-pavilions",
+      "headline": "Spaces that make brands easier to see and remember.",
+      "description": "Design, fabrication and management of pavilions, custom stalls and visitor environments—from spatial planning to installation and handover.",
+      "features": [
+        "Stall and pavilion concepts",
+        "Space planning and visitor flow",
+        "Custom fabrication and displays",
+        "Graphics, printing and branding",
+        "Lighting, electrical and AV",
+        "Installation, support and dismantling"
+      ],
+      "related": [
+        {
+          "title": "UP International Trade Show",
+          "image": null,
+          "project": null
+        },
+        {
+          "title": "Invest UP",
+          "image": null,
+          "project": null
+        },
+        {
+          "title": "International MSME",
+          "image": null,
+          "project": null
+        }
+      ],
+      "image": "asset:figma/82c8e.png",
+      "image_crop": {
+        "zoom": 1.02,
+        "x": 0,
+        "y": 7.57
+      },
+      "home_image": "asset:services/02.png"
+    },
+    {
+      "name": "BTL & Brand Activations",
+      "slug": "btl-and-brand-activations",
+      "headline": "Brand engagement built for streets, stores and cities.",
+      "description": "On-ground programmes that connect brands directly with customers, partners and communities through consistent execution and reporting.",
+      "features": [
+        "Retail, mall and RWA activations",
+        "Roadshows and rural outreach",
+        "Sampling and demonstrations",
+        "Promoter and field-team management",
+        "Multi-city campaign rollouts",
+        "Evidence and execution reporting"
+      ],
+      "related": [
+        {
+          "title": "Flipkart Campaign",
+          "image": null,
+          "project": null
+        },
+        {
+          "title": "OYO Rollouts",
+          "image": null,
+          "project": null
+        },
+        {
+          "title": "Blinkit Activations",
+          "image": null,
+          "project": null
+        }
+      ],
+      "image": "asset:figma/256da.png",
+      "image_crop": {
+        "zoom": 1.06,
+        "x": 58.36,
+        "y": 96.23
+      },
+      "home_image": "asset:services/03.png"
+    },
+    {
+      "name": "Packaging Solutions",
+      "slug": "packaging-solutions",
+      "headline": "Packaging that turns every delivery into a brand moment.",
+      "description": "Custom packaging for campaigns, gifting, launches and event requirements—planned from artwork and prototyping through kitting and dispatch.",
+      "features": [
+        "Packaging concepts and artwork",
+        "Corporate and event kits",
+        "Printing and premium finishing",
+        "Product and gift packaging",
+        "Assembly, labelling and kitting",
+        "Bulk production and dispatch"
+      ],
+      "related": [
+        {
+          "title": "Corporate gifting",
+          "image": null,
+          "project": null
+        },
+        {
+          "title": "Launch kits",
+          "image": null,
+          "project": null
+        },
+        {
+          "title": "Delegate welcome kits",
+          "image": null,
+          "project": null
+        }
+      ],
+      "image": "asset:figma/0821a.png",
+      "image_crop": {
+        "zoom": 1.39,
+        "x": 57.23,
+        "y": 72.83
+      },
+      "home_image": "asset:services/04.png"
+    },
+    {
+      "name": "Merchandise & Promotional Products",
+      "slug": "merchandise-and-promotional-products",
+      "headline": "Useful products,\nmade unmistakably yours.",
+      "description": "Branded products that extend visibility beyond an event or campaign, with controlled sourcing, sampling, quality, packaging and distribution.",
+      "features": [
+        "Corporate gifts and merchandise",
+        "Apparel, bags and accessories",
+        "Awards and recognition products",
+        "Drinkware and stationery",
+        "Campaign giveaways",
+        "Branding, QC and distribution"
+      ],
+      "related": [
+        {
+          "title": "Employee kits",
+          "image": null,
+          "project": null
+        },
+        {
+          "title": "Event giveaways",
+          "image": null,
+          "project": null
+        },
+        {
+          "title": "Premium gifting",
+          "image": null,
+          "project": null
+        }
+      ],
+      "image": "asset:figma/8f153.png",
+      "image_crop": {
+        "zoom": 1.23,
+        "x": 56.13,
+        "y": 34.36
+      },
+      "home_image": "asset:services/05.png"
+    }
+  ],
+  "projects": [
+    {
+      "title": "25th Meeting of\nthe Central Zonal Council",
+      "slug": "central-zonal-council",
+      "eyebrow": "VARANASI . 24 JUNE 2025",
+      "category": "Government · MICE",
+      "summary": "Protocol-sensitive venue production, compliant branding, conference systems and coordinated logistics for a senior inter-state governance forum.",
+      "story": "TrustFort managed the event experience and execution for the 25th Meeting of the Central Zonal Council, bringing together senior government officials and representatives for an important institutional meeting.\n\nFrom event planning and production to venue setup, branding, stage design, and on-ground coordination, every detail was executed with precision to create a professional and seamless event experience.",
+      "card_text": "",
+      "client_name": "Government of Uttar Pradesh",
+      "location": "Varanasi",
+      "event_date": "2025-06-24",
+      "is_featured": false,
+      "cover": "asset:figma/c6ad7.png",
+      "cover_crop": {
+        "zoom": 1.06,
+        "x": 46.28,
+        "y": 4.82
+      },
+      "hero": "asset:work/zonal-council/hero.jpg",
+      "hero_crop": {
+        "zoom": 1,
+        "x": 50,
+        "y": 100
+      },
+      "gallery": [
+        {
+          "media": "asset:work/zonal-council/01.jpg",
+          "alt": "Delegates seated at the council meeting"
+        },
+        {
+          "media": "asset:work/zonal-council/02.jpg",
+          "alt": "Exhibition booths set up at the venue"
+        },
+        {
+          "media": "asset:work/zonal-council/03.jpg",
+          "alt": "The council hall laid out for the meeting"
+        },
+        {
+          "media": "asset:work/zonal-council/04.jpg",
+          "alt": "Officials gathered at the venue"
+        }
+      ]
+    },
+    {
+      "title": "Open-air festival\nmain stage",
+      "slug": "open-air-festival",
+      "eyebrow": "LIVE EVENTS . FESTIVAL",
+      "category": "Live Events · Festival",
+      "summary": "Stage build, show lighting, pyrotechnics and crowd flow for a large outdoor festival audience.",
+      "story": "TrustFort designed and built the main stage, coordinating structure, lighting, sound and pyrotechnics into one show.\n\nCrowd flow, safety and on-ground teams were planned alongside production, so the audience moved easily from gates to stage.",
+      "card_text": "Stage build, lighting, pyro and crowd flow",
+      "client_name": "",
+      "location": "",
+      "event_date": null,
+      "is_featured": true,
+      "cover": "asset:figma/d5be0.png",
+      "cover_crop": {
+        "zoom": 1.28,
+        "x": 50.01,
+        "y": 49.46
+      },
+      "hero": "asset:featured/01.png",
+      "hero_crop": null,
+      "gallery": [
+        {
+          "media": "asset:figma/d5be0.png",
+          "alt": "Fireworks over the festival stage"
+        },
+        {
+          "media": "asset:figma/be112.png",
+          "alt": "The festival crowd at night"
+        },
+        {
+          "media": "asset:figma/cbec1.png",
+          "alt": "A performer on stage"
+        },
+        {
+          "media": "asset:figma/256da.png",
+          "alt": "Festival production detail"
+        }
+      ]
+    },
+    {
+      "title": "International\ngovernment summit",
+      "slug": "government-summit",
+      "eyebrow": "MICE . GOVERNMENT",
+      "category": "MICE · Government",
+      "summary": "Protocol, seating, audio-visual systems and delegate management for an international summit.",
+      "story": "TrustFort planned the summit around protocol: seating, movement and stage management for every delegation.\n\nConference systems, interpretation and branding were installed and run on site, with one team coordinating every session.",
+      "card_text": "Protocol, seating, AV and delegate management",
+      "client_name": "",
+      "location": "",
+      "event_date": null,
+      "is_featured": true,
+      "cover": "asset:figma/8be2e.png",
+      "cover_crop": {
+        "zoom": 1.1,
+        "x": 50,
+        "y": 79.41
+      },
+      "hero": "asset:featured/02.png",
+      "hero_crop": null,
+      "gallery": [
+        {
+          "media": "asset:figma/8be2e.png",
+          "alt": "Delegates seated at the summit"
+        },
+        {
+          "media": "asset:figma/c6ad7.png",
+          "alt": "A ceremony during the summit"
+        },
+        {
+          "media": "asset:figma/8f153.png",
+          "alt": "Summit hall detail"
+        },
+        {
+          "media": "asset:figma/8823f.png",
+          "alt": "Guests at the summit"
+        }
+      ]
+    },
+    {
+      "title": "Large-format\nconcert stage",
+      "slug": "concert-stage",
+      "eyebrow": "CONCERTS . LIVE PRODUCTION",
+      "category": "Concerts · Live Production",
+      "summary": "Staging, sound, LED screens and show calling for a large-format live concert.",
+      "story": "TrustFort delivered the concert end to end: stage and LED design, sound, lighting and the show running order.\n\nRehearsals, artist logistics and show calling were run by one production team from load-in to load-out.",
+      "card_text": "Staging, sound, LED screens and show calling",
+      "client_name": "",
+      "location": "",
+      "event_date": null,
+      "is_featured": true,
+      "cover": "asset:figma/82c8e.png",
+      "cover_crop": {
+        "zoom": 1.06,
+        "x": 27.22,
+        "y": 36.18
+      },
+      "hero": "asset:featured/03.png",
+      "hero_crop": null,
+      "gallery": [
+        {
+          "media": "asset:figma/1e898.png",
+          "alt": "A band performing under show lighting"
+        },
+        {
+          "media": "asset:figma/cbec1.png",
+          "alt": "A performer on stage"
+        },
+        {
+          "media": "asset:figma/be112.png",
+          "alt": "The concert crowd"
+        },
+        {
+          "media": "asset:figma/0821a.png",
+          "alt": "Concert production detail"
+        }
+      ]
+    },
+    {
+      "title": "Branded\nexhibition stage",
+      "slug": "exhibition-stage",
+      "eyebrow": "EXHIBITIONS . BRAND STAGE",
+      "category": "Exhibitions · Brand Stage",
+      "summary": "Design, fabrication and on-site management for a branded exhibition stage.",
+      "story": "TrustFort designed the stage and pavilion around the brand, then fabricated and installed it on site.\n\nScreens, lighting and visitor flow were planned together, with the team managing the space through the exhibition.",
+      "card_text": "Design, fabrication and on-site management",
+      "client_name": "",
+      "location": "",
+      "event_date": null,
+      "is_featured": true,
+      "cover": "asset:figma/bd5e2.png",
+      "cover_crop": {
+        "zoom": 1.42,
+        "x": 35.11,
+        "y": 78.92
+      },
+      "hero": "asset:featured/04.png",
+      "hero_crop": null,
+      "gallery": [
+        {
+          "media": "asset:figma/bd5e2.png",
+          "alt": "A branded event backdrop"
+        },
+        {
+          "media": "asset:figma/82c8e.png",
+          "alt": "The exhibition pavilion"
+        },
+        {
+          "media": "asset:figma/8f153.png",
+          "alt": "Exhibition detail"
+        },
+        {
+          "media": "asset:figma/c6ad7.png",
+          "alt": "Guests at the exhibition"
+        }
+      ]
+    },
+    {
+      "title": "Corporate\ncelebration evening",
+      "slug": "corporate-evening",
+      "eyebrow": "CORPORATE . HOSPITALITY",
+      "category": "Corporate · Hospitality",
+      "summary": "Guest experience, décor and hospitality for a corporate celebration evening.",
+      "story": "TrustFort shaped the evening around the guests: arrival, décor, entertainment and hospitality as one experience.\n\nEvery vendor and timing was coordinated by a single team, so the hosts could spend the evening with their guests.",
+      "card_text": "Guest experience, décor and hospitality",
+      "client_name": "",
+      "location": "",
+      "event_date": null,
+      "is_featured": true,
+      "cover": "asset:figma/0821a.png",
+      "cover_crop": {
+        "zoom": 1.46,
+        "x": 55.8,
+        "y": 70.14
+      },
+      "hero": "asset:featured/05.png",
+      "hero_crop": null,
+      "gallery": [
+        {
+          "media": "asset:figma/8823f.png",
+          "alt": "Guests at the evening"
+        },
+        {
+          "media": "asset:figma/256da.png",
+          "alt": "Décor detail"
+        },
+        {
+          "media": "asset:figma/c6ad7.png",
+          "alt": "A moment during the evening"
+        },
+        {
+          "media": "asset:figma/0821a.png",
+          "alt": "The venue set for the evening"
+        }
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "name": "Uttar Pradesh Government",
+      "logo": "asset:partners/up-government.png",
+      "logo_alt": "Uttar Pradesh Government logo",
+      "logo_width": 55,
+      "logo_height": 55,
+      "industry": "Public programmes",
+      "website": "",
+      "is_approved": true
+    },
+    {
+      "name": "Ministry of Education",
+      "logo": "asset:partners/ministry-of-education.png",
+      "logo_alt": "Ministry of Education logo",
+      "logo_width": 95,
+      "logo_height": 46,
+      "industry": "Public programmes",
+      "website": "",
+      "is_approved": true
+    },
+    {
+      "name": "Namami Gange",
+      "logo": "asset:partners/namami-gange.png",
+      "logo_alt": "Namami Gange logo",
+      "logo_width": 59,
+      "logo_height": 48,
+      "industry": "Public programmes",
+      "website": "",
+      "is_approved": true
+    },
+    {
+      "name": "Vivo",
+      "logo": "asset:partners/vivo.png",
+      "logo_alt": "Vivo logo",
+      "logo_width": 97,
+      "logo_height": 30,
+      "industry": "Corporate & consumer",
+      "website": "",
+      "is_approved": true
+    },
+    {
+      "name": "ACC",
+      "logo": "asset:partners/acc.png",
+      "logo_alt": "ACC logo",
+      "logo_width": 80,
+      "logo_height": 31,
+      "industry": "Corporate & consumer",
+      "website": "",
+      "is_approved": true
+    },
+    {
+      "name": "Parryware",
+      "logo": "asset:partners/parryware.png",
+      "logo_alt": "Parryware logo",
+      "logo_width": 105,
+      "logo_height": 28,
+      "industry": "Corporate & consumer",
+      "website": "",
+      "is_approved": true
+    },
+    {
+      "name": "Zepto",
+      "logo": "asset:partners/zepto.png",
+      "logo_alt": "Zepto logo",
+      "logo_width": 67,
+      "logo_height": 25,
+      "industry": "E-commerce & q-commerce",
+      "website": "",
+      "is_approved": true
+    },
+    {
+      "name": "Godrej Properties",
+      "logo": "asset:partners/godrej-properties.png",
+      "logo_alt": "Godrej Properties logo",
+      "logo_width": 153,
+      "logo_height": 36,
+      "industry": "Corporate & consumer",
+      "website": "",
+      "is_approved": true
+    },
+    {
+      "name": "Valvoline",
+      "logo": "asset:partners/valvoline.png",
+      "logo_alt": "Valvoline logo",
+      "logo_width": 169,
+      "logo_height": 30,
+      "industry": "Corporate & consumer",
+      "website": "",
+      "is_approved": true
+    },
+    {
+      "name": "Indian Industries Association",
+      "logo": "asset:partners/iia.png",
+      "logo_alt": "Indian Industries Association logo",
+      "logo_width": 52,
+      "logo_height": 47,
+      "industry": "Institutions & industry",
+      "website": "",
+      "is_approved": true
+    },
+    {
+      "name": "MakeMyTrip",
+      "logo": "asset:partners/makemytrip.png",
+      "logo_alt": "MakeMyTrip logo",
+      "logo_width": 99,
+      "logo_height": 36,
+      "industry": "Corporate & consumer",
+      "website": "",
+      "is_approved": true
+    },
+    {
+      "name": "LIC",
+      "logo": "asset:partners/lic.png",
+      "logo_alt": "LIC logo",
+      "logo_width": 82,
+      "logo_height": 43,
+      "industry": "Institutions & industry",
+      "website": "",
+      "is_approved": true
+    },
+    {
+      "name": "NCTE",
+      "logo": "asset:partners/ncte.png",
+      "logo_alt": "NCTE logo",
+      "logo_width": 45,
+      "logo_height": 45,
+      "industry": "Institutions & industry",
+      "website": "",
+      "is_approved": true
+    },
+    {
+      "name": "Ekart",
+      "logo": "asset:partners/ekart.png",
+      "logo_alt": "Ekart logo",
+      "logo_width": 90,
+      "logo_height": 31,
+      "industry": "E-commerce & q-commerce",
+      "website": "",
+      "is_approved": true
+    },
+    {
+      "name": "Myntra",
+      "logo": "asset:partners/myntra.png",
+      "logo_alt": "Myntra logo",
+      "logo_width": 40,
+      "logo_height": 41,
+      "industry": "E-commerce & q-commerce",
+      "website": "",
+      "is_approved": true
+    },
+    {
+      "name": "Flipkart",
+      "logo": "asset:partners/flipkart.png",
+      "logo_alt": "Flipkart logo",
+      "logo_width": 134,
+      "logo_height": 39,
+      "industry": "E-commerce & q-commerce",
+      "website": "",
+      "is_approved": true
+    },
+    {
+      "name": "OYO",
+      "logo": "asset:partners/oyo.png",
+      "logo_alt": "OYO logo",
+      "logo_width": 52,
+      "logo_height": 52,
+      "industry": "Corporate & consumer",
+      "website": "",
+      "is_approved": true
+    },
+    {
+      "name": "Tally",
+      "logo": "asset:partners/tally.png",
+      "logo_alt": "Tally logo",
+      "logo_width": 100,
+      "logo_height": 42,
+      "industry": "Corporate & consumer",
+      "website": "",
+      "is_approved": true
+    },
+    {
+      "name": "PharmEasy",
+      "logo": "asset:partners/pharmeasy.png",
+      "logo_alt": "PharmEasy logo",
+      "logo_width": 92,
+      "logo_height": 44,
+      "industry": "Corporate & consumer",
+      "website": "",
+      "is_approved": true
+    }
+  ],
+  "media": {
+    "figma/bd5e2.png": {
+      "file": "src/assets/figma/bd5e2.png",
+      "alt": "Exhibition pavilion",
+      "folder": "Services"
+    },
+    "services/01.png": {
+      "file": "src/assets/services/01.png",
+      "alt": "Event Production & MICE",
+      "folder": "Services"
+    },
+    "figma/82c8e.png": {
+      "file": "src/assets/figma/82c8e.png",
+      "alt": "Conference stage",
+      "folder": "Services"
+    },
+    "services/02.png": {
+      "file": "src/assets/services/02.png",
+      "alt": "Exhibitions & Pavilions",
+      "folder": "Services"
+    },
+    "figma/256da.png": {
+      "file": "src/assets/figma/256da.png",
+      "alt": "Exhibition stall",
+      "folder": "Services"
+    },
+    "services/03.png": {
+      "file": "src/assets/services/03.png",
+      "alt": "BTL & Brand Activations",
+      "folder": "Services"
+    },
+    "figma/0821a.png": {
+      "file": "src/assets/figma/0821a.png",
+      "alt": "Branded packaging boxes",
+      "folder": "Services"
+    },
+    "services/04.png": {
+      "file": "src/assets/services/04.png",
+      "alt": "Packaging Solutions",
+      "folder": "Services"
+    },
+    "figma/8f153.png": {
+      "file": "src/assets/figma/8f153.png",
+      "alt": "Branded merchandise display",
+      "folder": "Services"
+    },
+    "services/05.png": {
+      "file": "src/assets/services/05.png",
+      "alt": "Merchandise & Promotional Products",
+      "folder": "Services"
+    },
+    "figma/c6ad7.png": {
+      "file": "src/assets/figma/c6ad7.png",
+      "alt": "Dignitaries at a ceremony",
+      "folder": "Projects"
+    },
+    "work/zonal-council/hero.jpg": {
+      "file": "src/assets/work/zonal-council/hero.jpg",
+      "alt": "Dignitaries exchanging a gift basket on stage at the Central Zonal Council",
+      "folder": "Projects"
+    },
+    "work/zonal-council/01.jpg": {
+      "file": "src/assets/work/zonal-council/01.jpg",
+      "alt": "Delegates seated at the Central Zonal Council meeting",
+      "folder": "Projects"
+    },
+    "work/zonal-council/02.jpg": {
+      "file": "src/assets/work/zonal-council/02.jpg",
+      "alt": "Exhibition booths set up at the venue",
+      "folder": "Projects"
+    },
+    "work/zonal-council/03.jpg": {
+      "file": "src/assets/work/zonal-council/03.jpg",
+      "alt": "The council hall laid out for the meeting",
+      "folder": "Projects"
+    },
+    "work/zonal-council/04.jpg": {
+      "file": "src/assets/work/zonal-council/04.jpg",
+      "alt": "Officials gathered at the venue",
+      "folder": "Projects"
+    },
+    "figma/d5be0.png": {
+      "file": "src/assets/figma/d5be0.png",
+      "alt": "Fireworks over a festival stage",
+      "folder": "Projects"
+    },
+    "featured/01.png": {
+      "file": "src/assets/featured/01.png",
+      "alt": "Stage with fireworks and a crowd at an outdoor festival",
+      "folder": "Projects"
+    },
+    "figma/be112.png": {
+      "file": "src/assets/figma/be112.png",
+      "alt": "The festival crowd at night",
+      "folder": "Projects"
+    },
+    "figma/cbec1.png": {
+      "file": "src/assets/figma/cbec1.png",
+      "alt": "A performer on stage",
+      "folder": "Projects"
+    },
+    "figma/8be2e.png": {
+      "file": "src/assets/figma/8be2e.png",
+      "alt": "Delegates seated at the summit",
+      "folder": "Projects"
+    },
+    "featured/02.png": {
+      "file": "src/assets/featured/02.png",
+      "alt": "Dignitaries seated at an international government summit",
+      "folder": "Projects"
+    },
+    "figma/8823f.png": {
+      "file": "src/assets/figma/8823f.png",
+      "alt": "Guests at the summit",
+      "folder": "Projects"
+    },
+    "featured/03.png": {
+      "file": "src/assets/featured/03.png",
+      "alt": "Band performing on a large concert stage",
+      "folder": "Projects"
+    },
+    "figma/1e898.png": {
+      "file": "src/assets/figma/1e898.png",
+      "alt": "A band performing under show lighting",
+      "folder": "Projects"
+    },
+    "featured/04.png": {
+      "file": "src/assets/featured/04.png",
+      "alt": "Branded exhibition stage with large screens",
+      "folder": "Projects"
+    },
+    "featured/05.png": {
+      "file": "src/assets/featured/05.png",
+      "alt": "Group of guests smiling at a corporate event",
+      "folder": "Projects"
+    },
+    "partners/up-government.png": {
+      "file": "src/assets/partners/up-government.png",
+      "alt": "Uttar Pradesh Government logo",
+      "folder": "Client logos"
+    },
+    "partners/ministry-of-education.png": {
+      "file": "src/assets/partners/ministry-of-education.png",
+      "alt": "Ministry of Education logo",
+      "folder": "Client logos"
+    },
+    "partners/namami-gange.png": {
+      "file": "src/assets/partners/namami-gange.png",
+      "alt": "Namami Gange logo",
+      "folder": "Client logos"
+    },
+    "partners/vivo.png": {
+      "file": "src/assets/partners/vivo.png",
+      "alt": "Vivo logo",
+      "folder": "Client logos"
+    },
+    "partners/acc.png": {
+      "file": "src/assets/partners/acc.png",
+      "alt": "ACC logo",
+      "folder": "Client logos"
+    },
+    "partners/parryware.png": {
+      "file": "src/assets/partners/parryware.png",
+      "alt": "Parryware logo",
+      "folder": "Client logos"
+    },
+    "partners/zepto.png": {
+      "file": "src/assets/partners/zepto.png",
+      "alt": "Zepto logo",
+      "folder": "Client logos"
+    },
+    "partners/godrej-properties.png": {
+      "file": "src/assets/partners/godrej-properties.png",
+      "alt": "Godrej Properties logo",
+      "folder": "Client logos"
+    },
+    "partners/valvoline.png": {
+      "file": "src/assets/partners/valvoline.png",
+      "alt": "Valvoline logo",
+      "folder": "Client logos"
+    },
+    "partners/iia.png": {
+      "file": "src/assets/partners/iia.png",
+      "alt": "Indian Industries Association logo",
+      "folder": "Client logos"
+    },
+    "partners/makemytrip.png": {
+      "file": "src/assets/partners/makemytrip.png",
+      "alt": "MakeMyTrip logo",
+      "folder": "Client logos"
+    },
+    "partners/lic.png": {
+      "file": "src/assets/partners/lic.png",
+      "alt": "LIC logo",
+      "folder": "Client logos"
+    },
+    "partners/ncte.png": {
+      "file": "src/assets/partners/ncte.png",
+      "alt": "NCTE logo",
+      "folder": "Client logos"
+    },
+    "partners/ekart.png": {
+      "file": "src/assets/partners/ekart.png",
+      "alt": "Ekart logo",
+      "folder": "Client logos"
+    },
+    "partners/myntra.png": {
+      "file": "src/assets/partners/myntra.png",
+      "alt": "Myntra logo",
+      "folder": "Client logos"
+    },
+    "partners/flipkart.png": {
+      "file": "src/assets/partners/flipkart.png",
+      "alt": "Flipkart logo",
+      "folder": "Client logos"
+    },
+    "partners/oyo.png": {
+      "file": "src/assets/partners/oyo.png",
+      "alt": "OYO logo",
+      "folder": "Client logos"
+    },
+    "partners/tally.png": {
+      "file": "src/assets/partners/tally.png",
+      "alt": "Tally logo",
+      "folder": "Client logos"
+    },
+    "partners/pharmeasy.png": {
+      "file": "src/assets/partners/pharmeasy.png",
+      "alt": "PharmEasy logo",
+      "folder": "Client logos"
+    },
+    "hero-video": {
+      "file": "media-src/hero-source.mov",
+      "alt": "Live concert stage with a crowd",
+      "folder": "Homepage"
+    },
+    "hero/banner.jpg": {
+      "file": "src/assets/hero/banner.jpg",
+      "alt": "Live concert stage with a crowd",
+      "folder": "Homepage"
+    },
+    "handover/handover-photo.jpeg": {
+      "file": "src/assets/handover/handover-photo.jpeg",
+      "alt": "Dignitaries on stage at a government event",
+      "folder": "Homepage"
+    },
+    "infrastructure/banner.jpg": {
+      "file": "src/assets/infrastructure/banner.jpg",
+      "alt": "Event structure under construction",
+      "folder": "Homepage"
+    },
+    "figma/eff85.png": {
+      "file": "src/assets/figma/eff85.png",
+      "alt": "Branded event set",
+      "folder": "Website"
+    }
+  }
+}

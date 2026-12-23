@@ -1,0 +1,188 @@
+/* Sizes are design px × var(--s) on the 1440 canvas, with readable floors below 1024px. */
+.related {
+  width: calc(1040 * var(--s));
+  max-width: 100%;
+  margin: calc(70 * var(--s)) auto 0;
+  text-align: center;
+}
+
+.label {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: calc(14 * var(--s));
+  line-height: 1.3;
+  letter-spacing: calc(-0.42 * var(--s));
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(6 * var(--s));
+  margin: calc(28.8 * var(--s)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(190 * var(--s));
+  height: calc(39 * var(--s));
+  padding: 0 calc(12 * var(--s));
+  border: 1px solid #e9e9e9;
+  border-radius: calc(47 * var(--s));
+  background: #fff;
+  color: #000;
+  font-family: var(--font-ui);
+  font-weight: 300;
+  font-size: calc(12 * var(--s));
+  line-height: normal;
+  letter-spacing: calc(-0.36 * var(--s));
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.pill_regular {
+  font-weight: 400;
+}
+
+.pill_dark {
+  min-width: calc(170 * var(--s));
+  border-color: #000;
+  background: #000;
+  color: #fff;
+}
+
+.pill:hover,
+.pill_on {
+  border-color: #000;
+  background: #000;
+  color: #fff;
+}
+
+.pill_dark:hover,
+.pill_dark.pill_on {
+  border-color: var(--color-brand);
+  background: var(--color-brand);
+}
+
+.pill:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* ---------- The picture ---------- */
+.frame {
+  width: calc(732 * var(--s));
+  max-width: 100%;
+  margin: calc(34 * var(--s)) auto 0;
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #f3f3f3;
+}
+
+.under,
+.picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.picture {
+  opacity: 0;
+  transform: scale(1.035);
+  transition: opacity 0.4s ease 0.2s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* the arriving picture covers the one that is leaving, which waits a moment before it fades */
+.on {
+  z-index: 1;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.link {
+  position: absolute;
+  z-index: 2;
+  left: calc(16 * var(--s));
+  bottom: calc(16 * var(--s));
+}
+
+.link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: max(36px, calc(38 * var(--s)));
+  padding: 0 calc(18 * var(--s));
+  background: #fff;
+  color: #000;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: max(12px, calc(13 * var(--s)));
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.link a:hover,
+.link a:focus-visible {
+  background: #000;
+  color: #fff;
+}
+
+@media (max-width: 1023.98px) {
+  .related {
+    width: auto;
+    margin-top: 48px;
+  }
+  .label {
+    font-size: 14px;
+  }
+  .pills {
+    margin-top: 16px;
+    gap: 6px;
+  }
+  .pill {
+    min-width: 0;
+    height: auto;
+    min-height: 44px;
+    padding: 8px 18px;
+    border-radius: 47px;
+    font-size: 12px;
+    letter-spacing: -0.02em;
+    white-space: normal;
+  }
+  .frame {
+    width: auto;
+    max-width: 640px;
+    margin-top: 20px;
+  }
+  .link {
+    left: 12px;
+    bottom: 12px;
+  }
+  .link a {
+    padding: 0 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill,
+  .picture {
+    transition: none;
+  }
+  .picture {
+    transform: none;
+  }
+}

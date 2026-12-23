@@ -1,16 +1,9 @@
 import { Fragment, useRef, type PointerEvent } from 'react'
+import { useContent } from '@/cms/store'
+import type { HomeSections } from '@/cms/types'
+import { CmsLink, lines } from '@/cms/ui'
 import { gsap, useGSAP, scrubOnce } from '@/lib/gsap'
 import Style from './About.module.css'
-
-const stats = [
-  { count: 50, text: 'Events Delivered' },
-  { count: 78, text: 'Brands & Institutions' },
-  { count: 36, text: 'Cities Reached' },
-  { count: 10, text: 'Years of Experience' },
-]
-
-const copy =
-  'TrustFort is an experiential marketing and event management company delivering memorable brand experiences across events, MICE, BTL activations, institutional engagements, branding and production.'
 
 /** One masked line, split into characters that rise in one after another. */
 function Chars({ text }: { text: string }) {
@@ -44,7 +37,8 @@ const trackPointer = (e: PointerEvent<HTMLLIElement>) => {
   card.style.setProperty('--my', `${e.clientY - r.top}px`)
 }
 
-export function About() {
+export function About({ content }: { content: HomeSections['about'] }) {
+  const { figures } = useContent('site').general
   const sectionRef = useRef<HTMLElement>(null)
 
   useGSAP(
@@ -114,26 +108,28 @@ export function About() {
     <section data-section="about" ref={sectionRef} className={Style.section} aria-labelledby="about-title">
       <div className={Style.intro} data-a="intro">
         <p className={Style.eyebrow} data-a="label">
-          <Chars text="About Us" />
+          {content.eyebrow && <Chars text={content.eyebrow} />}
         </p>
 
         <div className={Style.body} data-a="body">
           <h2 id="about-title" className={Style.title} data-a="title">
-            <Chars text="We Create Experiences" />
-            <Chars text="That People Remember." />
+            {lines(content.heading).map((line) => (
+              <Chars key={line} text={line} />
+            ))}
           </h2>
 
           <p className={Style.text}>
-            {copy.split(' ').map((word, i) => (
+            {content.text.split(/\s+/).map((word, i) => (
               <span key={i} data-a="pword">
                 {word}{' '}
               </span>
             ))}
           </p>
 
+          {content.link_label && content.link_url && (
           <div className={Style.link_wrap} data-a="link">
-              <a className={Style.link} href="/about">
-                <span className={Style.link_label}>Learn More</span>
+              <CmsLink className={Style.link} to={content.link_url}>
+                <span className={Style.link_label}>{content.link_label}</span>
                 <span className={Style.arrow_box} aria-hidden="true">
                   <svg className={Style.arrow} width="16" height="10" viewBox="0 0 16 10" fill="none">
                     <path d="M0 5H14.5M10.5 1L14.5 5L10.5 9" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -142,24 +138,27 @@ export function About() {
                     <path d="M0 5H14.5M10.5 1L14.5 5L10.5 9" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </span>
-              </a>
+              </CmsLink>
           </div>
+          )}
         </div>
       </div>
 
+      {content.show_figures && figures.length > 0 && (
       <ul className={Style.stats} data-a="stats">
-        {stats.map((stat) => (
-          <li key={stat.text} data-a="card" className={Style.card} onPointerMove={trackPointer}>
+        {figures.map((stat) => (
+          <li key={stat.label} data-a="card" className={Style.card} onPointerMove={trackPointer}>
             <p className={Style.count}>
-              {stat.count}
+              {stat.value}
               <span className={Style.plus}>+</span>
             </p>
             <p className={Style.label}>
-              {stat.text}
+              {stat.label}
             </p>
           </li>
         ))}
       </ul>
+      )}
     </section>
   )
 }

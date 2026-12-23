@@ -68,7 +68,7 @@
 .bottom {
   position: relative;
   width: calc(1214 * var(--s));
-  height: calc(140 * var(--s));
+  height: calc(max(140, var(--rows) * 25.4) * var(--s));
   margin: calc(254 * var(--s)) auto 0;
   font-family: var(--font-body);
   font-weight: 400;
@@ -133,6 +133,30 @@
   line-height: 1.3;
 }
 
+/* ---------- Copyright and policies ---------- */
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: calc(64 * var(--s)) 8vw 0;
+  font-size: 13px;
+  letter-spacing: -0.02em;
+  color: var(--color-muted);
+}
+
+.legal span {
+  margin-right: auto;
+}
+
+.legal a {
+  text-decoration: none;
+}
+
+.legal a:hover,
+.legal a:focus-visible {
+  color: var(--color-brand);
+}
+
 /* Desktop: the columns span exactly the width of the "Let's Start a Conversation" row above
    (the page minus that section's 8vw padding on each side). In design px the columns run from the
    logo's left edge to the address's right edge, 1256px, so the unit is sized to fit that. */
@@ -151,6 +175,9 @@
 }
 
 @media (max-width: 1023.98px) {
+  .legal {
+    margin-inline: 0;
+  }
   .footer {
     padding: 32px 20px 48px;
   }

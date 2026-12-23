@@ -1,50 +1,26 @@
-import { useId, useRef } from 'react'
+import { useId, useRef, type CSSProperties } from 'react'
+import type { Client } from '@/cms/types'
+import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
 import { SectionContainer } from '@/components/section_container/SectionContainer'
 import Style from './Partners.module.css'
-import type { CursorVariant } from '@/components/brand_cursor'
-import { partners as defaultPartners } from './Partners.data'
-
-export type Partner = {
-  id: string
-  name: string
-  details?: string[]
-  /** Optional logo URL. If omitted, a file named `<id>.(svg|png|webp|jpg)` in src/assets/partners/ is used. */
-  logo?: string
-  /** Hover cursor design for this brand. Cycles through the designs when omitted. */
-  cursor?: CursorVariant
-  /** Brand colour used by the hover cursor (defaults to TrustFort red). */
-  accent?: string
-  /** Text colour on top of `accent` (defaults to white). */
-  ink?: string
-  /** Logo box in design px [width, height] (1440px canvas). */
-  size?: [number, number]
-}
 
 export type PartnersProps = {
-  /** Partner list. Falls back to the list in Partners.data.ts when omitted. */
-  partners?: Partner[]
-  /** Small label above the heading. */
-  eyebrow?: string
-  heading?: string
+  partners: Client[]
+  heading: string
+  showHeading?: boolean
   className?: string
-  /** Optional label beside the heading (e.g. "And many more"). Hidden by default. */
-  moreLabel?: string | null
-}
-
-/* ---------- Logo lookup ----------
-   Drop files into src/assets/partners/ named after the partner id, e.g.
-   vivo.svg, flipkart.png. Missing files are fine (the name is shown instead). */
-const logoModules = import.meta.glob<string>('@/assets/partners/*.{svg,png,webp,jpg,jpeg,avif}', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-})
-
-const logoById: Record<string, string> = {}
-for (const [path, url] of Object.entries(logoModules)) {
-  const file = path.split('/').pop() ?? ''
-  logoById[file.replace(/\.[^.]+$/, '')] = url
+  direction?: 'left' | 'right'
+  /** px/s the rows move on their own */
+  speed?: number
+  /** space between logos, in design px */
+  gap?: number
+  /** 36 shows every logo at its design size; other values scale them all together */
+  logoHeight?: number
+  /** stop while hovered, rather than slow down */
+  pauseOnHover?: boolean
+  /** off: the logos stand still, each shown once */
+  infinite?: boolean
 }
 
 /** Each row repeats its set at least this many times so it never runs out while scrolling. */
@@ -55,45 +31,39 @@ const copiesFor = (perRow: number) => Math.max(MIN_COPIES, Math.ceil(MIN_LOGOS_P
 /** Logos are drawn this much larger than their design `size`, so they hold their own on the page. */
 const LOGO_SCALE = 1.2
 
-type Row = (Partner & { details: string[] })[]
+/** Logo height at which every logo has its design size. */
+const BASE_HEIGHT = 36
+const ROW_HEIGHT = 56
 
-function MarqueeRow({ items, rowIndex, copies }: { items: Row; rowIndex: number; copies: number }) {
+function MarqueeRow({ items, dir, copies, scale }: { items: Client[]; dir: 'left' | 'right'; copies: number; scale: number }) {
+  const px = (n: number) => `calc(${Math.round(n * LOGO_SCALE * scale * 100) / 100} * var(--s))`
   return (
     // outer: velocity skew; inner track: scroll-driven x
     <div className={Style.row} data-m="row">
-      <div
-        className={Style.track}
-        data-m="track"
-        data-dir={rowIndex % 2 === 0 ? 'left' : 'right'}
-      >
+      <div className={Style.track} data-m="track" data-dir={dir}>
         {Array.from({ length: copies }, (_, copy) =>
           items.map((partner) => {
-            const logo = partner.logo ?? logoById[partner.id]
+            const logo = partner.logo ? (
+              <img
+                className={Style.item__logo}
+                src={partner.logo.url}
+                alt=""
+                draggable={false}
+                style={partner.size ? { width: px(partner.size[0]), height: px(partner.size[1]) } : { height: px(BASE_HEIGHT / LOGO_SCALE) }}
+              />
+            ) : (
+              <span className={Style.item__name}>{partner.name}</span>
+            )
             return (
-              <div key={`${copy}-${partner.id}`} className={Style.item__trigger}>
-                <div className={Style.item} data-partner-id={partner.id}>
-                  {/* inner wrapper: the entrance animation lives here, so it never fights the marquee */}
-                  <span className={Style.item__inner} data-m="item">
-                    {logo ? (
-                      <img
-                        className={Style.item__logo}
-                        src={logo}
-                        alt=""
-                        draggable={false}
-                        style={
-                          partner.size
-                            ? {
-                                width: `calc(${partner.size[0]} * ${LOGO_SCALE} * var(--s))`,
-                                height: `calc(${partner.size[1]} * ${LOGO_SCALE} * var(--s))`,
-                              }
-                            : undefined
-                        }
-                      />
-                    ) : (
-                      <span className={Style.item__name}>{partner.name}</span>
-                    )}
-                  </span>
-                </div>
+              <div key={`${copy}-${partner.id}`} className={Style.item} data-partner={partner.name}>
+                {/* the moving copies are decorative; the list for screen readers and keyboards has the real links */}
+                {partner.website ? (
+                  <a className={Style.item__inner} href={partner.website} target="_blank" rel="noopener noreferrer" tabIndex={-1}>
+                    {logo}
+                  </a>
+                ) : (
+                  <span className={Style.item__inner}>{logo}</span>
+                )}
               </div>
             )
           }),
@@ -104,34 +74,38 @@ function MarqueeRow({ items, rowIndex, copies }: { items: Row; rowIndex: number;
 }
 
 export function Partners({
-  partners = defaultPartners,
-  eyebrow = '',
-  heading = 'Our Clients',
+  partners,
+  heading,
+  showHeading = false,
   className,
-  moreLabel = null,
+  direction = 'left',
+  speed: drift = 70,
+  gap = 72,
+  logoHeight = BASE_HEIGHT,
+  pauseOnHover = false,
+  infinite = true,
 }: PartnersProps) {
   const headingId = useId()
   const sectionRef = useRef<HTMLElement>(null)
+  const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const still = !infinite || reduceMotion
 
-  // Drop entries without a name; tidy up details (trim, remove empty strings)
-  const all: Row = (partners ?? [])
-    .filter((p) => p && p.name?.trim())
-    .map((p) => ({
-      ...p,
-      details: (p.details ?? []).map((d) => d?.trim()).filter(Boolean) as string[],
-    }))
+  // each client once, however many times it was added
+  const all = partners.filter((p, i) => partners.findIndex((q) => q.id === p.id) === i)
 
   // Two rows, each with its own half of the list (no logo appears in both rows),
   // moving in alternating directions (one row if the list is short)
-  const ROWS = all.length > 6 ? 2 : 1
+  const ROWS = all.length > 6 && !still ? 2 : 1
   const perRow = Math.ceil(all.length / ROWS)
-  const rows: Row[] = Array.from({ length: ROWS }, (_, r) => all.slice(r * perRow, (r + 1) * perRow))
-  const copies = copiesFor(perRow)
+  const rows = Array.from({ length: ROWS }, (_, r) => all.slice(r * perRow, (r + 1) * perRow))
+  const copies = still ? 1 : copiesFor(perRow)
+  const scale = logoHeight / BASE_HEIGHT
+  const tallest = Math.max(0, ...all.map((p) => (p.size?.[1] ?? 0) * LOGO_SCALE))
 
   useGSAP(
     () => {
       const section = sectionRef.current
-      if (!section) return
+      if (!section || still) return
       const mm = gsap.matchMedia()
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
@@ -153,7 +127,7 @@ export function Partners({
         const measure = () => lanes.forEach((lane) => (lane.width = lane.el.offsetWidth || 1))
 
         /* ---- Tuning ---- */
-        const DRIFT = 70 // px/s the rows move on their own
+        const DRIFT = drift // px/s the rows move on their own
         const GEAR = 0.55 // share of scroll speed added to the rows (0.55 = 55%)
         const MAX_SPEED = 2600 // px/s cap so fast flicks stay readable
         const RESPONSE = 0.09 // how quickly the speed catches up (direction is always instant)
@@ -212,7 +186,7 @@ export function Partners({
         })
 
         const slow = () => {
-          hoverTarget = 0.25
+          hoverTarget = pauseOnHover ? 0 : 0.25
         }
         const resume = () => {
           hoverTarget = 1
@@ -243,7 +217,7 @@ export function Partners({
 
       return () => mm.revert()
     },
-    { scope: sectionRef },
+    { scope: sectionRef, dependencies: [still, drift, direction, pauseOnHover, copies], revertOnUpdate: true },
   )
 
   // Nothing to show: omit the whole section
@@ -254,49 +228,30 @@ export function Partners({
       ref={sectionRef}
       className={`${Style.partners}${className ? ` ${className}` : ''}`}
       aria-labelledby={headingId}
+      style={{ '--logo-gap': gap, '--logo-row': Math.max(ROW_HEIGHT, tallest) * scale } as CSSProperties}
     >
-      <header className={Style.sr_only}>
-        <div>
-          {eyebrow && (
-            <p className={Style.mask}>
-              <span className={Style.eyebrow} data-m="reveal">
-                {eyebrow}
-              </span>
-            </p>
-          )}
-          <h2 className={Style.mask} id={headingId}>
-            <span className={Style.heading} data-m="reveal">
-              {heading}
-            </span>
-          </h2>
-        </div>
-        {moreLabel && (
-          <p className={Style.mask}>
-            <span className={Style.more} data-m="reveal">
-              <span className={Style.more__plus} aria-hidden="true">
-                +
-              </span>
-              {moreLabel}
-            </span>
-          </p>
-        )}
-      </header>
+      <h2 className={showHeading ? Style.heading : Style.sr_only} id={headingId}>
+        {heading}
+      </h2>
 
-      {/* readable list for screen readers; the moving rows are decorative copies */}
-      <ul className={Style.sr_only}>
+      {/* readable list for screen readers and keyboards; it appears when one of its links is focused */}
+      <ul className={Style.names}>
         {all.map((p) => (
-          <li key={p.id}>{p.name}</li>
+          <li key={p.id}>
+            {p.website ? (
+              <a href={p.website} target="_blank" rel="noopener noreferrer">
+                {p.name}
+              </a>
+            ) : (
+              p.name
+            )}
+          </li>
         ))}
       </ul>
 
-      <div className={Style.marquee} data-m="marquee" aria-hidden="true">
+      <div className={still ? `${Style.marquee} ${Style.still}` : Style.marquee} data-m="marquee" aria-hidden="true">
         {rows.map((items, i) => (
-          <MarqueeRow
-            items={items}
-            rowIndex={i}
-            copies={copies}
-            key={i}
-          />
+          <MarqueeRow key={i} items={items} dir={(i % 2 === 0) === (direction === 'left') ? 'left' : 'right'} copies={copies} scale={scale} />
         ))}
       </div>
     </SectionContainer>

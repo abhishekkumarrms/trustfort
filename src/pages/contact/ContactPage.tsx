@@ -1,8 +1,10 @@
 import { useEffect, useRef, type CSSProperties, type KeyboardEvent } from 'react'
 import { useSearchParams } from 'react-router'
+import { useContent } from '@/cms/store'
+import { Lines } from '@/cms/ui'
 import { ClosingStatement } from '@/components/figma/ClosingStatement'
 import { ContactForm } from './components/ContactForm'
-import { CONTACT, contactPaths, isPathId, type PathId } from './contact.data'
+import { telHref, whatsappHref } from '@/lib/contactLinks'
 import Style from './ContactPage.module.css'
 
 /** The tint the form panel runs on in, down through the closing statement, the CTA and the footer. */
@@ -10,16 +12,20 @@ const PANEL_TINT = '#f8f8f8'
 
 /**
  * Contact — after the client's "Desktop - 65" frame: a big two-line title, then a light panel that
- * opens with a switch between the three paths (project, vendor, careers) and holds the form —
+ * opens with a switch between the published forms (Admin → Form Builder) and holds the form —
  * heading and note on the left, underlined fields on the right.
  * Deep links: /contact?path=vendor or /contact?path=career open that form.
  */
 export function ContactPage() {
+  const { intro } = useContent('pages/contact').sections
+  const { items: forms } = useContent('forms')
+  const { general } = useContent('site')
+  const [office] = general.addresses
   const [params, setParams] = useSearchParams()
   const requested = params.get('path')
   // the URL is the single source of truth for which form is open
-  const active: PathId = isPathId(requested) ? requested : 'project'
-  const tabRefs = useRef<Partial<Record<PathId, HTMLButtonElement | null>>>({})
+  const active = (forms.find((f) => f.slug === requested) ?? forms[0])?.slug
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({})
 
   // the panel's tint carries on to the bottom of the site (closing statement, CTA, footer)
   useEffect(() => {
@@ -30,11 +36,11 @@ export function ContactPage() {
     }
   }, [])
 
-  const select = (id: PathId, focus = false) => {
+  const select = (id: string, focus = false) => {
     setParams(
       (current) => {
         const next = new URLSearchParams(current)
-        if (id === 'project') next.delete('path')
+        if (id === forms[0].slug) next.delete('path')
         else next.set('path', id)
         return next
       },
@@ -43,10 +49,10 @@ export function ContactPage() {
     if (focus) tabRefs.current[id]?.focus()
   }
 
-  // arrow keys move between the three paths (standard tab behaviour)
+  // arrow keys move between the forms (standard tab behaviour)
   const onTabKey = (event: KeyboardEvent<HTMLDivElement>) => {
-    const ids = contactPaths.map((p) => p.id)
-    const index = ids.indexOf(active)
+    const ids = forms.map((f) => f.slug)
+    const index = ids.indexOf(active ?? '')
     const next =
       event.key === 'ArrowRight' || event.key === 'ArrowDown'
         ? ids[(index + 1) % ids.length]
@@ -67,95 +73,111 @@ export function ContactPage() {
       {/* ---------- Intro ---------- */}
       <header className={Style.hero}>
         <h1 className={Style.title}>
-          Three ways to
-          <br />
-          connect with us.
+          <Lines text={intro?.heading ?? ''} />
         </h1>
         <p className={Style.lead}>
-          Start a project, register your company as a vendor partner, or explore career, internship and freelance
-          opportunities with TrustFort.
+          {intro?.text}
         </p>
       </header>
 
       {/* ---------- The open form ---------- */}
       <section className={Style.panel}>
-        {/* ---------- The three paths: a squared switch with a sliding black marker ---------- */}
+        {/* ---------- The open forms: a squared switch with a sliding black marker ---------- */}
+        {forms.length > 1 && (
         <div
-          className={Style.tabs}
+          className={forms.length > 3 ? `${Style.tabs} ${Style.tabs_many}` : Style.tabs}
           role="tablist"
           aria-label="Contact options"
           onKeyDown={onTabKey}
-          style={{ '--i': contactPaths.findIndex((p) => p.id === active) } as CSSProperties}
+          style={{ '--i': forms.findIndex((f) => f.slug === active), '--n': forms.length } as CSSProperties}
         >
           <span className={Style.marker} aria-hidden="true" />
-          {contactPaths.map((path) => {
-            const selected = active === path.id
+          {forms.map((form) => {
+            const selected = active === form.slug
             return (
               <button
-                key={path.id}
+                key={form.slug}
                 ref={(el) => {
-                  tabRefs.current[path.id] = el
+                  tabRefs.current[form.slug] = el
                 }}
                 type="button"
                 role="tab"
-                id={`contact-tab-${path.id}`}
+                id={`contact-tab-${form.slug}`}
                 aria-selected={selected}
-                aria-controls={`contact-panel-${path.id}`}
+                aria-controls={`contact-panel-${form.slug}`}
                 tabIndex={selected ? 0 : -1}
                 className={selected ? `${Style.tab} ${Style.tab_active}` : Style.tab}
-                onClick={() => select(path.id)}
+                onClick={() => select(form.slug)}
               >
-                <span className={Style.tab_title}>{path.title}</span>
+                <span className={Style.tab_title}>{form.title}</span>
               </button>
             )
           })}
         </div>
+        )}
+        {!forms.length && (
+          <p className={Style.intro}>
+            Our forms are closed for now. Write to <a href={`mailto:${general.email}`}>{general.email}</a> and we will reply.
+          </p>
+        )}
 
-        {/* all three stay mounted so anything typed survives switching paths */}
-        {contactPaths.map((path) => (
+        {/* all of them stay mounted so anything typed survives switching paths */}
+        {forms.map((form) => (
           <div
-            key={path.id}
+            key={form.slug}
             role="tabpanel"
-            id={`contact-panel-${path.id}`}
-            aria-labelledby={`contact-tab-${path.id}`}
-            hidden={active !== path.id}
+            id={`contact-panel-${form.slug}`}
+            aria-labelledby={`contact-tab-${form.slug}`}
+            hidden={active !== form.slug}
             className={Style.panel_grid}
           >
             <div className={Style.aside}>
-              <h2 className={Style.heading}>{path.form.heading}</h2>
-              <p className={Style.intro}>{path.form.intro}</p>
+              <h2 className={Style.heading}>{form.heading}</h2>
+              <p className={Style.intro}>{form.intro}</p>
 
               <dl className={Style.details} aria-label="Contact details">
                 <div className={Style.detail}>
-                  <dt>Call &amp; WhatsApp</dt>
+                  <dt>Call</dt>
                   <dd>
-                    <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
+                    <a href={telHref(general.phone)}>{general.phone}</a>
                   </dd>
                 </div>
+                {general.whatsapp && (
+                  <div className={Style.detail}>
+                    <dt>WhatsApp</dt>
+                    <dd>
+                      <a href={whatsappHref(general.whatsapp)} target="_blank" rel="noreferrer">
+                        {general.whatsapp}
+                      </a>
+                    </dd>
+                  </div>
+                )}
                 <div className={Style.detail}>
                   <dt>Email</dt>
                   <dd>
-                    <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+                    <a href={`mailto:${general.email}`}>{general.email}</a>
                   </dd>
                 </div>
-                <div className={Style.detail}>
-                  <dt>Office</dt>
-                  <dd>
-                    <address>
-                      {CONTACT.office.map((line) => (
-                        <span key={line}>{line}</span>
-                      ))}
-                    </address>
-                  </dd>
-                </div>
-                <div className={Style.detail}>
-                  <dt>Hours</dt>
-                  <dd>{CONTACT.hours}</dd>
-                </div>
+                {office && (
+                  <div className={Style.detail}>
+                    <dt>Office</dt>
+                    <dd>
+                      <address>
+                        <Lines text={office.lines} />
+                      </address>
+                    </dd>
+                  </div>
+                )}
+                {general.hours && (
+                  <div className={Style.detail}>
+                    <dt>Hours</dt>
+                    <dd>{general.hours}</dd>
+                  </div>
+                )}
               </dl>
             </div>
 
-            <ContactForm path={path} />
+            <ContactForm form={form} active={active === form.slug} />
           </div>
         ))}
 

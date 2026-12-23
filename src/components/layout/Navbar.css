@@ -191,3 +191,13 @@
 .navbar [data-placeholder='true'] {
   visibility: hidden;
 }
+
+/* a logo uploaded in the admin panel: white artwork, so the bar's blend mode can invert it */
+.navbar__logo {
+  width: auto;
+  height: 20px;
+}
+
+[data-placeholder] > .navbar__logo {
+  visibility: hidden;
+}

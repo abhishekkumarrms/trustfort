@@ -1,0 +1,819 @@
+[
+  {
+    "slug": "project",
+    "name": "Project Enquiry",
+    "title": "Start a Project",
+    "description": "Events, exhibitions, packaging, merchandise and promotional-product requirements.",
+    "heading": "Tell us what you need to create.",
+    "intro": "Share the objective, location and expected timeline. Fields marked * are required.",
+    "consent": "I agree to be contacted about this enquiry.",
+    "submit_label": "Submit Project Enquiry",
+    "is_active": true,
+    "guided": {
+      "steps": [
+        {
+          "fields": [
+            "type"
+          ],
+          "question": "What are you planning?",
+          "hint": "Pick the closest. We will take the detail from there."
+        },
+        {
+          "fields": [
+            "city"
+          ],
+          "question": "Where will it happen?",
+          "hint": "A city, or several locations."
+        },
+        {
+          "fields": [
+            "date"
+          ],
+          "question": "Do you have a date in mind?",
+          "hint": "A tentative date is fine. Skip if it is still open."
+        },
+        {
+          "fields": [
+            "budget"
+          ],
+          "question": "What is the indicative budget?",
+          "hint": "It helps us suggest the right scale."
+        },
+        {
+          "fields": [
+            "brief"
+          ],
+          "question": "Tell us about the project.",
+          "hint": "Objective, audience, scale and key deliverables."
+        },
+        {
+          "fields": [
+            "file"
+          ],
+          "question": "Any brief or references to share?",
+          "hint": "Optional. You can also send them later."
+        },
+        {
+          "fields": [
+            "name"
+          ],
+          "question": "Who are we speaking with?",
+          "hint": ""
+        },
+        {
+          "fields": [
+            "company"
+          ],
+          "question": "Thanks, {name}. Which company is this for?",
+          "hint": ""
+        },
+        {
+          "fields": [
+            "email",
+            "phone"
+          ],
+          "question": "How should we reach you, {name}?",
+          "hint": "We only use these to reply to you."
+        }
+      ]
+    },
+    "fields": [
+      {
+        "id": "name",
+        "key": "name",
+        "label": "Full name",
+        "type": "text",
+        "placeholder": "Your name",
+        "help": "",
+        "required": true,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "company",
+        "key": "company",
+        "label": "Company / organisation",
+        "type": "text",
+        "placeholder": "Company name",
+        "help": "",
+        "required": true,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "email",
+        "key": "email",
+        "label": "Work email",
+        "type": "email",
+        "placeholder": "name@company.com",
+        "help": "",
+        "required": true,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "phone",
+        "key": "phone",
+        "label": "Mobile / WhatsApp",
+        "type": "phone",
+        "placeholder": "+91",
+        "help": "",
+        "required": true,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "type",
+        "key": "type",
+        "label": "Project type",
+        "type": "select",
+        "placeholder": "Select project type",
+        "help": "",
+        "required": true,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [
+          "Event Production",
+          "MICE / Corporate Event",
+          "BTL Activation",
+          "Exhibition / Stall Setup",
+          "Packaging",
+          "Merchandise",
+          "Promotional Products",
+          "Printing / Fabrication",
+          "Other"
+        ],
+        "condition": null
+      },
+      {
+        "id": "city",
+        "key": "city",
+        "label": "Project city",
+        "type": "text",
+        "placeholder": "City or multiple locations",
+        "help": "",
+        "required": true,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "date",
+        "key": "date",
+        "label": "Tentative date",
+        "type": "date",
+        "placeholder": "",
+        "help": "",
+        "required": false,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "budget",
+        "key": "budget",
+        "label": "Indicative budget",
+        "type": "select",
+        "placeholder": "",
+        "help": "",
+        "required": false,
+        "enabled": true,
+        "default": "Prefer to discuss",
+        "validation": {},
+        "options": [
+          "Prefer to discuss",
+          "Below ₹5 lakh",
+          "₹5–15 lakh",
+          "₹15–50 lakh",
+          "₹50 lakh–₹1 crore",
+          "Above ₹1 crore"
+        ],
+        "condition": null
+      },
+      {
+        "id": "brief",
+        "key": "brief",
+        "label": "Project brief",
+        "type": "textarea",
+        "placeholder": "Objective, audience, scale and key deliverables…",
+        "help": "",
+        "required": true,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "file",
+        "key": "file",
+        "label": "Upload brief or reference files",
+        "type": "file",
+        "placeholder": "",
+        "help": "PDF, PPTX, DOCX, XLSX, JPG or PNG · max 10 MB per file.",
+        "required": false,
+        "enabled": true,
+        "default": "",
+        "validation": {
+          "accept": [
+            ".pdf",
+            ".ppt",
+            ".pptx",
+            ".doc",
+            ".docx",
+            ".xls",
+            ".xlsx",
+            ".jpg",
+            ".jpeg",
+            ".png"
+          ],
+          "max_files": 1,
+          "max_mb": 10
+        },
+        "options": [],
+        "condition": null
+      }
+    ]
+  },
+  {
+    "slug": "vendor",
+    "name": "Vendor Registration",
+    "title": "Vendor Registration",
+    "description": "Suppliers, fabricators and specialist service partners supporting projects across India.",
+    "heading": "Partner with TrustFort.",
+    "intro": "Tell us about your capability, service area and business credentials. Fields marked * are required.",
+    "consent": "I confirm that the information provided is correct and understand that registration does not guarantee empanelment or work allocation.",
+    "submit_label": "Submit Vendor Registration",
+    "is_active": true,
+    "guided": {
+      "steps": [
+        {
+          "fields": [
+            "category"
+          ],
+          "question": "What does your company do?",
+          "hint": "Pick your primary category."
+        },
+        {
+          "fields": [
+            "company"
+          ],
+          "question": "What is the company called?",
+          "hint": "Its registered business name."
+        },
+        {
+          "fields": [
+            "contact"
+          ],
+          "question": "Who should we speak to?",
+          "hint": ""
+        },
+        {
+          "fields": [
+            "city",
+            "coverage"
+          ],
+          "question": "Where are you based, and where do you work?",
+          "hint": ""
+        },
+        {
+          "fields": [
+            "gst",
+            "udyam"
+          ],
+          "question": "Your registration details.",
+          "hint": "GST is required; Udyam / MSME if you have it."
+        },
+        {
+          "fields": [
+            "experience"
+          ],
+          "question": "How long have you been in business?",
+          "hint": "In years. Optional."
+        },
+        {
+          "fields": [
+            "capabilities"
+          ],
+          "question": "What can you deliver?",
+          "hint": "Services, equipment, capacity, team strength and notable projects."
+        },
+        {
+          "fields": [
+            "website"
+          ],
+          "question": "Where can we see your work?",
+          "hint": "A website or portfolio link. Optional."
+        },
+        {
+          "fields": [
+            "documents"
+          ],
+          "question": "Share your company profile.",
+          "hint": "Profile, GST, PAN and supporting documents. Optional."
+        },
+        {
+          "fields": [
+            "email",
+            "phone"
+          ],
+          "question": "How should we reach you, {name}?",
+          "hint": "We only use these to reply to you."
+        }
+      ]
+    },
+    "fields": [
+      {
+        "id": "company",
+        "key": "company",
+        "label": "Company / firm name",
+        "type": "text",
+        "placeholder": "Registered business name",
+        "help": "",
+        "required": true,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "contact",
+        "key": "contact",
+        "label": "Contact person",
+        "type": "text",
+        "placeholder": "Full name",
+        "help": "",
+        "required": true,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "email",
+        "key": "email",
+        "label": "Business email",
+        "type": "email",
+        "placeholder": "name@company.com",
+        "help": "",
+        "required": true,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "phone",
+        "key": "phone",
+        "label": "Mobile / WhatsApp",
+        "type": "phone",
+        "placeholder": "+91",
+        "help": "",
+        "required": true,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "category",
+        "key": "category",
+        "label": "Vendor category",
+        "type": "select",
+        "placeholder": "Select primary category",
+        "help": "",
+        "required": true,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [
+          "Event Production",
+          "Exhibition / Stall Fabrication",
+          "Printing and Branding",
+          "Packaging",
+          "Merchandise and Corporate Gifts",
+          "Audio-Visual and Lighting",
+          "Tentage and Furniture",
+          "Décor and Florals",
+          "Manpower and Promoters",
+          "Logistics and Transportation",
+          "Photography and Videography",
+          "Artists and Entertainment",
+          "Travel and Hospitality",
+          "Other"
+        ],
+        "condition": null
+      },
+      {
+        "id": "city",
+        "key": "city",
+        "label": "Base city",
+        "type": "text",
+        "placeholder": "City",
+        "help": "",
+        "required": true,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "coverage",
+        "key": "coverage",
+        "label": "States / regions served",
+        "type": "text",
+        "placeholder": "e.g. Uttar Pradesh, North India",
+        "help": "",
+        "required": true,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "experience",
+        "key": "experience",
+        "label": "Years in business",
+        "type": "number",
+        "placeholder": "Years",
+        "help": "",
+        "required": false,
+        "enabled": true,
+        "default": "",
+        "validation": {
+          "min": 0,
+          "max": 9999
+        },
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "gst",
+        "key": "gst",
+        "label": "GST number",
+        "type": "text",
+        "placeholder": "GSTIN",
+        "help": "",
+        "required": true,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "udyam",
+        "key": "udyam",
+        "label": "Udyam / MSME number",
+        "type": "text",
+        "placeholder": "If applicable",
+        "help": "",
+        "required": false,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "capabilities",
+        "key": "capabilities",
+        "label": "Capabilities and capacity",
+        "type": "textarea",
+        "placeholder": "Services, equipment, production capacity, team strength and notable projects…",
+        "help": "",
+        "required": true,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "website",
+        "key": "website",
+        "label": "Website / portfolio link",
+        "type": "url",
+        "placeholder": "https://",
+        "help": "",
+        "required": false,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "documents",
+        "key": "documents",
+        "label": "Company profile and documents",
+        "type": "file",
+        "placeholder": "",
+        "help": "Company profile, GST, PAN and supporting documents · max 10 MB per file.",
+        "required": false,
+        "enabled": true,
+        "default": "",
+        "validation": {
+          "accept": [
+            ".pdf",
+            ".doc",
+            ".docx",
+            ".xls",
+            ".xlsx",
+            ".jpg",
+            ".jpeg",
+            ".png"
+          ],
+          "max_files": 5,
+          "max_mb": 10
+        },
+        "options": [],
+        "condition": null
+      }
+    ]
+  },
+  {
+    "slug": "career",
+    "name": "Career Application",
+    "title": "Careers With Us",
+    "description": "Full-time roles, internships, freelance assignments and project-based opportunities.",
+    "heading": "Build what comes next.",
+    "intro": "Introduce yourself for a role, internship, freelance assignment or project-based opportunity.",
+    "consent": "I agree that TrustFort may review and retain my application for suitable opportunities.",
+    "submit_label": "Submit Career Application",
+    "is_active": true,
+    "guided": {
+      "steps": [
+        {
+          "fields": [
+            "department"
+          ],
+          "question": "Which team interests you?",
+          "hint": ""
+        },
+        {
+          "fields": [
+            "experience"
+          ],
+          "question": "How much experience do you have?",
+          "hint": ""
+        },
+        {
+          "fields": [
+            "name"
+          ],
+          "question": "What is your name?",
+          "hint": ""
+        },
+        {
+          "fields": [
+            "city"
+          ],
+          "question": "Nice to meet you, {name}. Which city are you in?",
+          "hint": ""
+        },
+        {
+          "fields": [
+            "organisation",
+            "availability"
+          ],
+          "question": "Where are you now, and when could you start?",
+          "hint": "Both optional."
+        },
+        {
+          "fields": [
+            "portfolio"
+          ],
+          "question": "Where can we see your work?",
+          "hint": "LinkedIn, portfolio or showreel. Optional."
+        },
+        {
+          "fields": [
+            "introduction"
+          ],
+          "question": "Tell us a little about yourself.",
+          "hint": "Your experience, strengths and the opportunity you are looking for."
+        },
+        {
+          "fields": [
+            "cv"
+          ],
+          "question": "Last, your CV.",
+          "hint": ""
+        },
+        {
+          "fields": [
+            "email",
+            "phone"
+          ],
+          "question": "How should we reach you, {name}?",
+          "hint": "We only use these to reply to you."
+        }
+      ]
+    },
+    "fields": [
+      {
+        "id": "name",
+        "key": "name",
+        "label": "Full name",
+        "type": "text",
+        "placeholder": "Your name",
+        "help": "",
+        "required": true,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "phone",
+        "key": "phone",
+        "label": "Mobile number",
+        "type": "phone",
+        "placeholder": "+91",
+        "help": "",
+        "required": true,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "email",
+        "key": "email",
+        "label": "Email address",
+        "type": "email",
+        "placeholder": "name@email.com",
+        "help": "",
+        "required": true,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "city",
+        "key": "city",
+        "label": "Current city",
+        "type": "text",
+        "placeholder": "City",
+        "help": "",
+        "required": true,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "department",
+        "key": "department",
+        "label": "Department",
+        "type": "select",
+        "placeholder": "Select department",
+        "help": "",
+        "required": true,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [
+          "Client Servicing",
+          "Event Operations",
+          "Creative and Design",
+          "Sales and Business Development",
+          "Digital Marketing",
+          "Photography/Video",
+          "Internship",
+          "Freelance/Project-based",
+          "Other"
+        ],
+        "condition": null
+      },
+      {
+        "id": "experience",
+        "key": "experience",
+        "label": "Total experience",
+        "type": "select",
+        "placeholder": "Select experience",
+        "help": "",
+        "required": false,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [
+          "Fresher",
+          "Less than 1 year",
+          "1–3 years",
+          "3–5 years",
+          "5–8 years",
+          "8+ years"
+        ],
+        "condition": null
+      },
+      {
+        "id": "organisation",
+        "key": "organisation",
+        "label": "Current organisation",
+        "type": "text",
+        "placeholder": "If applicable",
+        "help": "",
+        "required": false,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "availability",
+        "key": "availability",
+        "label": "Availability / notice period",
+        "type": "text",
+        "placeholder": "e.g. Immediate, 30 days",
+        "help": "",
+        "required": false,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "portfolio",
+        "key": "portfolio",
+        "label": "LinkedIn / portfolio / showreel",
+        "type": "url",
+        "placeholder": "https://",
+        "help": "",
+        "required": false,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "introduction",
+        "key": "introduction",
+        "label": "Short introduction",
+        "type": "textarea",
+        "placeholder": "Tell us about your experience, strengths and the kind of opportunity you are looking for…",
+        "help": "",
+        "required": true,
+        "enabled": true,
+        "default": "",
+        "validation": {},
+        "options": [],
+        "condition": null
+      },
+      {
+        "id": "cv",
+        "key": "cv",
+        "label": "Upload CV",
+        "type": "file",
+        "placeholder": "",
+        "help": "PDF, DOC or DOCX · max 10 MB per file.",
+        "required": true,
+        "enabled": true,
+        "default": "",
+        "validation": {
+          "accept": [
+            ".pdf",
+            ".doc",
+            ".docx"
+          ],
+          "max_files": 1,
+          "max_mb": 10
+        },
+        "options": [],
+        "condition": null
+      }
+    ]
+  }
+]

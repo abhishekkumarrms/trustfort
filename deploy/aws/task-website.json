@@ -1,0 +1,49 @@
+{
+  "family": "trustfort-website",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
+  "cpu": "256",
+  "memory": "512",
+  "runtimePlatform": {
+    "cpuArchitecture": "X86_64",
+    "operatingSystemFamily": "LINUX"
+  },
+  "executionRoleArn": "arn:aws:iam::ACCOUNT_ID:role/trustfort-execution",
+  "containerDefinitions": [
+    {
+      "name": "website",
+      "image": "ACCOUNT_ID.dkr.ecr.REGION.amazonaws.com/trustfort-website:VERSION",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 8080,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {
+          "name": "API_URL",
+          "value": "https://api.example.com"
+        },
+        {
+          "name": "SITE_URL",
+          "value": "https://www.example.com"
+        },
+        {
+          "name": "MEDIA_URL",
+          "value": "https://media.example.com"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/trustfort/website",
+          "awslogs-region": "REGION",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ]
+}

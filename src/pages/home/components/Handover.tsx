@@ -1,25 +1,21 @@
 import { Fragment, useRef } from 'react'
+import photo from '@/assets/handover/handover-photo.jpeg'
+import { Slideshow } from '@/cms/Slideshow'
+import type { CarouselContent } from '@/cms/types'
+import { lines, srcSet } from '@/cms/ui'
 import { gsap, useGSAP } from '@/lib/gsap'
 import Style from './Handover.module.css'
 
-/* ---------- Photo ----------
-   Drop the photo into src/assets/handover/ (any file name). The first image found is used. */
-const photos = import.meta.glob<string>('@/assets/handover/*.{png,jpg,jpeg,webp,avif}', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-})
-const photo = Object.values(photos)[0]
-
-const lines = ['From the first brief', 'to the final handover.']
-const copy =
-  'Ideas become memorable experiences only when design, production, technology and operations move together. TrustFort combines all four, giving clients clear ownership and fewer hand-offs.'
+/* Shown while no photographs are published. */
+const original: CarouselContent['images'] = [
+  { image: { id: 'handover', kind: 'image', alt: '', width: null, height: null, url: photo }, alt: 'Dignitaries on stage at a government event produced by TrustFort' },
+]
 
 /** The heading: every letter sits in its own mask and rises out of it (same build as x2ycreative.com). */
-function Title() {
+function Title({ text }: { text: string }) {
   return (
     <h2 className={Style.title} id="handover-title">
-      {lines.map((line) => (
+      {lines(text).map((line) => (
         <span key={line} className={Style.line}>
           <span className={Style.sr_only}>{line} </span>
           <span aria-hidden="true">
@@ -47,7 +43,9 @@ function Title() {
 /** Photo width before it grows, as a share of the screen width (x2ycreative.com uses ~30%). */
 const START_WIDTH = 0.3
 
-export function Handover() {
+export function Handover({ content }: { content: CarouselContent }) {
+  const published = content.images.filter((row) => row.image)
+  const photos = published.length ? published : original
   const sectionRef = useRef<HTMLElement>(null)
 
   useGSAP(
@@ -124,31 +122,35 @@ export function Handover() {
   return (
     <section data-section="handover" ref={sectionRef} className={Style.handover} aria-labelledby="handover-title">
       <div className={Style.header}>
-        <Title />
+        <Title text={content.heading} />
       </div>
 
       {/* full-screen stage, pinned while the photo grows from 30% to 80% of the screen width */}
       <div className={Style.stage} data-h="stage">
         <div className={Style.media} data-h="media">
-          {photo && (
-            <img
-              className={Style.photo}
-              src={photo}
-              alt="Dignitaries on stage at a government event produced by TrustFort"
-              draggable={false}
-              loading="lazy"
-            />
-          )}
+          <Slideshow
+            slides={photos.map(({ image, alt }) => ({ src: image!.url, srcSet: srcSet(image!), alt }))}
+            label="Event photographs"
+            start={content.start_index}
+            duration={content.duration_ms}
+            transition={content.transition}
+            transitionTime={content.transition_ms}
+            autoplay={content.autoplay}
+            manual={content.manual}
+            sizes="(max-width: 700px) 100vw, 80vw"
+          />
         </div>
       </div>
 
-      <p className={Style.text} data-h="text">
-        {copy.split(' ').map((word, i) => (
-          <span key={i} className={Style.pword} data-h="pword">
-            {word}{' '}
-          </span>
-        ))}
-      </p>
+      {content.text && (
+        <p className={Style.text} data-h="text">
+          {content.text.split(/\s+/).map((word, i) => (
+            <span key={i} className={Style.pword} data-h="pword">
+              {word}{' '}
+            </span>
+          ))}
+        </p>
+      )}
     </section>
   )
 }

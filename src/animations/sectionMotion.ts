@@ -7,16 +7,19 @@ interface Section {
   motion: SectionMotion
 }
 
-/** Hidden state a section animates IN from. */
+/**
+ * Hidden state a section animates IN from.
+ * Opacity, not visibility: its links and buttons can still be reached with Tab, which scrolls it in.
+ */
 const FROM: Record<SectionPreset, gsap.TweenVars> = {
-  fade: { autoAlpha: 0 },
-  rise: { autoAlpha: 0, y: 90 },
+  fade: { opacity: 0 },
+  rise: { opacity: 0, y: 90 },
   'clip-up': { clipPath: 'inset(100% 0% 0% 0%)' },
   'clip-down': { clipPath: 'inset(0% 0% 100% 0%)' },
-  scale: { autoAlpha: 0, scale: 0.9 },
-  'slide-left': { autoAlpha: 0, x: 140 },
-  'slide-right': { autoAlpha: 0, x: -140 },
-  blur: { autoAlpha: 0, filter: 'blur(18px)' },
+  scale: { opacity: 0, scale: 0.9 },
+  'slide-left': { opacity: 0, x: 140 },
+  'slide-right': { opacity: 0, x: -140 },
+  blur: { opacity: 0, filter: 'blur(18px)' },
 }
 
 /** State a section animates OUT to. */
@@ -32,7 +35,7 @@ const OUT: Record<SectionPreset, gsap.TweenVars> = {
 }
 
 const RESTING: Record<string, gsap.TweenValue> = {
-  autoAlpha: 1,
+  opacity: 1,
   x: 0,
   y: 0,
   scale: 1,

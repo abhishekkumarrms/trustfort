@@ -9,7 +9,7 @@
 # Usage:
 #   npm run encode:scrub -- <input> [name]      # name defaults to about-timeline
 #
-# Requires ffmpeg:  brew install ffmpeg
+# Requires ffmpeg and ffprobe.
 
 set -euo pipefail
 

@@ -1,0 +1,82 @@
+# Local development.
+#   docker compose up -d db                      only the database; run the rest with the commands in README.md
+#   docker compose --profile app up -d --build   everything, in the images used in production
+# Production uses managed PostgreSQL and S3 instead of the containers and volumes here. See docs/DEPLOYMENT_AWS.md.
+name: trustfort
+
+x-api: &api
+  image: trustfort-api
+  profiles: [app]
+  environment:
+    TF_DATABASE_URL: postgresql+psycopg://trustfort:trustfort@db:5432/trustfort
+  volumes:
+    - storage:/srv/backend/storage
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: trustfort
+      POSTGRES_PASSWORD: trustfort
+      POSTGRES_DB: trustfort
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - db:/var/lib/postgresql/data
+      - ./backend/scripts/create-test-db.sql:/docker-entrypoint-initdb.d/test.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trustfort"]
+      interval: 3s
+      retries: 20
+
+  api:
+    <<: *api
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: sh -c "alembic upgrade head && python -m app.cli seed && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "127.0.0.1:8100:8000"
+
+  worker:
+    <<: *api
+    command: python -m app.worker
+    healthcheck:
+      disable: true
+    depends_on:
+      api:
+        condition: service_healthy
+
+  admin:
+    profiles: [app]
+    image: trustfort-admin
+    build:
+      context: admin
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8100
+    ports:
+      - "127.0.0.1:3100:3000"
+
+  website:
+    profiles: [app]
+    image: trustfort-website
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+      args:
+        VITE_API_URL: http://localhost:8100
+        SITE_URL: http://localhost:5173
+    environment:
+      # the server asks the API directly; browsers use the public address
+      API_URL: http://api:8000
+      PUBLIC_API_URL: http://localhost:8100
+      SITE_URL: http://localhost:5173
+    ports:
+      - "127.0.0.1:5173:8080"
+
+volumes:
+  db:
+  storage:

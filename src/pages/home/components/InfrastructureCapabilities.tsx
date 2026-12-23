@@ -1,28 +1,10 @@
 import { useRef } from 'react'
-import { Link } from 'react-router'
+import type { HomeSections } from '@/cms/types'
+import { CmsLink, Lines, Photo } from '@/cms/ui'
 import { gsap, useGSAP, scrubOnce, ScrollTrigger } from '@/lib/gsap'
-import banner from '@/assets/infrastructure/banner.jpg'
 import Style from './InfrastructureCapabilities.module.css'
 
-const heading = ['Infrastructure', '&', 'capabilities']
-
-const highlights = [
-  'Creative, pre-press and production detailing',
-  'Large-format printing, CNC and laser cutting',
-  'Fabrication, finishing and installation',
-  'Packaging, kitting and multi-location dispatch',
-]
-
-const capabilities = [
-  { title: 'Creative & Design', text: 'Concepts, artwork, spatial design and production specifications.' },
-  { title: 'Printing & Fabrication', text: 'Graphics, signage, structures, sets and custom builds.' },
-  { title: 'Technical Production', text: 'LED, sound, lighting, AV systems and live show control.' },
-  { title: 'Event Operations', text: 'Registration, protocol, hospitality and on-ground management.' },
-  { title: 'Logistics & Distribution', text: 'Procurement, kitting, transport, warehousing and dispatch.' },
-  { title: 'Content & Documentation', text: 'Photography, films, social content and execution reporting.' },
-]
-
-export function InfrastructureCapabilities() {
+export function InfrastructureCapabilities({ content }: { content: HomeSections['infrastructure'] }) {
   const sectionRef = useRef<HTMLElement>(null)
   const bannerRef = useRef<HTMLDivElement>(null)
   const deliveryRef = useRef<HTMLDivElement>(null)
@@ -125,13 +107,13 @@ export function InfrastructureCapabilities() {
       {/* ---------- Banner ---------- */}
       <div ref={bannerRef} className={Style.banner}>
         <div className={Style.photo_wrap} aria-hidden="true">
-          <img data-ic="photo" className={Style.photo} src={banner} alt="" />
+          <Photo media={content.image} data-ic="photo" className={Style.photo} alt="" loading="lazy" />
         </div>
 
         <div className={Style.banner_inner}>
           <div className={Style.head}>
             <h2 id="infrastructure-title" className={Style.title}>
-              {heading.map((word) => (
+              {content.heading.split(/\s+/).map((word) => (
                 <span key={word} className={Style.mask}>
                   <span data-ic="word" className={Style.word}>
                     {word}
@@ -140,19 +122,16 @@ export function InfrastructureCapabilities() {
               ))}
             </h2>
             <p data-ic="fade" className={Style.tagline}>
-              Built to execute,
-              <br />
-              not just conceptualise.
+              <Lines text={content.tagline} />
             </p>
           </div>
 
           <p data-ic="fade" className={Style.lead}>
-            Integrated design, printing, fabrication, technical production, packaging, kitting and logistics help
-            turn approved concepts into accurate real-world delivery.
+            {content.text}
           </p>
 
           <ul className={Style.list}>
-            {highlights.map((item) => (
+            {content.highlights.map((item) => (
               <li key={item} className={Style.list_item}>
                 <span className={Style.list_mask}>
                   <span data-ic="item" className={Style.list_text}>
@@ -164,9 +143,11 @@ export function InfrastructureCapabilities() {
             ))}
           </ul>
 
-          <Link data-ic="fade" className={Style.button} to="/infrastructure">
-            Explore capabilities
-          </Link>
+          {content.cta_label && content.cta_link && (
+            <CmsLink data-ic="fade" className={Style.button} to={content.cta_link}>
+              {content.cta_label}
+            </CmsLink>
+          )}
         </div>
       </div>
 
@@ -174,7 +155,7 @@ export function InfrastructureCapabilities() {
       <div ref={deliveryRef} className={Style.delivery}>
         <div ref={asideRef} className={Style.aside}>
           <h3 className={Style.delivery_title}>
-            {['Integrated', 'delivery'].map((word) => (
+            {content.delivery_title.split(/\s+/).map((word) => (
               <span key={word} className={Style.mask}>
                 <span data-ic="dword" className={Style.word}>
                   {word}
@@ -183,16 +164,15 @@ export function InfrastructureCapabilities() {
             ))}
           </h3>
           <p className={Style.delivery_text}>
-            Planning, physical production, technical systems and operations work as one—so decisions are faster
-            and quality stays under control.
+            {content.delivery_text}
           </p>
         </div>
 
         <ol className={Style.cards}>
-          {capabilities.map((item, i) => (
-            <li key={item.title} data-ic="card" className={Style.card}>
+          {content.capabilities.map((item, i) => (
+            <li key={item.name} data-ic="card" className={Style.card}>
               <div className={Style.card_top}>
-                <h4 className={Style.card_title}>{item.title}</h4>
+                <h4 className={Style.card_title}>{item.name}</h4>
                 <span className={Style.card_index}>{String(i + 1).padStart(2, '0')}</span>
               </div>
               <p className={Style.card_text}>{item.text}</p>

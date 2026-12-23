@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { FeedProject } from '../components/FeedProject'
-import { feed } from '../works.feed'
+import { useContent } from '@/cms/store'
+import { oneLine } from '@/cms/ui'
+import { NotFoundPage } from '@/pages/not-found/NotFoundPage'
 import Style from './WorkFeedPage.module.css'
 
 /** How many projects are on the page at first, and how many each top-up adds. */
@@ -15,11 +17,14 @@ const MORE = 2
  */
 export function WorkFeedPage() {
   const { slug } = useParams()
+  const start = useContent('projects').items.findIndex((p) => p.slug === slug)
+  if (start < 0) return <NotFoundPage />
   // a new project picked: start the feed over from it
-  return <Feed key={slug} start={Math.max(0, feed.findIndex((p) => p.id === slug))} />
+  return <Feed key={slug} start={start} />
 }
 
 function Feed({ start }: { start: number }) {
+  const feed = useContent('projects').items
   const [count, setCount] = useState(FIRST)
   const sentinelRef = useRef<HTMLDivElement>(null)
 
@@ -50,7 +55,7 @@ function Feed({ start }: { start: number }) {
 
   return (
     <main className={`page ${Style.page}`}>
-      <h1 className={Style.sr_only}>{feed[start].title.replace(/\n/g, ' ')}</h1>
+      <h1 className={Style.sr_only}>{oneLine(feed[start].title)}</h1>
       <Link to="/works" className={Style.back}>
         ← All work
       </Link>

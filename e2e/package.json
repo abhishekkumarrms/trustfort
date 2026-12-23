@@ -1,0 +1,15 @@
+{
+  "name": "trustfort-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node stack/build.mjs",
+    "test": "node stack/build.mjs && playwright test",
+    "test:only": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

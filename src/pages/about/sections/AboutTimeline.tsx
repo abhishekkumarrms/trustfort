@@ -1,5 +1,7 @@
 import { useRef } from 'react'
 import { createPortal } from 'react-dom'
+import type { IntroContent } from '@/cms/types'
+import { lines } from '@/cms/ui'
 import { gsap, useGSAP } from '@/lib/gsap'
 // the TrustFort lettering
 import wordmarkSvg from '@/assets/figma/87081.svg?raw'
@@ -14,6 +16,11 @@ const frameUrl = (i: number) => `${BASE}/f_${String(i + 1).padStart(4, '0')}.web
 
 /** How much scrolling the whole video takes, in screen heights. */
 const SCROLL_SCREENS = 3
+/** Phones and data-saver connections keep the still picture: no frames are downloaded, and the pin is short. */
+const LIGHT_SCREENS = 0.5
+const isLight = () =>
+  window.matchMedia('(max-width: 768px)').matches ||
+  Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData)
 /** How quickly the picture catches up with the scroll each frame (lower = silkier, more lag). */
 const EASE = 0.12
 /** The lettering's slow push-in while the footage plays ends at this scale. */
@@ -40,7 +47,7 @@ const edgeGap = () =>
  * frames that are already decoded is instant, and blending the two frames either side of the
  * scroll position makes the motion continuous between frames.
  */
-export function AboutTimeline() {
+export function AboutTimeline({ content }: { content: IntroContent }) {
   const sectionRef = useRef<HTMLElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const logoRef = useRef<HTMLDivElement>(null)
@@ -54,6 +61,7 @@ export function AboutTimeline() {
       const mm = gsap.matchMedia()
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const light = isLight()
         let cancelled = false
         let frames: (HTMLImageElement | null)[] = []
         let count = 0
@@ -107,9 +115,14 @@ export function AboutTimeline() {
         }
         gsap.ticker.add(tick)
 
-        /* ---------- Loading: coarse pass first (every 16th frame), then fill the gaps ----------
-           so scrubbing works almost straight away and gets smoother as the rest arrives. */
-        fetch(`${BASE}/frames.json`)
+        /* ---------- Loading: coarse pass first (every 16th frame, then every 8th), then fill the gaps ----------
+           so scrubbing works almost straight away and gets smoother as the rest arrives. The gaps, most of the
+           download, wait for the first scroll: a visitor who leaves from the top never pays for them. */
+        let scrolled: () => void = () => {}
+        const firstScroll = new Promise<void>((done) => (scrolled = done))
+        window.addEventListener('scroll', scrolled, { once: true, passive: true })
+        if (window.scrollY > 0) scrolled()
+        if (!light) fetch(`${BASE}/frames.json`)
           .then((r) => r.json() as Promise<{ count: number }>)
           .then(({ count: n }) => {
             if (cancelled) return
@@ -119,9 +132,15 @@ export function AboutTimeline() {
             for (const step of [16, 8, 4, 2, 1]) {
               for (let i = 0; i < n; i += step) if (!order.includes(i)) order.push(i)
             }
+            const coarse = Math.ceil(n / 8)
             let next = 0
+            let filling = false
             const loadOne = (): Promise<void> | undefined => {
               if (cancelled || next >= order.length) return
+              if (next === coarse && !filling) return firstScroll.then(() => {
+                filling = true
+                return loadOne()
+              })
               const i = order[next++]
               const img = new Image()
               img.decoding = 'async'
@@ -167,7 +186,7 @@ export function AboutTimeline() {
           scrollTrigger: {
             trigger: section,
             start: 'top top',
-            end: () => `+=${window.innerHeight * SCROLL_SCREENS}`,
+            end: () => `+=${window.innerHeight * (light ? LIGHT_SCREENS : SCROLL_SCREENS)}`,
             pin: true,
             // the page's <main> is a flex column, where GSAP turns pin spacing off by default;
             // without it the next sections scroll over the pinned video
@@ -248,6 +267,7 @@ export function AboutTimeline() {
 
         return () => {
           cancelled = true
+          window.removeEventListener('scroll', scrolled)
           gsap.ticker.remove(tick)
           window.removeEventListener('resize', resize)
           window.removeEventListener('resize', layout)
@@ -277,20 +297,16 @@ export function AboutTimeline() {
           {/* intro copy, bottom left, clear of the centred lettering */}
           <div className={Style.copy} data-tl="copy">
             <h1 className={Style.copy_title}>
-              <span className={Style.copy_mask}>
-                <span data-tl="line" className={Style.copy_line}>
-                  Built to turn ideas
+              {lines(content.heading).map((line) => (
+                <span key={line} className={Style.copy_mask}>
+                  <span data-tl="line" className={Style.copy_line}>
+                    {line}
+                  </span>
                 </span>
-              </span>
-              <span className={Style.copy_mask}>
-                <span data-tl="line" className={Style.copy_line}>
-                  into real-world impact.
-                </span>
-              </span>
+              ))}
             </h1>
             <p className={Style.copy_text} data-tl="fade">
-              Founded in 2016, TrustFort is an integrated event production and brand solutions company based in
-              Lucknow, serving corporates, institutions, government bodies and consumer brands across India.
+              {content.text}
             </p>
           </div>
           {/* dims the hero as the next section comes up */}

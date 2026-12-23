@@ -92,6 +92,7 @@
   flex: 1 1 0;
   min-width: 0;
   aspect-ratio: 356 / 600; /* the reference's card shape */
+  max-height: calc(486 * var(--s)); /* as tall as a row of five, even when there are fewer */
   margin: 0;
   overflow: hidden;
 }
@@ -366,7 +367,23 @@
   font-family: var(--font-display);
   font-weight: 600;
   line-height: 1.3;
-  white-space: nowrap;
+  max-width: calc(250 * var(--s));
+}
+
+/* the whole card opens the project */
+.case_title a {
+  text-decoration: none;
+}
+
+.case_title a::after {
+  content: '';
+  position: absolute;
+  inset: calc(-253 * var(--s)) calc(-12 * var(--s)) calc(-26 * var(--s));
+}
+
+.case_title a:hover,
+.case_title a:focus-visible {
+  color: var(--color-brand);
 }
 
 .case_meta {
@@ -500,11 +517,7 @@
 }
 
 .quote_mark,
-.quote_wordmark,
-.quote_avatar,
-.quote_text,
-.quote_name,
-.quote_role {
+.quote_wordmark {
   position: absolute;
   margin: 0;
 }
@@ -523,45 +536,39 @@
   height: calc(16.576 * var(--s));
 }
 
-.quote_text {
-  top: calc(281 * var(--s));
+/* sits on the bottom of the photo and grows upwards with the text */
+.quote {
+  position: absolute;
   left: calc(25 * var(--s));
-  width: calc(199 * var(--s));
+  right: calc(25 * var(--s));
+  bottom: calc(44 * var(--s));
   font-family: var(--font-body);
-  font-weight: 500;
   font-size: calc(10 * var(--s));
   line-height: 1.3;
   letter-spacing: calc(-0.11 * var(--s));
 }
 
-.quote_author {
-  display: contents;
+.quote blockquote {
+  margin: 0 0 calc(10 * var(--s));
+  font-weight: 500;
 }
 
-.quote_avatar {
-  top: calc(317 * var(--s));
-  left: calc(25 * var(--s));
+.quote figcaption {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--s));
+}
+
+.quote img {
   width: calc(38 * var(--s));
   height: calc(38 * var(--s));
+  border-radius: 50%;
+  object-fit: cover;
 }
 
-.quote_name,
-.quote_role {
-  left: calc(71 * var(--s));
-  font-family: var(--font-body);
-  font-size: calc(10 * var(--s));
-  line-height: 1.3;
-  letter-spacing: calc(-0.11 * var(--s));
-}
-
-.quote_name {
-  top: calc(323 * var(--s));
+.quote b {
+  display: block;
   font-weight: 500;
-}
-
-.quote_role {
-  top: calc(336 * var(--s));
-  font-weight: 400;
 }
 
 .stats {

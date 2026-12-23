@@ -1,28 +1,33 @@
 import { useRef, useState } from 'react'
+import { useContent } from '@/cms/store'
 import { useReveal } from '@/animations/useReveal'
 import { PageIntro } from '@/components/figma/PageIntro'
 import { ClosingStatement } from '@/components/figma/ClosingStatement'
 import { Partners } from '@/pages/home/components/Partners'
 import { line1, line2, line3, line4 } from '@/assets/figma'
-import { clientGroups, defaultGroup, partnersFor } from './clients.data'
 import Style from './ClientsPage.module.css'
 
 /* OpenPencil: web-design › Desktop - 63 */
 export function ClientsPage() {
   const ref = useRef<HTMLElement>(null)
   useReveal(ref)
-  const [active, setActive] = useState(defaultGroup)
-  const group = clientGroups.find((g) => g.id === active) ?? clientGroups[0]
+  const { sections, clients } = useContent('pages/clients')
+  // one tab per industry that has clients
+  const groups = (sections.industries?.items ?? [])
+    .map((label, i) => ({ id: `${i}`, label, clients: clients.filter((c) => c.industry === label) }))
+    .filter((g) => g.clients.length)
+  // opens on the industry with the most clients
+  const [active, setActive] = useState(() => [...groups].sort((a, b) => b.clients.length - a.clients.length)[0]?.id)
+  const group = groups.find((g) => g.id === active)
 
   return (
     <main ref={ref} className="page">
-      <PageIntro
-        title="Experience across brands, institutions and industries."
-        text="TrustFort’s experience spans e-commerce, q-commerce, technology, healthcare, real estate, building materials, finance, industry bodies and public programmes."
-      />
+      {sections.intro && <PageIntro title={sections.intro.heading} text={sections.intro.text} />}
 
+      {group && (
+        <>
       <div className={Style.tabs} role="tablist" aria-label="Client sectors" data-reveal="rise">
-        {clientGroups.map((g) => (
+        {groups.map((g) => (
           <button
             key={g.id}
             type="button"
@@ -46,8 +51,10 @@ export function ClientsPage() {
         // a new sector: the marquee starts over with its own logos
         key={group.id}
       >
-        <Partners partners={partnersFor(group)} heading={`${group.label} clients`} className={Style.marquee} />
+        <Partners partners={group.clients} heading={`${group.label} clients`} className={Style.marquee} />
       </div>
+        </>
+      )}
 
       <div className={Style.closing}>
         <ClosingStatement />

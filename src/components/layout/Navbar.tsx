@@ -1,18 +1,26 @@
 import { useCallback, useEffect, useState } from 'react'
 import { NavLink, useMatches } from 'react-router'
+import { useContent } from '@/cms/store'
 import { appConfig, type NavbarStyle, type NavbarTheme } from '@/config/app.config'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { useLenis } from '@/providers/SmoothScrollContext'
 import type { RouteHandle } from '@/router/types'
 import { Icon } from '../icon'
 import { HamburgerButton } from './HamburgerButton'
+import { MenuLink } from './MenuLink'
 import { MenuOverlay } from './MenuOverlay'
 import './Navbar.css'
+
+/** This menu item is drawn as the red button. Remove it from the menu to hide the button. */
+const CONTACT = '/contact'
 
 export function Navbar() {
   const matches = useMatches()
   const lenis = useLenis()
   const { navbar } = appConfig
+  const { navigation, branding, general } = useContent('site')
+  const items = navigation.main ?? []
+  const contact = items.find((item) => item.url === CONTACT)
   const [scrollY, setScrollY] = useState(() => window.scrollY)
   const [menuOpen, setMenuOpen] = useState(false)
   const isDesktop = useMediaQuery(`(min-width: ${navbar.desktopBreakpoint}px)`)
@@ -62,9 +70,9 @@ export function Navbar() {
   // Desktop at the top of the page shows the links; everywhere else uses the hamburger.
   // The Contact button stays on desktop throughout (it is not repeated in the link row).
   const showInlineLinks = isDesktop && !isMenuCollapsed
-  const showContact = isDesktop
+  const showContact = isDesktop && Boolean(contact)
   const showHamburger = !showInlineLinks
-  const inlineLinks = appConfig.navigation.filter((item) => item.to !== navbar.contact.to)
+  const inlineLinks = items.filter((item) => item !== contact)
 
   /* The bar is drawn twice, with the same layout. The first copy carries the logo and links and
      blends with `difference`, so they (and the menu button) read on light and dark pages. The
@@ -84,14 +92,10 @@ export function Navbar() {
           <nav aria-label={own('links') ? 'Main' : undefined}>
             <ul className="navbar__links">
               {inlineLinks.map((item) => (
-                <li key={item.to}>
-                  <NavLink
-                    to={item.to}
-                    end={item.to === '/'}
-                    className={({ isActive }) => (isActive ? 'navbar__link is-active' : 'navbar__link')}
-                  >
+                <li key={item.url}>
+                  <MenuLink to={item.url} className="navbar__link" activeClass="is-active">
                     {item.label}
-                  </NavLink>
+                  </MenuLink>
                 </li>
               ))}
             </ul>
@@ -104,9 +108,11 @@ export function Navbar() {
           inert={!showContact || !own('buttons')}
           aria-hidden={!own('buttons') || undefined}
         >
-          <NavLink to={navbar.contact.to} className="navbar__contact">
-            {navbar.contact.label}
-          </NavLink>
+          {contact && (
+            <MenuLink to={contact.url} className="navbar__contact" activeClass="is-active">
+              {contact.label}
+            </MenuLink>
+          )}
         </div>
         <div
           className="navbar__slot navbar__slot--hamburger"
@@ -127,14 +133,14 @@ export function Navbar() {
         className={isBlend ? 'navbar navbar--blend' : 'navbar'}
         style={{ color, background: style.background }}
       >
-        <NavLink to="/" className="navbar__brand" onClick={closeMenu}>
-          <Icon color={color} />
+        <NavLink to="/" className="navbar__brand" onClick={closeMenu} aria-label={`${general.site_name}, home`}>
+          {branding.logo ? <img className="navbar__logo" src={branding.logo.url} alt="" /> : <Icon color={color} />}
         </NavLink>
         {slots('blend')}
       </header>
       <div className="navbar navbar--buttons">
         <span className="navbar__brand" data-placeholder="true" aria-hidden="true">
-          <Icon color="transparent" />
+          {branding.logo ? <img className="navbar__logo" src={branding.logo.url} alt="" /> : <Icon color="transparent" />}
         </span>
         {slots('buttons')}
       </div>

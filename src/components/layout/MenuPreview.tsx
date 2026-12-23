@@ -1,9 +1,14 @@
 import { useEffect, useRef } from 'react'
+import { ensure, useContentState } from '@/cms/store'
+import type { LinkItem } from '@/cms/types'
 import { gsap, useGSAP } from '@/lib/gsap'
-import { onPreloaderDone } from '@/lib/preloader'
+// free-licence photos from Pexels (https://www.pexels.com/license/): 40242209, 7254419 and 17056964
+import servicesPhoto from '@/assets/menu/services.jpg'
+import infrastructurePhoto from '@/assets/menu/infrastructure.jpg'
+import contactPhoto from '@/assets/menu/contact.jpg'
 
 interface Shot {
-  label: string
+  /** shown under the page's name */
   note: string
   /** the client's own stage footage, or a still photo */
   kind: 'video' | 'image'
@@ -16,55 +21,47 @@ interface Shot {
   origin: string
 }
 
-// free-licence Pexels photos (https://www.pexels.com/license/), sized for the panel
-const px = (id: number) =>
-  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1400`
+/* One shot per page: stage footage or a still photo. */
+const stage: Shot = { note: '', kind: 'video', scale: 1.05, origin: '50% 55%' }
+const shots: Record<string, Shot> = {
+  '/about': { ...stage, note: 'Who we are' },
+  '/services': { note: 'What we do', kind: 'image', src: servicesPhoto, pos: '50% 78%', scale: 1.04, origin: '50% 40%' },
+  '/works': { note: 'What we’ve made', kind: 'video', scale: 1.9, origin: '76% 58%' },
+  '/infrastructure': { note: 'How we build it', kind: 'image', src: infrastructurePhoto, pos: '50% 55%', scale: 1.04, origin: '55% 55%' },
+  '/clients': { note: 'Who we work with', kind: 'video', scale: 1.5, origin: '50% 96%' },
+  '/contact': { note: 'Start a conversation', kind: 'image', src: contactPhoto, scale: 1.04, origin: '50% 50%' },
+}
 
-/* One shot per page, in the order of appConfig.navigation: stage footage or a still photo. */
-const shots: Shot[] = [
-  { label: 'About', note: 'Who we are', kind: 'video', scale: 1.05, origin: '50% 55%' },
-  { label: 'Services', note: 'What we do', kind: 'image', src: px(40242209), pos: '50% 78%', scale: 1.04, origin: '50% 40%' },
-  { label: 'Work', note: 'What we’ve made', kind: 'video', scale: 1.9, origin: '76% 58%' },
-  { label: 'Infrastructure', note: 'How we build it', kind: 'image', src: px(7254419), pos: '50% 55%', scale: 1.04, origin: '55% 55%' },
-  { label: 'Clients', note: 'Who we work with', kind: 'video', scale: 1.5, origin: '50% 96%' },
-  { label: 'Contact', note: 'Start a conversation', kind: 'image', src: px(17056964), scale: 1.04, origin: '50% 50%' },
+/* The hero footage, until the homepage's own has loaded. */
+const bundled = [
+  { url: '/video/hero-720.webm', mime: 'video/webm' },
+  { url: '/video/hero-720.mp4', mime: 'video/mp4' },
 ]
 
 interface MenuPreviewProps {
-  /** which page's shot to show */
-  index: number
+  /** which menu item's shot to show */
+  item: LinkItem
   /** the menu is open: the footage plays only while it is */
   open: boolean
 }
 
-export function MenuPreview({ index, open }: MenuPreviewProps) {
+export function MenuPreview({ item, open }: MenuPreviewProps) {
+  const shot = shots[item.url] ?? stage
+  // the same footage as the homepage hero; nothing is downloaded until the menu is opened
+  const home = useContentState('homepage')
+  const film = home?.status === 'ready' ? home.data.sections.hero?.video : null
+  const light = film?.sources?.filter((s) => s.profile === 'mobile')
+  const sources = light?.length ? light : (film?.sources ?? bundled)
+  const footage = sources.map((s) => s.url).join(' ')
+  useEffect(() => {
+    if (open) void ensure('homepage')
+  }, [open])
+
   const rootRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const imageRef = useRef<HTMLImageElement>(null)
   const flashRef = useRef<HTMLSpanElement>(null)
-  const shown = useRef(-1)
-
-  // fetch the (small, 720p) footage quietly once the page has settled, so opening the menu
-  // never waits on it; skipped on data-saver connections, where it loads on first open instead
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
-    if (saveData) return
-    let timer = 0
-    const stop = onPreloaderDone(() => {
-      timer = window.setTimeout(() => {
-        if (video.preload !== 'auto') {
-          video.preload = 'auto'
-          video.load()
-        }
-      }, 3000)
-    })
-    return () => {
-      stop()
-      window.clearTimeout(timer)
-    }
-  }, [])
+  const shown = useRef<string | null>(null)
 
   useGSAP(
     () => {
@@ -76,21 +73,20 @@ export function MenuPreview({ index, open }: MenuPreviewProps) {
 
       if (!open) {
         video.pause()
-        shown.current = -1
+        shown.current = null
         return
       }
 
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      const first = shown.current === -1
-      shown.current = index
-      const shot = shots[index] ?? shots[0]
+      const first = shown.current === null
+      shown.current = item.url
       const frame = { scale: shot.scale, transformOrigin: shot.origin }
       const caps = root.querySelectorAll('[data-cap]')
       const isImage = shot.kind === 'image'
       const target = isImage ? image : video
 
       // warm the browser cache so a hover never waits on a photo
-      if (first) shots.forEach((s) => s.src && Object.assign(new Image(), { src: s.src }))
+      if (first) Object.values(shots).forEach((s) => s.src && Object.assign(new Image(), { src: s.src }))
 
       // puts the right layer on screen for this shot
       const showShot = () => {
@@ -147,14 +143,13 @@ export function MenuPreview({ index, open }: MenuPreviewProps) {
         { yPercent: 0, duration: 0.6, ease: 'loader', stagger: 0.06, delay: first ? 0.95 : 0.12 },
       )
     },
-    { scope: rootRef, dependencies: [index, open] },
+    { scope: rootRef, dependencies: [item.url, open, footage] },
   )
-
-  const current = shots[index] ?? shots[0]
 
   return (
     <div ref={rootRef} className="menu-preview" aria-hidden="true">
       <video
+        key={footage}
         ref={videoRef}
         className="menu-preview__video"
         muted
@@ -162,13 +157,14 @@ export function MenuPreview({ index, open }: MenuPreviewProps) {
         playsInline
         disablePictureInPicture
         preload="none"
-        poster="/video/hero-poster.jpg"
+        poster={film?.poster ?? (open ? '/video/hero-poster.jpg' : undefined)}
         tabIndex={-1}
         // hidden (poster shows through) until frames are actually moving
         onPlaying={(e) => e.currentTarget.setAttribute('data-ready', '')}
       >
-        <source src="/video/hero-720.webm" type="video/webm" />
-        <source src="/video/hero-720.mp4" type="video/mp4" />
+        {sources.map((s) => (
+          <source key={s.url} src={s.url} type={s.mime} />
+        ))}
       </video>
       <img ref={imageRef} className="menu-preview__video menu-preview__image" alt="" decoding="async" />
       <span className="menu-preview__grade" />
@@ -179,12 +175,12 @@ export function MenuPreview({ index, open }: MenuPreviewProps) {
       <div className="menu-preview__caption">
         <span className="menu-preview__clip">
           <span data-cap className="menu-preview__name">
-            {current.label}
+            {item.label}
           </span>
         </span>
         <span className="menu-preview__clip">
           <span data-cap className="menu-preview__note">
-            {current.note}
+            {shot.note}
           </span>
         </span>
       </div>

@@ -1,8 +1,3 @@
-export interface NavItem {
-  label: string
-  to: string
-}
-
 export interface NavbarStyle {
   color: string
   background: string
@@ -13,18 +8,11 @@ export interface NavbarTheme {
   scrolled: NavbarStyle
 }
 
-export interface SocialLink {
-  label: string
-  href: string
-}
-
 export interface MenuConfig {
   background: string
   color: string
   /** Image shown beside the menu on desktop, and above the footer on mobile. Leave empty for a placeholder. */
   image: string
-  socials: SocialLink[]
-  extra: { title: string; text: string }
 }
 
 export interface AppConfig {
@@ -35,7 +23,6 @@ export interface AppConfig {
     desktopBreakpoint: number
     defaultTheme: string
     themes: Record<string, NavbarTheme>
-    contact: NavItem
     menu: MenuConfig
   }
   preloader: {
@@ -54,9 +41,9 @@ export interface AppConfig {
   smoothScroll: {
     lerp: number
   }
-  navigation: NavItem[]
 }
 
+/** Behaviour and motion. Text, menus and links come from the admin panel. */
 export const appConfig: AppConfig = {
   name: 'TrustFort',
 
@@ -65,20 +52,10 @@ export const appConfig: AppConfig = {
     menuThreshold: 80,
     desktopBreakpoint: 1024,
     defaultTheme: 'light',
-    contact: { label: 'Contact', to: '/contact' },
     menu: {
       background: '#111111',
       color: '#ffffff',
       image: '',
-      socials: [
-        { label: 'Instagram', href: 'https://www.instagram.com/' },
-        { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
-        { label: 'Behance', href: 'https://www.behance.net/' },
-      ],
-      extra: {
-        title: 'Let’s work together',
-        text: 'Replace this with a short introduction or call to action.',
-      },
     },
     themes: {
       light: {
@@ -113,13 +90,4 @@ export const appConfig: AppConfig = {
   smoothScroll: {
     lerp: 0.12,
   },
-
-  navigation: [
-    { label: 'About', to: '/about' },
-    { label: 'Services', to: '/services' },
-    { label: 'Work', to: '/works' },
-    { label: 'Infrastructure', to: '/infrastructure' },
-    { label: 'Clients', to: '/clients' },
-    { label: 'Contact', to: '/contact' },
-  ],
 }

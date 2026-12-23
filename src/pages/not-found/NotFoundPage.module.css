@@ -1,0 +1,48 @@
+.page {
+  justify-content: center;
+  align-items: flex-start;
+  padding: 140px 8vw 80px;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(44px, 8vw, 120px);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.text {
+  margin: 24px 0 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: 40px 0 0;
+}
+
+.links a,
+.links button {
+  padding: 0 0 3px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  color: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.links a:hover,
+.links a:focus-visible,
+.links button:hover,
+.links button:focus-visible {
+  color: var(--color-brand);
+}

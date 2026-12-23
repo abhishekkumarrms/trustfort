@@ -13,13 +13,13 @@
 #   - no audio track (the video is always muted)
 #
 # If you replace the video, bump the file names (e.g. hero-1080-v2) or wait for the cache
-# time set in public/_headers to pass, so visitors don't keep an old copy.
+# time set in server/server.mjs to pass, so visitors don't keep an old copy.
 #
 # Usage:
 #   npm run encode:hero                       # uses media-src/hero-source.mov
 #   scripts/encode-hero-video.sh <input> [output-dir]
 #
-# Requires ffmpeg:  brew install ffmpeg
+# Requires ffmpeg and ffprobe.
 
 set -euo pipefail
 
@@ -27,7 +27,7 @@ INPUT="${1:-media-src/hero-source.mov}"
 OUT_DIR="${2:-public/video}"
 
 if ! command -v ffmpeg >/dev/null 2>&1; then
-  echo "ffmpeg is not installed. Install it with: brew install ffmpeg" >&2
+  echo "ffmpeg is not installed. Install ffmpeg first." >&2
   exit 1
 fi
 if [[ ! -f "$INPUT" ]]; then

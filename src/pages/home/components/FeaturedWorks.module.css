@@ -76,6 +76,18 @@
   will-change: transform;
 }
 
+/* the whole tile opens the project */
+.tile_link {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.tile_link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -6px;
+}
+
 /* ---------- Hover details ---------- */
 /* a soft dark fade rises from the bottom so the text reads on any photo */
 .tile::after {
@@ -191,6 +203,16 @@
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: -0.01em;
+}
+
+.more a {
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.more a:hover,
+.more a:focus-visible {
+  color: var(--color-brand);
 }
 
 @media (max-width: 760px) {

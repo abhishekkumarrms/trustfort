@@ -1,11 +1,17 @@
 import { useRef } from 'react'
 import { useReveal } from '@/animations/useReveal'
 import { gsap, useGSAP } from '@/lib/gsap'
-import type { FeedProject as Project } from '../works.feed'
+import type { Media, Project } from '@/cms/types'
+import { lines, paragraphs, Photo } from '@/cms/ui'
 import Style from './FeedProject.module.css'
 
 /** Collage photos drift at slightly different speeds (yPercent over the collage's pass). */
 const DRIFT = [-6, -16, -4, -12]
+
+/** The collage in the design holds four photographs; more of them carry on in further collages. */
+const COLLAGE = 4
+const groups = (gallery: Media[]) =>
+  Array.from({ length: Math.ceil(gallery.length / COLLAGE) }, (_, i) => gallery.slice(i * COLLAGE, (i + 1) * COLLAGE))
 
 /**
  * One project in the Work feed (Figma "Desktop - 44"): meta, title and summary; a hero photo that
@@ -24,7 +30,7 @@ export function FeedProject({ project, first }: { project: Project; first: boole
       const hero = root.querySelector<HTMLElement>('[data-fp="hero"]')
       const heroImg = root.querySelector<HTMLElement>('[data-fp="hero-img"]')
       const labels = root.querySelectorAll<HTMLElement>('[data-fp="label"]')
-      const collage = root.querySelector<HTMLElement>('[data-fp="collage"]')
+      const collages = root.querySelectorAll<HTMLElement>('[data-fp="collage"]')
       if (!hero || !heroImg) return
 
       const mm = gsap.matchMedia()
@@ -54,7 +60,7 @@ export function FeedProject({ project, first }: { project: Project; first: boole
           },
         )
 
-        if (collage) {
+        collages.forEach((collage) => {
           collage.querySelectorAll<HTMLElement>('[data-fp="photo"]').forEach((photo, i) => {
             gsap.fromTo(
               photo,
@@ -66,21 +72,21 @@ export function FeedProject({ project, first }: { project: Project; first: boole
               },
             )
           })
-        }
+        })
       })
       return () => mm.revert()
     },
     { scope: ref, dependencies: [first] },
   )
 
-  const titleLines = project.title.split('\n')
+  const titleLines = lines(project.title)
   const heroLabel = titleLines.join(' ')
 
   return (
     <article ref={ref} className={first ? `${Style.project} ${Style.first}` : Style.project} aria-label={heroLabel}>
       <header className={Style.head}>
         <p className={Style.meta} data-reveal="rise">
-          {project.meta}
+          {project.eyebrow}
         </p>
         <h2 className={Style.title} data-reveal="title">
           {titleLines.map((line, i) => (
@@ -97,12 +103,12 @@ export function FeedProject({ project, first }: { project: Project; first: boole
 
       <div className={Style.hero_slot}>
         <figure className={Style.hero} data-fp="hero">
-          <img
+          <Photo
+            media={project.hero ?? project.cover}
+            crop={project.hero ? project.hero_crop : project.cover_crop}
             className={Style.hero_img}
             data-fp="hero-img"
-            src={project.hero.src}
-            alt={project.hero.alt}
-            style={project.heroFocus ? { objectPosition: project.heroFocus } : undefined}
+            sizes="90vw"
             loading={first ? 'eager' : 'lazy'}
             decoding="async"
           />
@@ -116,29 +122,52 @@ export function FeedProject({ project, first }: { project: Project; first: boole
 
       <div className={Style.info}>
         <p className={Style.meta} data-reveal="rise">
-          {project.meta}
+          {project.eyebrow}
         </p>
         <div className={Style.story} data-reveal="rise">
-          {project.story.map((p) => (
+          {paragraphs(project.story).map((p) => (
             <p key={p}>{p}</p>
           ))}
         </div>
       </div>
 
-      <div className={Style.collage} data-fp="collage">
-        {project.collage.map((photo, i) => (
-          <div key={`${photo.src}-${i}`} className={`${Style.photo} ${Style[`photo_${i + 1}`]}`} data-fp="photo">
-            <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+      {groups(project.gallery).map((group, g) =>
+        group.length === COLLAGE ? (
+          <div key={g} className={Style.collage} data-fp="collage">
+            {group.map((item, i) => (
+              <div key={i} className={`${Style.photo} ${Style[`photo_${i + 1}`]}`} data-fp="photo">
+                <GalleryItem item={item} sizes="55vw" />
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        ) : (
+          <div key={g} className={Style.strip}>
+            {group.map((item, i) => (
+              <div key={i}>
+                <GalleryItem item={item} sizes="90vw" />
+              </div>
+            ))}
+          </div>
+        ),
+      )}
 
-      {(project.client || project.location) && (
+      {(project.client_name || project.location) && (
         <footer className={Style.foot} data-reveal="rise">
-          <span>{project.client}</span>
+          <span>{project.client_name}</span>
           <span>{project.location}</span>
         </footer>
       )}
     </article>
+  )
+}
+
+function GalleryItem({ item, sizes }: { item: Media; sizes: string }) {
+  if (item.kind !== 'video') return <Photo media={item} sizes={sizes} loading="lazy" decoding="async" />
+  return (
+    <video controls playsInline preload="none" poster={item.poster ?? undefined} aria-label={item.alt || undefined}>
+      {item.sources?.map((s) => (
+        <source key={s.url} src={s.url} type={s.mime} media={s.profile === 'mobile' ? '(max-width: 768px)' : undefined} />
+      ))}
+    </video>
   )
 }

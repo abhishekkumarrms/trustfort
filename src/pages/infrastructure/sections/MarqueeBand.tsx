@@ -2,18 +2,7 @@ import { useRef } from 'react'
 import { gsap, useGSAP, ScrollTrigger } from '@/lib/gsap'
 import Style from './MarqueeBand.module.css'
 
-const items = [
-  'Pre-press',
-  'Large-format printing',
-  'CNC & laser cutting',
-  'Fabrication',
-  'Finishing',
-  'Kitting',
-  'Dispatch',
-  'Installation',
-]
-
-function Group({ hidden }: { hidden?: boolean }) {
+function Group({ items, hidden }: { items: string[]; hidden?: boolean }) {
   return (
     <ul className={Style.group} aria-hidden={hidden || undefined}>
       {items.map((item) => (
@@ -26,7 +15,7 @@ function Group({ hidden }: { hidden?: boolean }) {
 }
 
 /** A band of the production stages that keeps moving, and speeds up with the scroll. */
-export function MarqueeBand() {
+export function MarqueeBand({ items }: { items: string[] }) {
   const ref = useRef<HTMLElement>(null)
 
   useGSAP(
@@ -65,8 +54,8 @@ export function MarqueeBand() {
   return (
     <section ref={ref} className={Style.band} aria-label="Production stages">
       <div data-mq="track" className={Style.track}>
-        <Group />
-        <Group hidden />
+        <Group items={items} />
+        <Group items={items} hidden />
       </div>
     </section>
   )

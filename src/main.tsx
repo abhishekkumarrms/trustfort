@@ -10,9 +10,8 @@ import '@fontsource/urbanist/800.css'
 import '@fontsource/roboto/400.css'
 import '@fontsource/roboto/600.css'
 import './index.css'
-// cursor css
-// import "./components/expressive_cursor/global_cursor.css"
 import '@/lib/gsap'
+import '@/lib/visit'
 import { App } from './App'
 import { installPagePrefetch } from '@/router/prefetch'
 

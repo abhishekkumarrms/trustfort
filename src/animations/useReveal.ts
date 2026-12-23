@@ -41,13 +41,14 @@ export function useReveal(scope: RefObject<HTMLElement | null>, dependencies: un
 
         const risers = all('[data-reveal="rise"]')
         if (risers.length) {
-          gsap.set(risers, { autoAlpha: 0, y: 40 })
+          // opacity, not visibility: a button further down can still be reached with Tab, which scrolls it in
+          gsap.set(risers, { opacity: 0, y: 40 })
           ScrollTrigger.batch(risers, {
             start: 'top 92%',
             once: true,
             onEnter: (batch) =>
               gsap.to(batch, {
-                autoAlpha: 1,
+                opacity: 1,
                 y: 0,
                 duration: 0.9,
                 ease: 'power3.out',
